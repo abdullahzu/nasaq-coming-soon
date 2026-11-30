@@ -27,7 +27,7 @@ test('homepage styles, scripts, images and fonts are served through the deployed
 })
 test('all 60 bilingual pages render with unique titles, metadata, correct direction and working internal links',async()=>{
  const pageImages={ar:new Set(),en:new Set()},imageHashes=new Set(),localizedImages=new Map()
- const titles=new Set(),valid=new Set(['/ar','/en']);for(const lang of ['ar','en'])for(const path of paths)valid.add(`/${lang}${path?'/'+path:''}`)
+ const titles=new Set(),valid=new Set(['/ar','/en','/ar/GA-MEP']);for(const lang of ['ar','en'])for(const path of paths)valid.add(`/${lang}${path?'/'+path:''}`)
  for(const lang of ['ar','en'])for(const path of paths){
   const url=`/${lang}${path?'/'+path:''}`,response=await get(url),html=await response.text()
   assert.equal(response.status,200,url);assert.match(html,new RegExp(`<html[^>]*lang="${lang}"[^>]*dir="${lang==='ar'?'rtl':'ltr'}"`),url)
@@ -79,7 +79,30 @@ test('all 60 bilingual pages render with unique titles, metadata, correct direct
  assert.equal(pageImages.ar.size,38);assert.equal(pageImages.en.size,38);assert.equal(imageHashes.size,38)
 })
 test('unknown page returns a real 404',async()=>assert.equal((await get('/en/not-a-page')).status,404))
-test('sitemap includes the 60 public pages and excludes investor content',async()=>{const r=await get('/sitemap.xml');assert.equal(r.status,200);const xml=await r.text();assert.equal((xml.match(/<loc>/g)||[]).length,60);assert.doesNotMatch(xml,/https:\/\/nasaqfb\.com\/FOH/);assert.match(xml,/hreflang="ar"/);assert.match(xml,/hreflang="en"/)})
+test('sitemap includes the catalogue and both GA + MEP pages', async () => {
+  const response = await get('/sitemap.xml')
+  assert.equal(response.status, 200)
+  const xml = await response.text()
+  assert.equal((xml.match(/<loc>/g) || []).length, 62)
+  assert.ok(xml.includes('<loc>https://nasaqfb.com/GA-MEP</loc>'))
+  assert.ok(xml.includes('<loc>https://nasaqfb.com/ar/GA-MEP</loc>'))
+  assert.doesNotMatch(xml, /https:\/\/nasaqfb\.com\/FOH/)
+  assert.match(xml, /hreflang="ar"/)
+  assert.match(xml, /hreflang="en"/)
+})
+test('both GA + MEP pages serve their own language, campaign content and canonical address', async () => {
+  for (const [path, lang, dir] of [['/GA-MEP', 'en', 'ltr'], ['/ar/GA-MEP', 'ar', 'rtl']]) {
+    const response = await get(path)
+    assert.equal(response.status, 200, path)
+    const html = await response.text()
+    assert.match(html, new RegExp('<html[^>]*lang="' + lang + '"[^>]*dir="' + dir + '"'), path)
+    assert.match(html, /<main\b[^>]*\bid="ga-mep-main"/, path)
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, path)
+    const canonical = html.match(/<link\b(?=[^>]*\brel="canonical")[^>]*>/i)?.[0]
+    assert.ok(canonical?.includes('href="https://nasaqfb.com' + path + '"'), path)
+    assert.ok(html.includes('/ga-mep-media/share.jpg'), path)
+  }
+})
 test('robots allows content and excludes API',async()=>{const r=await get('/robots.txt');assert.equal(r.status,200);assert.match(await r.text(),/Disallow: \/api\//)})
 
 // The investor page is a separate route with a source-linked planning case.

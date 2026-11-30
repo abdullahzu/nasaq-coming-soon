@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" width="620" height="370"
+      role="img" aria-labelledby="nq-bakery-services-ar-title nq-bakery-services-ar-desc"
+      style="display:block;max-width:100%;height:auto;direction:ltr"
+      font-family="'Noto Sans Arabic','Noto Sans',Arial,sans-serif">
+      <title id="nq-bakery-services-ar-title">مخطط مخبز ومقهى · توصيلات المعدات</title>
+      <desc id="nq-bakery-services-ar-desc">تظهر عند الفرن B1 رموز توصيلات الكهرباء والمياه والصرف كمثال. تُحدَّد المتطلبات الفعلية حسب الطراز المعتمد.</desc>
+      <defs>
+        <pattern id="nq-bakery-services-ar-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#e0e8e4"/>
+          <path d="M-1 1l2-2 M0 6l6-6 M5 7l2-2" fill="none" stroke="#90a69b" stroke-width="1.3"/>
+        </pattern>
+        <pattern id="nq-bakery-services-ar-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="8" r=".75" fill="#cbdad4"/>
+        </pattern>
+        <marker id="nq-bakery-services-ar-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M0 0l7 4-7 4 1.8-4Z" fill="#0d5b63"/>
+        </marker>
+      </defs>
+      <rect width="620" height="370" fill="#fbfdfc"/>
+      <rect width="620" height="320" fill="url(#nq-bakery-services-ar-grid)"/>
+      <g fill="#fafcf9" stroke="none">
+        <path d="M49 32H569V307H49Z"/>
+        <path d="M50 222H569V307H50Z" fill="#f1f5f0"/>
+      </g>
+      <g stroke="#375c5b" stroke-width="2" stroke-linejoin="round" fill="url(#nq-bakery-services-ar-hatch)">
+        <!-- Structural walls have independent service and public door openings. -->
+        <path d="M42 27H578V313H420V306H571V34H50V144H42Z"/>
+        <path d="M42 195H50V306H359V313H42Z"/>
+      </g>
+      <g fill="none" stroke="#79908c" stroke-width="1.4">
+        <path d="M49 195h51 M49 144a51 51 0 0 1 51 51" />
+        <path d="M420 306v-61 M359 306a61 61 0 0 1 61-61" />
+      </g>
+      <!-- Receiving rack with a pair of bakery trays, bench with sink and prep boards. -->
+      <g stroke="#688582" stroke-width="1.6" fill="#e9efea" stroke-linejoin="round">
+        <rect x="63" y="46" width="112" height="53" rx="1"/>
+        <rect x="68" y="51" width="46" height="43"/><rect x="122" y="51" width="47" height="43"/>
+        <path d="M74 61h34m-34 9h34m-34 9h34m-34 9h34m20-27h35m-35 9h35m-35 9h35m-35 9h35" stroke="#94a9a2"/>
+        <rect x="206" y="46" width="174" height="53" rx="1"/>
+        <rect x="214" y="52" width="44" height="40" rx="3" fill="#fafcf9"/>
+        <rect x="217" y="55" width="38" height="34" rx="3"/>
+        <circle cx="239" cy="75" r="2" fill="#69837d"/>
+        <path d="M231 45v11h7v5" fill="none"/>
+        <path d="M268 47v51" />
+        <rect x="284" y="56" width="40" height="28" rx="2" fill="#f6f8f3"/>
+        <rect x="332" y="58" width="30" height="23" rx="2" fill="#f6f8f3"/>
+      </g>
+      <!-- B1 combi oven: control strip, chamber, front handle and cleaning access. -->
+      <g stroke="#0d5b63" stroke-linejoin="round" stroke-width="1.8">
+        <rect x="431" y="44" width="99" height="58" fill="#acd6cd" rx="2"/>
+        <rect x="436" y="49" width="67" height="41" fill="#edf5ef" rx="2"/>
+        <circle cx="470" cy="69" r="14" fill="none"/>
+        <path d="M470 69c-10-1-11-6-8-8 3-3 8 1 8 8Zm0 0c1-10 6-11 8-8 3 3-1 8-8 8Zm0 0c10 1 11 6 8 8-3 3-8-1-8-8Zm0 0c-1 10-6 11-8 8-3-3 1-8 8-8Z" fill="#93b7ac" stroke-width="1"/>
+        <path d="M508 45v56 M441 96h56" fill="none"/>
+        <rect x="513" y="51" width="11" height="7" fill="#799d96" stroke="none"/>
+        <circle cx="518.5" cy="70" r="3.5" fill="none"/>
+        <circle cx="518.5" cy="82" r="2.5" fill="none"/>
+      </g>
+      <!-- The working counter separates staff circulation from the public side. -->
+      <g stroke="#688582" stroke-width="1.7" stroke-linejoin="round">
+        <path d="M179 186H568V224H179Z" fill="#e4ece7"/>
+        <path d="M182 219H567M244 187v31m114-31v31m79-31v31" fill="none"/>
+        <path d="M189 195h37v16h-37Z" fill="#fbfcf7"/>
+        <path d="M252 191h97v23h-97Z" fill="#f5f8f4"/>
+        <path d="M258 195h24v14h-24Zm30 0h24v14h-24Zm30 0h24v14h-24Z" fill="#dee9e2" stroke-width="1"/>
+        <rect x="369" y="192" width="37" height="20" rx="2" fill="#f9faf5"/>
+        <rect x="374" y="195" width="27" height="10" rx="1" fill="#b9d0c8"/>
+        <path d="M188 222H52" stroke="#79908c"/>
+        <path d="M138 222h34 m-34 0a34 34 0 0 0 34-34" fill="none" stroke-dasharray="2.5 3"/>
+        <path d="M139 221h34" stroke="#fbfdfc" stroke-width="3"/>
+        <path d="M173 222v-34" fill="none"/>
+      </g>
+      <!-- Public side, loose café tables and stools in plan. -->
+      <g stroke="#8da49b" stroke-width="1.4" fill="#f8faf5">
+        <circle cx="100" cy="267" r="15"/><circle cx="76" cy="267" r="6"/><circle cx="124" cy="267" r="6"/>
+        <circle cx="188" cy="267" r="15"/><circle cx="164" cy="267" r="6"/><circle cx="212" cy="267" r="6"/>
+        <path d="M506 292h48v10h-48Z" fill="#dfe8dd"/>
+      </g>
+      <g fill="none" stroke="#76948a" stroke-width="1.2">
+        <path d="M26 27h8m8-12v8m536-8v8m8 4h8M26 313h8m8 4v8m536-8v8m8-12h8"/>
+      </g><text x="119" y="127" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">الاستلام</text><text x="296" y="127" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">التحضير</text><text x="499" y="248" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">التسليم</text><rect x="397" y="54" width="37" height="24" rx="2" fill="#0d5b63"/><text x="415.5" y="71" fill="#fff" text-anchor="middle" direction="ltr" font-size="16" font-weight="750">B1</text><g stroke="#0d5b63" stroke-width="1.7" fill="none" stroke-linejoin="round">
+          <path d="M444 102v16l-18 11v12"/>
+          <path d="M480 102v39" stroke-dasharray="4 2"/>
+          <path d="M517 102v16l18 11v12" stroke-dasharray="1 3" stroke-linecap="round"/>
+        </g><g transform="translate(426 154)"><g fill="#194f57" stroke="#18494e" stroke-width="1.8"><rect x="-13" y="-13" width="26" height="26" rx="2"/></g><text x="0" y="5" fill="#fff" text-anchor="middle" direction="ltr" font-size="15" font-weight="750">E</text></g><g transform="translate(480 154)"><g fill="#d0e5e1" stroke="#18494e" stroke-width="1.8"><circle r="13"/></g><text x="0" y="5" fill="#18494e" text-anchor="middle" direction="ltr" font-size="15" font-weight="750">W</text></g><g transform="translate(535 154)"><g fill="#e9d8c5" stroke="#18494e" stroke-width="1.8"><path d="M0 -15 15 0 0 15 -15 0Z"/></g><text x="0" y="5" fill="#18494e" text-anchor="middle" direction="ltr" font-size="15" font-weight="750">D</text></g><g transform="translate(95 345)"><g fill="#194f57" stroke="#18494e" stroke-width="1.8"><rect x="-11" y="-11" width="22" height="22" rx="2"/></g><text x="0" y="5" fill="#fff" text-anchor="middle" direction="ltr" font-size="15" font-weight="750">E</text></g><text x="147" y="351" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">كهرباء</text><g transform="translate(271 345)"><g fill="#d0e5e1" stroke="#18494e" stroke-width="1.8"><circle r="11"/></g><text x="0" y="5" fill="#18494e" text-anchor="middle" direction="ltr" font-size="15" font-weight="750">W</text></g><text x="323" y="351" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">مياه</text><g transform="translate(440 345)"><g fill="#e9d8c5" stroke="#18494e" stroke-width="1.8"><path d="M0 -13 13 0 0 13 -13 0Z"/></g><text x="0" y="5" fill="#18494e" text-anchor="middle" direction="ltr" font-size="15" font-weight="750">D</text></g><text x="492" y="351" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">صرف</text></svg>
