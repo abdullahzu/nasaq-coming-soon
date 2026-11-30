@@ -6,9 +6,14 @@ const campaigns = [
 ]
 
 for (const campaign of campaigns) {
-  test('GA and MEP drawings and campaign links work in ' + campaign.lang, async ({page}) => {
+  test('GA and MEP drawings and campaign links work in ' + campaign.lang, async ({page}, testInfo) => {
     await page.goto(campaign.path + '?utm_source=partner&utm_medium=referral')
     await expect(page.locator('html')).toHaveAttribute('dir', campaign.dir)
+    const photo = page.locator('.gm-hero-photo img')
+    await expect(photo).toBeVisible()
+    await expect.poll(() => photo.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    expect(await photo.getAttribute('src')).toBe('/ga-mep-media/hero.webp')
+    await page.screenshot({path: testInfo.outputPath('kitchen-' + campaign.lang + '.png'), scale: 'css'})
     const enquiryPath = '/' + campaign.lang + '?intent=ga-mep&utm_source=partner&utm_medium=referral#contact'
     await expect(page.locator('.gm-hero-copy .gm-button')).toHaveAttribute('href', enquiryPath)
     const guide = await page.request.get(await page.locator('.gm-hero-copy a[download]').getAttribute('href') as string)
@@ -23,7 +28,20 @@ for (const campaign of campaigns) {
       await expect(figure).toBeHidden()
       await expect(panel.locator('img')).toHaveAttribute('src', '/ga-mep-media/' + layer + '-' + campaign.lang + '.svg')
     }
-    await expect(page.locator('.gm-language')).toHaveAttribute('href', campaign.alternate + '?utm_source=partner&utm_medium=referral')
+    const trigger = page.locator('#gm-panel-services .gm-drawing-link')
+    await trigger.click()
+    const viewer = page.getByRole('dialog')
+    await expect(viewer).toBeVisible()
+    await viewer.getByRole('button', {name: campaign.lang === 'en' ? 'Zoom in' : 'تكبير الرسم'}).click()
+    await expect(viewer.locator('.gm-viewer-viewport')).toHaveAttribute('data-zoomed','true')
+    await viewer.getByRole('button', {name: campaign.lang === 'en' ? 'Close' : 'إغلاق'}).click()
+    await expect(viewer).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+    await expect(page.locator('.gm-language')).toHaveAttribute('href', campaign.alternate + '?utm_source=partner&utm_medium=referral&sheet=services#drawing')
+    await page.locator('.gm-language').click()
+    await expect(page.locator('#gm-services')).toBeChecked()
+    await page.locator('.gm-language').click()
+    await expect(page.locator('#gm-services')).toBeChecked()
     await expect(page.locator('.gm-brief-actions a').first()).toHaveAttribute('href', enquiryPath)
     const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
     expect(fits).toBeTruthy()

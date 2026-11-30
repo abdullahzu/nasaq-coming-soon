@@ -15,12 +15,13 @@ for (const [path, lang, dir] of [['/GA-MEP', 'en', 'ltr'], ['/ar/GA-MEP', 'ar', 
   assert.match(html, /<main\b[^>]*\bid="ga-mep-main"/, path);
   const canonical = html.match(/<link\b(?=[^>]*\brel="canonical")[^>]*>/i)?.[0];
   assert.ok(canonical?.includes('href="' + origin + path + '"'), path);
-  assert.ok(html.includes('/ga-mep-media/share.jpg'), path);
+  assert.match(html, /<img\b[^>]*src="\/ga-mep-media\/hero\.webp"/, path);
+  assert.ok(html.includes('/ga-mep-media/share.jpg?v=counter'), path);
   assert.ok(html.includes('/ga-mep-media/NASAQ_Kitchen_Planning_GA_MEP.pdf'), path);
   console.log('GA + MEP page verified ' + path);
 }
 const campaignImages = [
-  ['share.jpg', 'image/jpeg'], ['NASAQ_Kitchen_Planning_GA_MEP.pdf', 'application/pdf'],
+  ['hero.webp', 'image/webp'], ['hero-small.webp', 'image/webp'], ['share.jpg', 'image/jpeg'], ['NASAQ_Kitchen_Planning_GA_MEP.pdf', 'application/pdf'],
   ...['flow', 'equipment', 'services'].flatMap(layer =>
     ['en', 'ar'].map(lang => [layer + '-' + lang + '.svg', 'image/svg+xml'])),
 ];
