@@ -3,6 +3,36 @@ const origin = process.argv[2];
 if (origin !== 'https://nasaqfb.com') throw new Error('This release check targets the official NASAQ domain.');
 const routes = ['/ar', '/en', '/ar/services', '/en/services', '/ar/concepts', '/en/concepts', '/ar/engagements', '/en/deliverables'];
 const assets = new Set();
+// The campaign has independent English and Arabic routes, outside the catalogue.
+for (const [path, lang, dir] of [['/GA-MEP', 'en', 'ltr'], ['/ar/GA-MEP', 'ar', 'rtl']]) {
+  const response = await fetch(new URL(path, origin), {
+    redirect: 'manual', headers: {'Cache-Control': 'no-cache'}, signal: AbortSignal.timeout(30000),
+  });
+  assert.equal(response.status, 200, path);
+  assert.match(response.headers.get('content-type') || '', /text\/html/i, path);
+  const html = await response.text();
+  assert.match(html, new RegExp('<html[^>]*lang="' + lang + '"[^>]*dir="' + dir + '"'), path);
+  assert.match(html, /<main\b[^>]*\bid="ga-mep-main"/, path);
+  const canonical = html.match(/<link\b(?=[^>]*\brel="canonical")[^>]*>/i)?.[0];
+  assert.ok(canonical?.includes('href="' + origin + path + '"'), path);
+  assert.ok(html.includes('/ga-mep-media/share.jpg'), path);
+  console.log('GA + MEP page verified ' + path);
+}
+const campaignImages = [
+  ['hero.webp', 'image/webp'], ['hero-small.webp', 'image/webp'], ['share.jpg', 'image/jpeg'],
+  ...['flow', 'equipment', 'services'].flatMap(layer =>
+    ['en', 'ar'].map(lang => [layer + '-' + lang + '.svg', 'image/svg+xml'])),
+];
+for (const [file, mime] of campaignImages) {
+  const path = '/ga-mep-media/' + file;
+  const response = await fetch(new URL(path, origin), {
+    redirect: 'manual', headers: {'Cache-Control': 'no-cache'}, signal: AbortSignal.timeout(30000),
+  });
+  assert.equal(response.status, 200, path);
+  assert.equal(response.headers.get('content-type')?.split(';')[0], mime, path);
+  assert.ok((await response.arrayBuffer()).byteLength > 0, path);
+  console.log('GA + MEP asset verified ' + path);
+}
 for (const path of routes) {
   const response = await fetch(new URL(path, origin), {headers:{'Cache-Control':'no-cache'}, signal:AbortSignal.timeout(30000)});
   assert.equal(response.status, 200, path);

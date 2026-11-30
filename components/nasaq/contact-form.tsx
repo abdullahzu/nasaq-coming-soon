@@ -7,10 +7,12 @@ import {t,href,services,concepts,projectTypes,stages,type Language} from '@/cont
 
 export default function ContactForm({lang}:{lang:Language}){
  const [projectType,setProjectType]=useState(''),[service,setService]=useState(''),[concept,setConcept]=useState('')
+ const [campaign,setCampaign]=useState(false)
  const [state,setState]=useState<'idle'|'sending'|'success'|'error'>('idle')
  const [error,setError]=useState(''),[errors,setErrors]=useState<Record<string,string>>({})
  useEffect(()=>{
   const q=new URLSearchParams(location.search),s=q.get('service')||'',c=q.get('concept')||'',p=q.get('type')||''
+  setCampaign(q.get('intent')==='ga-mep')
   if(services.some(x=>x.id===s))setService(s);else if(q.get('intent')==='layout-review')setService('S05')
   if(concepts.some(x=>x.id===c))setConcept(c)
   if(projectTypes.some(x=>x.id===p))setProjectType(p);else if(c==='C11')setProjectType('private')
@@ -22,6 +24,7 @@ export default function ContactForm({lang}:{lang:Language}){
   event.preventDefault();if(state==='sending')return
   const f=event.currentTarget,payload=Object.fromEntries(new FormData(f).entries()) as Record<string,string>
   payload.language=lang;payload.service=service;payload.concept=concept
+  if(campaign)payload.intent='ga-mep'
   const next:Record<string,string>={}
   for(const key of ['name','contact','projectType','note'])if(!payload[key]?.trim())next[key]=t(lang,'يرجى تعبئة هذا الحقل.','Please complete this field.')
   const normal=(payload.contact||'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)),digits=normal.replace(/\D/g,'')
@@ -38,6 +41,7 @@ export default function ContactForm({lang}:{lang:Language}){
  }
  if(state==='success')return <div className="form-success" role="status"><span className="eyebrow">{t(lang,'تم الإرسال','Enquiry sent')}</span><h2>{t(lang,'شكراً لمشاركة مشروعك.','Thank you for sharing your project.')}</h2><p>{t(lang,'تم إرسال رسالتك بنجاح. سيتواصل معك فريق نَسَق بعد مراجعتها.','Your message was sent successfully. The NASAQ team will review it and get back to you.')}</p><a className="text-link" href={href(lang)}>{t(lang,'العودة إلى الرئيسية','Return to the homepage')}</a></div>
  return <form onSubmit={submit} noValidate className="enquiry-form" aria-label={t(lang,'نموذج مناقشة المشروع','Project enquiry form')} aria-busy={state==='sending'}>
+  {campaign&&<p className="interest-note">{t(lang,'مشروع تخطيط المطبخ ومراجعة المعدات وتنسيق التوصيلات','Project brief for kitchen layout, equipment review and MEP coordination')}</p>}
   <p className="form-note">{t(lang,'الحقول المعلّمة بنجمة مطلوبة.','Fields marked with an asterisk are required.')}</p>
   {concept&&<div className="interest-note"><span>{t(lang,'المفهوم محل الاهتمام: ','Concept of interest: ')}{concepts.find(x=>x.id===concept)?.name[lang]}</span><button type="button" onClick={()=>{setConcept('');updateInterest('concept','')}}>{t(lang,'إزالة','Remove')}</button></div>}
   <div className="form-grid">
