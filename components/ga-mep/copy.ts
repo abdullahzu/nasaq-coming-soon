@@ -19,7 +19,7 @@ export const copy = {
     outputLabel: 'Your deliverable',
     exampleKicker: 'Drawing example', exampleHeading: 'Follow one oven through the drawings.',
     exampleIntro: 'In this illustrative bakery café, B1 identifies the same combi oven in all three views. Select a layer to see what changes.',
-    layerLabel: 'Drawing layer', sheet: 'Bakery café', drawingNote: 'Illustrative plan · Not to scale',
+    layerLabel: 'Drawing layer', sheet: 'Bakery café', drawingNote: 'Illustrative plan · Not to scale', fullDrawing: 'Open full-size drawing',
     layerCopy: [
       { label:'Flow', head:'Where the oven belongs', body:'Trace a tray from receiving to prep, through the oven and on to pickup. The team can review the working route before fixing the equipment positions.', alt:'Bakery café plan showing the route from receiving to prep, oven B1 and customer pickup.'},
       { label:'Equipment', head:'What to check before ordering', body:'For B1, compare tray size and batches per hour with the proposed oven. Check its footprint, door swing and service access against the plan.', alt:'The same plan highlights combi oven B1 and identifies its position beside the prep station.'},
@@ -48,7 +48,7 @@ export const copy = {
     outputLabel: 'ما تستلمه',
     exampleKicker: 'مثال توضيحي', exampleHeading: 'تتبّع فرنًا واحدًا عبر المخططات.',
     exampleIntro: 'في مثال المخبز والمقهى، يشير الرمز B1 إلى فرن الكومبي نفسه في المخططات الثلاثة. اختر طبقة لرؤية التفاصيل.',
-    layerLabel: 'طبقة المخطط', sheet: 'مخبز ومقهى', drawingNote: 'رسم توضيحي بمقياس غير معتمد',
+    layerLabel: 'طبقة المخطط', sheet: 'مخبز ومقهى', drawingNote: 'رسم توضيحي، وليس على مقياس رسم', fullDrawing: 'افتح الرسم بالحجم الكامل',
     layerCopy: [
       { label:'الحركة', head:'أين نضع الفرن؟', body:'تتبّع مسار الصينية من الاستلام إلى التحضير، ثم إلى الفرن ونقطة التسليم. يراجع الفريق هذا المسار قبل تثبيت مواقع المعدات.', alt:'مخطط يبيّن مسار الإنتاج من الاستلام إلى التحضير ثم الفرن B1 ونقطة تسليم الطلبات.'},
       { label:'المعدات', head:'ماذا نراجع قبل الشراء؟', body:'للفرن B1، نقارن مقاس الصواني وعدد الدفعات المطلوبة في الساعة بقدرة الطراز المقترح، ثم نتحقق من أبعاده ومساحة فتح الباب والوصول للصيانة.', alt:'المخطط نفسه يبرز فرن الكومبي B1 وموقعه بجوار محطة التحضير.'},

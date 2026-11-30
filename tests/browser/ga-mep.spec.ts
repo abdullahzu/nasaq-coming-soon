@@ -22,5 +22,9 @@ for (const campaign of campaigns) {
     await expect(page.locator('.gm-brief-actions a').first()).toHaveAttribute('href', '/' + campaign.lang + '?intent=ga-mep&utm_source=partner&utm_medium=referral#contact')
     const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
     expect(fits).toBeTruthy()
+    await page.locator('.gm-brief-actions a').first().click()
+    await expect(page.locator('form.enquiry-form .interest-note')).toContainText(
+      campaign.lang === 'en' ? 'MEP coordination' : 'تنسيق التوصيلات'
+    )
   })
 }

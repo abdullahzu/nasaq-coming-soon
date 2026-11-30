@@ -63,7 +63,7 @@ export default function CampaignPage({lang}: {lang: CampaignLanguage}) {
             {layers.map((key, i) => <figure className={'gm-panel gm-panel-'+key} id={'gm-panel-'+key} key={key}>
               <div className="gm-drawing-label"><strong>{c.sheet}</strong><span>{c.drawingNote}</span></div>
               <img src={'/ga-mep-media/'+key+'-'+lang+'.svg'} alt={c.layerCopy[i].alt} width="620" height="370" loading="lazy"/>
-              <figcaption><strong>{c.layerCopy[i].head}</strong><p>{c.layerCopy[i].body}</p></figcaption>
+              <figcaption><strong>{c.layerCopy[i].head}</strong><p>{c.layerCopy[i].body}</p><a className="gm-full-size" href={'/ga-mep-media/'+key+'-'+lang+'.svg'}>{c.fullDrawing}</a></figcaption>
             </figure>)}
           </fieldset>
           <aside className="gm-handoff"><h3>{c.handover}</h3><p>{c.handoverBody}</p></aside>

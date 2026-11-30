@@ -9,6 +9,8 @@
 .gm a { color: inherit; text-decoration: none; }
 .gm a:focus-visible,.gm .gm-radio:focus-visible + label { outline: 3px solid #308b7e; outline-offset: 4px; }
 .gm-wrap { width:min(1280px, calc(100% - clamp(40px, 9vw, 152px))); margin-inline:auto; }
+.gm .skip { color:#fff; }
+.gm .gm-full-size { display:inline-flex; min-height:44px; align-items:center; color:var(--teal); text-decoration:underline; text-underline-offset:4px; font-size:.9rem; font-weight:700; }
 .gm-top { background:#fff; border-bottom:1px solid #e4ebe8; }
 .gm-nav { display:flex; align-items:center; justify-content:space-between; gap:32px; min-height:82px; }
 .gm-logo { display:block; flex:none; }
@@ -64,7 +66,7 @@
 .gm-ex-intro { padding-top:12px; }
 .gm .gm-summary { font-size:clamp(1.02rem,1.28vw,1.22rem); line-height:1.72; color:var(--muted); margin-top:20px; max-width:56ch; }
 .gm-sheets { grid-column:2; grid-row:1 / span 2; min-width:0; padding:0; border:0; }
-.gm-legend,.gm-sr,.gm-radio { position:absolute; inline-size:1px; block-size:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+.gm-sr,.gm-radio { position:absolute; inline-size:1px; block-size:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
 .gm-tab { display:inline-flex; min-height:44px; align-items:center; justify-content:center; padding:8px clamp(14px,2vw,27px); margin-inline-end:5px; background:white; border:1px solid #a9bbb4; border-radius:3px; font-size:.94rem; font-weight:700; cursor:pointer; color:#365751; }
 .gm-tab:hover { background:#f4faf7; }
 .gm-radio:checked + .gm-tab { background:var(--teal); border-color:var(--teal); color:white; }
