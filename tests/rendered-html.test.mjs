@@ -120,3 +120,27 @@ test('FOH investor page renders after authentication', {skip: !fohPassword}, asy
  assert.ok(html.includes('mailto:growth@nasaqfb.com'))
  assert.ok(!html.includes('Runtime Error'))
 })
+
+test('Asmaa reader routes validate name, topic and language deep links',async()=>{
+ const cases=[
+  ['/Asmaa','/Asmaa/experience.html'],
+  ['/Asmaa?name=1','/Asmaa/experience.html#name-01'],
+  ['/Asmaa?name=99','/Asmaa/experience.html#name-99'],
+  ['/Asmaa?name=12&lang=en','/Asmaa/experience.html?lang=en#name-12'],
+  ['/Asmaa?topic=3-2','/Asmaa/experience.html#topic-3-02'],
+  ['/Asmaa?topic=5-13&lang=en','/Asmaa/experience.html?lang=en#topic-5-13'],
+  ['/Asmaa?name=9&topic=4-3','/Asmaa/experience.html#topic-4-03'],
+  ['/Asmaa?name=0','/Asmaa/experience.html'],
+  ['/Asmaa?name=100','/Asmaa/experience.html'],
+  ['/Asmaa?name=1%2Ffoo','/Asmaa/experience.html'],
+  ['/Asmaa?topic=4-5','/Asmaa/experience.html'],
+  ['/Asmaa?topic=5-14','/Asmaa/experience.html'],
+  ['/Asmaa?topic=3-2&lang=x','/Asmaa/experience.html#topic-3-02']
+ ]
+ for(const [path,src] of cases){
+   const res=await get(path),html=await res.text()
+   assert.equal(res.status,200,path)
+   assert.ok(html.includes('src="'+src+'"'),path+' missing iframe URL '+src)
+   assert.ok(html.includes('rel="nofollow"')||html.includes('noindex'),'Public preview must not be indexed')
+ }
+})
