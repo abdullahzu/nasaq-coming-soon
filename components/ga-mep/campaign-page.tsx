@@ -61,12 +61,12 @@ export default function CampaignPage({lang}: {lang: CampaignLanguage}) {
 
       <section className="gm-wrap gm-drawing-layout" id="drawing" aria-labelledby="drawing-heading">
         <div className="gm-drawing-intro">
-          <p className="gm-eyebrow">{c.exampleHeading}</p>
           <h2 id="drawing-heading">{c.drawingHeading}</h2>
           <p>{c.drawingIntro}</p>
           <dl className="gm-record">
             {c.record.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
           </dl>
+          <a className="gm-text-link gm-concepts-link" href={'/' + lang + '/concepts'}>{c.otherConcepts}<ArrowRight size={16} className="gm-arrow" aria-hidden="true"/></a>
         </div>
         <div className="gm-desk">
             <fieldset className="gm-sheets">
@@ -76,7 +76,7 @@ export default function CampaignPage({lang}: {lang: CampaignLanguage}) {
                 <label className="gm-tab" htmlFor={'gm-' + file}><Icon size={15} aria-hidden="true"/>{c.layerCopy[i].label}</label>
               </Fragment>)}
               {drawings.map(({file}, i) => <figure className={'gm-panel gm-panel-' + file} id={'gm-panel-' + file} key={file}>
-                <DrawingLink src={'/ga-mep-media/' + file + '-' + lang + '.svg'} alt={c.layerCopy[i].alt} label={c.fullDrawing} title={c.layerCopy[i].head} lang={lang}/>
+                <DrawingLink src={'/ga-mep-media/' + file + '-' + lang + '.svg'} alt={c.layerCopy[i].alt} label={c.fullDrawing} title={c.exampleHeading + ' · ' + c.layerCopy[i].head} lang={lang}/>
                 <figcaption><h3>{c.layerCopy[i].head}</h3><p>{c.layerCopy[i].body}</p></figcaption>
               </figure>)}
             </fieldset>

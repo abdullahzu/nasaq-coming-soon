@@ -2,8 +2,8 @@
       role="img" aria-labelledby="nq-bakery-flow-en-title nq-bakery-flow-en-desc"
       style="display:block;max-width:100%;height:auto;direction:ltr"
       font-family="'Noto Sans Arabic','Noto Sans',Arial,sans-serif">
-      <title id="nq-bakery-flow-en-title">Bakery café plan · Production flow</title>
-      <desc id="nq-bakery-flow-en-desc">Deliveries enter at receiving. Ingredients move to storage, then to the prep bench and oven B1. Baked goods go to the pickup counter. Customers enter from the opposite side.</desc>
+      <title id="nq-bakery-flow-en-title">Bakery café example · Production flow</title>
+      <desc id="nq-bakery-flow-en-desc">In this bakery café example, deliveries arrive at receiving. Ingredients move to storage, then to the prep bench and oven B1. Baked goods go to the pickup counter. Customers enter from the opposite side.</desc>
       <defs>
         <pattern id="nq-bakery-flow-en-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
           <rect width="6" height="6" fill="#e0e8e4"/>
@@ -18,6 +18,7 @@
       </defs>
       <rect width="620" height="370" fill="#fbfdfc"/>
       <rect width="620" height="320" fill="url(#nq-bakery-flow-en-grid)"/>
+      <text class="example-caption" x="56" y="18" direction="ltr" text-anchor="start" font-size="17" font-weight="600" fill="#38574f">Bakery café example</text>
       <g fill="#fafcf9" stroke="none">
         <path d="M49 32H569V307H49Z"/>
         <path d="M50 222H569V307H50Z" fill="#f1f5f0"/>

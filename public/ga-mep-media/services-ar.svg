@@ -2,8 +2,8 @@
       role="img" aria-labelledby="nq-bakery-services-ar-title nq-bakery-services-ar-desc"
       style="display:block;max-width:100%;height:auto;direction:ltr"
       font-family="'Noto Sans Arabic','Noto Sans',Arial,sans-serif">
-      <title id="nq-bakery-services-ar-title">مخطط مخبز ومقهى · توصيلات المعدات</title>
-      <desc id="nq-bakery-services-ar-desc">تظهر عند الفرن B1 رموز توصيلات الكهرباء والمياه والصرف كمثال. تُحدَّد المتطلبات الفعلية حسب الطراز المعتمد.</desc>
+      <title id="nq-bakery-services-ar-title">مثال لمخطط مخبز ومقهى · توصيلات المعدات</title>
+      <desc id="nq-bakery-services-ar-desc">في هذا المثال لمخبز ومقهى، تبيّن الرموز عند الفرن B1 نقاط توصيل الكهرباء والمياه والصرف. ويحدّد الطراز المختار متطلبات التوصيل.</desc>
       <defs>
         <pattern id="nq-bakery-services-ar-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
           <rect width="6" height="6" fill="#e0e8e4"/>
@@ -18,6 +18,7 @@
       </defs>
       <rect width="620" height="370" fill="#fbfdfc"/>
       <rect width="620" height="320" fill="url(#nq-bakery-services-ar-grid)"/>
+      <text class="example-caption" x="564" y="18" direction="rtl" text-anchor="start" font-size="17" font-weight="600" fill="#38574f">مثال لمخطط مخبز ومقهى</text>
       <g fill="#fafcf9" stroke="none">
         <path d="M49 32H569V307H49Z"/>
         <path d="M50 222H569V307H50Z" fill="#f1f5f0"/>
