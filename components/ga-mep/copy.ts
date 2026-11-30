@@ -17,7 +17,8 @@ export const copy = {
     intro: 'We design for restaurants, cafés and central kitchens. From table service to batch production, the way your team works shapes the layout, equipment and connections.',
     heroAlt: 'A sunlit stone café counter with an espresso machine, pastry display and open kitchen.',
     explore: 'See a bakery café example',
-    drawingHeading: 'Example layout for a bakery café',
+    drawingContext: 'Example layout for a bakery café',
+    drawingHeading: 'Where does the oven go?',
     drawingIntro: 'In this example, one decision connects the three drawings. The bakers need an oven they can load from the prep bench, close to pickup and within reach of power, water and drainage.',
     otherConcepts: 'Explore other kitchen concepts',
     record: [
@@ -96,7 +97,8 @@ export const copy = {
     intro: 'نصمّم مطابخ المطاعم والمقاهي والمطابخ المركزية. سواء كان فريقك يقدّم الطلبات إلى الطاولات أو يُنتج الوجبات على دفعات، نحدّد توزيع المحطّات والمعدات ونقاط التوصيل وفق طريقة عمله.',
     heroAlt: 'كاونتر مقهى حجري تضيئه الشمس، تعلوه آلة قهوة وواجهة عرض معجنات، وخلفه مطبخ مفتوح.',
     explore: 'شاهد مثال المخبز والمقهى',
-    drawingHeading: 'مثال تطبيقي لمخطط مخبز ومقهى',
+    drawingContext: 'مثال تطبيقي لمخطط مخبز ومقهى',
+    drawingHeading: 'أين نضع الفرن؟',
     drawingIntro: 'في هذا المثال، تربط المخططات الثلاثة بين موقع الفرن وطريقة تشغيله وتجهيزاته. يحتاج الخبّاز إلى نقل الصواني من طاولة التحضير إلى فرن قريب من كاونتر التسليم ومن نقاط الكهرباء والمياه والصرف.',
     otherConcepts: 'استكشف أنواع المشاريع الأخرى',
     record: [
