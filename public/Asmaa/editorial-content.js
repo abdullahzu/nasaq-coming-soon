@@ -45,13 +45,19 @@ showLinks(further,references);
 }
 const prevOpen=openName;openName=function(i,updateURL=true){prevOpen(i,updateURL);nameContent();};
 const prevUpdate=updateTopicText;updateTopicText=function(){prevUpdate();topicContent();};
-const prevSetLang=setLang;setLang=function(lang){prevSetLang(lang);document.title=lang==='ar'?'أسماء الله الحسنى | المعاني والمصادر':'The Most Beautiful Names | Meanings and sources';if($id('detail').open)nameContent();if($id('topicReader').open)topicContent();};
+const prevSetLang=setLang;setLang=function(lang){prevSetLang(lang);document.title=lang==='ar'?'أسماء الله الحسنى | المعاني والمصادر':'The Most Beautiful Names | Meanings and sources';if($id('detail').open)nameContent();if($id('topicReader').open)topicContent();updateShareLanguage(lang);};
 const style=document.createElement('style');style.textContent=`
 .source-reading{display:grid;gap:12px;margin:12px 0 18px;text-align:start}.source-reading h4{font-size:clamp(16px,2.2vw,21px);font-weight:650;line-height:1.8;color:#305b4b;margin:0}.source-reading p{font-size:clamp(13px,1.4vw,15px);line-height:2.05;color:#4b6b5b;margin:0}.source-reading .verse-note{color:#376953;background:rgba(225,240,229,.52);padding:11px 14px;border-radius:12px}.source-reading .living-reference{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;color:#356e56;background:#eff6ef;border:1px solid #d1e2d5;border-radius:11px;padding:10px 14px;text-decoration:none;font-size:12px;line-height:1.8}.source-reading .living-reference:hover{background:#e1f0e5}.source-reading .living-reference:focus-visible{outline:3px solid #478f7a;outline-offset:2px}
 .reader-panel > .reader-empty,.reader-panel > .reader-two-cols,.reader-panel > .reader-statusline,.reader-panel > .reader-source-fields,.reader-panel > .reader-small{display:none}
 .topic-panel > p[data-i18n],.topic-panel > .reader-two-cols,.topic-panel > .reader-source-fields{display:none}
 .editorial-path,.chapter-availability{display:none!important}
 .reader-edition{opacity:.78}.reader-panel{min-height:195px}
+.reader-share-btn{flex-shrink:0;border:1px solid #c3d7c8;border-radius:999px;background:#edf6ee;color:#315f4a;padding:8px 13px;font-family:inherit;font-size:12px;cursor:pointer;line-height:1.6}
+.reader-share-btn:hover{background:#e0f0e5}
+.reader-share-btn:focus-visible{outline:3px solid #468b75;outline-offset:3px}
+#detail .reading-utilities,.topic-subhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reader-share-feedback{font-size:12px;line-height:1.8;overflow-wrap:anywhere;color:#35664e;margin:7px 0}
+
 `;document.head.append(style);
 /* Full reference details now live on the dedicated /Asmaa/updates page. */
 document.querySelectorAll('[data-i18n="chapterPending"]').forEach(el=>el.textContent=messages[getLang()].chapterPending);
@@ -98,7 +104,78 @@ document.querySelectorAll('[data-go-topic]').forEach(b=>{
  b.addEventListener('click',()=>{const p=b.getAttribute('data-go-topic').split(':').map(Number);const returnTo='#'+(b.closest('.story-section')?.id||'chapters');showTopic(p[0],p[1]);topicReturnHash=returnTo;});
 });
 
+
+/* Reader deep links: the parent /Asmaa page parses and validates these parameters.
+   All controls are client-side; no analytics, external service or editorial DB is touched. */
+function readerShareLink(kind){
+ const url=new URL('/Asmaa',location.origin);
+ const lang=getLang();
+ if(kind==='name')url.searchParams.set('name',String(state.selected+1));
+ if(kind==='topic'&&topicContext)url.searchParams.set('topic',topicContext.chapter+'-'+(topicContext.index+1));
+ if(lang==='en')url.searchParams.set('lang','en');
+ return url.href;
+}
+let shareFeedback;
+function copyReadingLink(kind){
+ const value=readerShareLink(kind),isAr=getLang()==='ar';
+ const notify=(ok)=>{
+   if(!shareFeedback)return;
+   shareFeedback.textContent=ok?(isAr?'تم نسخ رابط القراءة':'Reading link copied'):(isAr?'تعذر النسخ التلقائي. انسخ الرابط: ':'Copy this link: ')+(!ok?value:'');
+   shareFeedback.title=ok?'':value;
+ };
+ (async()=>{
+   let copied=false;
+   try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);copied=true;}}catch{}
+   if(!copied){
+     const field=document.createElement('textarea');
+     field.value=value;field.setAttribute('aria-label',isAr?'رابط القراءة':'Reading link');
+     field.style.cssText='position:fixed;inset-inline-start:-9999px;top:0;';
+     document.body.append(field);field.select();
+     try{copied=document.execCommand('copy');}catch{}
+     field.remove();
+   }
+   notify(copied);
+ })();
+}
+function makeShareButton(kind){
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='reader-share-btn';
+ btn.dataset.shareKind=kind;
+ btn.addEventListener('click',()=>copyReadingLink(kind));
+ return btn;
+}
+function updateShareLanguage(lang){
+ const ar=lang==='ar';
+ document.querySelectorAll('.reader-share-btn').forEach(b=>{
+   b.textContent=ar?'نسخ رابط القراءة ↗':'Copy reading link ↗';
+   b.setAttribute('aria-label',ar?'نسخ رابط هذه القراءة':'Copy link to this reading');
+ });
+ const foot=document.querySelector('.stagefoot span:last-child');
+ if(foot)foot.textContent=ar?'الأسماء الحسنى · المعاني والمصادر':'THE BEAUTIFUL NAMES · MEANINGS & SOURCES';
+}
+function setupShareControls(){
+ const util=document.querySelector('#detail .reading-utilities');
+ const topicBar=document.querySelector('#topicReader .topic-subhead');
+ if(!util||!topicBar)return;
+ util.append(makeShareButton('name'));
+ topicBar.append(makeShareButton('topic'));
+ shareFeedback=document.createElement('div');shareFeedback.className='reader-share-feedback';
+ shareFeedback.setAttribute('role','status');shareFeedback.setAttribute('aria-live','polite');
+ document.querySelector('#detail .dialog-content')?.append(shareFeedback);
+ const topicFeedback=document.createElement('div');topicFeedback.className='reader-share-feedback';
+ topicFeedback.setAttribute('role','status');topicFeedback.setAttribute('aria-live','polite');
+ topicBar.after(topicFeedback);
+ document.querySelectorAll('.reader-share-btn').forEach(b=>b.addEventListener('click',()=>{
+   shareFeedback=b.dataset.shareKind==='name'?shareFeedback:topicFeedback;
+   shareFeedback.textContent='';
+ }));
+}
+
 prevSetLang(state.lang);
+setupShareControls();
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+if(requestedLanguage==='en'&&getLang()!=='en')setLang('en');
+else updateShareLanguage(getLang());
 if($id('detail').open)nameContent();
 if($id('topicReader').open)topicContent();
 })();

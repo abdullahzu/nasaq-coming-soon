@@ -1,7 +1,7 @@
 {
-  "release": "v8.6-home-sections",
-  "date": "2026-10-30",
-  "source": "v7.4 matrix/gallery unchanged; v8.6 post-matrix editorial sections",
+  "release": "v8.7-reader-links",
+  "date": "2026-11-30",
+  "source": "v7.4 matrix/gallery unchanged; reader share buttons and validated deep links",
   "sha256": "e61064a0ae58991fec632a943d4955a5d1c81eae8c5b7336b306293976d95c10",
   "scholarlyApproved": false,
   "containsCMS": false,
@@ -11,5 +11,12 @@
     "02 ilhad in Allah's Names",
     "03 learning, supplication, dhikr and reflection",
     "05 references moved to dedicated page"
-  ]
+  ],
+  "editorialSha256": "4a6a4ec38cd8782c953bb958a2ae5822578687c18d1ab5acdcc6be86be874b53",
+  "features": {
+    "shareableNames": true,
+    "shareableTopics": true,
+    "bilingualDeepLinks": true,
+    "sourceReferences": true
+  }
 }

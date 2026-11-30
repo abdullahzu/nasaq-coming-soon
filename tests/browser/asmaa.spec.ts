@@ -1,0 +1,36 @@
+import {test,expect} from '@playwright/test'
+
+test('Asmaa interactive matrix and deep-linked reading work in the real Worker build',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.route(/fonts\.(?:googleapis|gstatic)\.com/,route=>route.abort())
+  let errors:string[]=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  const main=await page.goto('/Asmaa')
+  expect(main?.status()).toBe(200)
+  const app=page.frameLocator('iframe[title^="أسماء الله الحسنى"]')
+  await expect(app.locator('.name-window')).toHaveCount(99)
+  const name=await page.goto('/Asmaa?name=1')
+  expect(name?.status()).toBe(200)
+  await expect(app.locator('#detail')).toBeVisible()
+  await expect(app.locator('#detailName')).toContainText('الرَّحْمَن')
+  await expect(app.locator('.reader-share-btn[data-share-kind="name"]')).toBeVisible()
+  await app.locator('.reader-share-btn[data-share-kind="name"]').click()
+  await expect(app.locator('#detail .reader-share-feedback')).toContainText('رابط')
+  const topic=await page.goto('/Asmaa?topic=5-13&lang=en')
+  expect(topic?.status()).toBe(200)
+  await expect(app.locator('#topicReader')).toBeVisible()
+  await expect(app.locator('html')).toHaveAttribute('lang','en')
+  await expect(app.locator('.reader-share-btn[data-share-kind="topic"]')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('Asmaa rejects invalid deep links without losing the gallery',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.route(/fonts\.(?:googleapis|gstatic)\.com/,route=>route.abort())
+  const r=await page.goto('/Asmaa?name=100&topic=4-99')
+  expect(r?.status()).toBe(200)
+  const app=page.frameLocator('iframe[title^="أسماء الله الحسنى"]')
+  await expect(app.locator('.name-window')).toHaveCount(99)
+  await expect(app.locator('#detail')).not.toBeVisible()
+  await expect(app.locator('#topicReader')).not.toBeVisible()
+})
