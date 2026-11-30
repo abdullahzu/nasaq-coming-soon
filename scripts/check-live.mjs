@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 const origin = process.argv[2];
 if (origin !== 'https://nasaqfb.com') throw new Error('This release check targets the official NASAQ domain.');
 const routes = ['/ar', '/en', '/ar/services', '/en/services', '/ar/concepts', '/en/concepts', '/ar/engagements', '/en/deliverables'];
@@ -16,6 +17,7 @@ for (const [path, lang, dir] of [['/GA-MEP', 'en', 'ltr'], ['/ar/GA-MEP', 'ar', 
   const canonical = html.match(/<link\b(?=[^>]*\brel="canonical")[^>]*>/i)?.[0];
   assert.ok(canonical?.includes('href="' + origin + path + '"'), path);
   assert.match(html, /<img\b[^>]*src="\/ga-mep-media\/hero\.webp"/, path);
+  assert.ok(html.includes(lang === 'en' ? 'around your concept.' : 'يبدأ بفكرة مشروعك.'), path);
   assert.ok(html.includes('/ga-mep-media/share.jpg?v=counter'), path);
   assert.ok(html.includes('/ga-mep-media/NASAQ_Kitchen_Planning_GA_MEP.pdf'), path);
   console.log('GA + MEP page verified ' + path);
@@ -32,7 +34,9 @@ for (const [file, mime] of campaignImages) {
   });
   assert.equal(response.status, 200, path);
   assert.equal(response.headers.get('content-type')?.split(';')[0], mime, path);
-  assert.ok((await response.arrayBuffer()).byteLength > 0, path);
+  const deployed = Buffer.from(await response.arrayBuffer());
+  const expected = await readFile(new URL('../public' + path, import.meta.url));
+  assert.ok(deployed.equals(expected), 'Deployed asset differs from the release: ' + path);
   console.log('GA + MEP asset verified ' + path);
 }
 for (const path of routes) {
