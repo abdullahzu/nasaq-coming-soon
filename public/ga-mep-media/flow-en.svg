@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" width="620" height="370"
+<svg lang="en" xml:lang="en" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" width="620" height="370"
       role="img" aria-labelledby="nq-bakery-flow-en-title nq-bakery-flow-en-desc"
       style="display:block;max-width:100%;height:auto;direction:ltr"
       font-family="'Noto Sans Arabic','Noto Sans',Arial,sans-serif">
       <title id="nq-bakery-flow-en-title">Bakery café plan · Production flow</title>
-      <desc id="nq-bakery-flow-en-desc">The receiving door opens onto the staff aisle. Food moves to the preparation bench, oven B1 and pickup counter. Customers enter from the opposite side.</desc>
+      <desc id="nq-bakery-flow-en-desc">The receiving door opens onto the staff aisle. Food moves to the preparation bench, oven B1 and pickup counter. Customers enter from the opposite side. This schematic is not to scale.</desc>
       <defs>
         <pattern id="nq-bakery-flow-en-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
           <rect width="6" height="6" fill="#e0e8e4"/>
@@ -17,6 +17,7 @@
         </marker>
       </defs>
       <rect width="620" height="370" fill="#fbfdfc"/>
+      <g transform="translate(24.8 0) scale(0.92)">
       <rect width="620" height="320" fill="url(#nq-bakery-flow-en-grid)"/>
       <g fill="#fafcf9" stroke="none">
         <path d="M49 32H569V307H49Z"/>
@@ -83,4 +84,10 @@
           <path d="M218 152h113" stroke-dasharray="5 4" marker-end="url(#nq-bakery-flow-en-arrow)"/>
           <path d="M344 152h119" stroke-dasharray="5 4" marker-end="url(#nq-bakery-flow-en-arrow)"/>
           <path d="M476 152h18q6 0 6 6v23" stroke-dasharray="5 4" marker-end="url(#nq-bakery-flow-en-arrow)"/>
-        </g><path d="M181 344h44" fill="none" stroke="#0d5b63" stroke-width="2.8" stroke-dasharray="5 4" marker-end="url(#nq-bakery-flow-en-arrow)"/><text x="320" y="351" fill="#18494e" text-anchor="middle" direction="ltr" font-size="18" font-weight="600">Production flow</text></svg>
+        </g><path d="M181 344h44" fill="none" stroke="#0d5b63" stroke-width="2.8" stroke-dasharray="5 4" marker-end="url(#nq-bakery-flow-en-arrow)"/><text x="320" y="351" fill="#18494e" text-anchor="middle" direction="ltr" font-size="18" font-weight="600">Production flow</text>
+      </g>
+      <path d="M42 339H578" stroke="#cbd7d0" fill="none" />
+      <text class="sheet-scale" x="42" y="360" fill="#405d54"
+            font-size="14" font-weight="600" direction="ltr"
+            text-anchor="start">Schematic · Not to scale</text>
+    </svg>

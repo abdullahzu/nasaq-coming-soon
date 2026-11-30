@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" width="620" height="370"
+<svg lang="ar" xml:lang="ar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" width="620" height="370"
       role="img" aria-labelledby="nq-bakery-equipment-ar-title nq-bakery-equipment-ar-desc"
       style="display:block;max-width:100%;height:auto;direction:ltr"
       font-family="'Noto Sans Arabic','Noto Sans',Arial,sans-serif">
       <title id="nq-bakery-equipment-ar-title">مخطط مخبز ومقهى · اختيار المعدات</title>
-      <desc id="nq-bakery-equipment-ar-desc">يقع فرن الكومبي B1 بمحاذاة الجدار الخلفي بالقرب من طاولة التحضير وكاونتر التسليم. يحمل الفرن الرمز نفسه في جدول المعدات.</desc>
+      <desc id="nq-bakery-equipment-ar-desc">يقع فرن الكومبي B1 بمحاذاة الجدار الخلفي بالقرب من طاولة التحضير وكاونتر التسليم. يحمل الفرن الرمز نفسه في جدول المعدات. هذا المخطط توضيحي ودون مقياس رسم.</desc>
       <defs>
         <pattern id="nq-bakery-equipment-ar-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
           <rect width="6" height="6" fill="#e0e8e4"/>
@@ -17,6 +17,7 @@
         </marker>
       </defs>
       <rect width="620" height="370" fill="#fbfdfc"/>
+      <g transform="translate(24.8 0) scale(0.92)">
       <rect width="620" height="320" fill="url(#nq-bakery-equipment-ar-grid)"/>
       <g fill="#fafcf9" stroke="none">
         <path d="M49 32H569V307H49Z"/>
@@ -80,4 +81,10 @@
         <path d="M26 27h8m8-12v8m536-8v8m8 4h8M26 313h8m8 4v8m536-8v8m8-12h8"/>
       </g><text x="119" y="127" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">الاستلام</text><text x="296" y="127" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">التحضير</text><text x="499" y="248" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">التسليم</text><text x="480" y="127" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">الخَبز</text><rect x="397" y="54" width="37" height="24" rx="2" fill="#0d5b63"/><text x="415.5" y="71" fill="#fff" text-anchor="middle" direction="ltr" font-size="16" font-weight="750">B1</text><g fill="none" stroke="#0d5b63" stroke-width="3.6">
           <path d="M424 56V39h18m76 0h17v17m0 36v16h-17m-75 0h-19V92"/>
-        </g><rect x="206" y="333" width="38" height="25" rx="2" fill="#0d5b63"/><text x="225" y="351" fill="#fff" text-anchor="middle" direction="ltr" font-size="16" font-weight="750">B1</text><text x="316" y="351" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">فرن كومبي</text></svg>
+        </g><rect x="206" y="333" width="38" height="25" rx="2" fill="#0d5b63"/><text x="225" y="351" fill="#fff" text-anchor="middle" direction="ltr" font-size="16" font-weight="750">B1</text><text x="316" y="351" fill="#18494e" text-anchor="middle" direction="rtl" font-size="20" font-weight="600">فرن كومبي</text>
+      </g>
+      <path d="M42 339H578" stroke="#cbd7d0" fill="none" />
+      <text class="sheet-scale" x="578" y="360" fill="#405d54"
+            font-size="14" font-weight="600" direction="rtl"
+            text-anchor="start">مخطط توضيحي، دون مقياس رسم</text>
+    </svg>

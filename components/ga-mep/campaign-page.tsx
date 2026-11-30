@@ -1,80 +1,98 @@
 import {Fragment} from 'react'
-import {Cable, DraftingCompass, PanelsTopLeft, Globe2, Mail} from 'lucide-react'
+import {ArrowRight, Cable, Download, DraftingCompass, Expand, Globe2, Layers2, Mail, PanelsTopLeft, Route} from 'lucide-react'
 import {copy, type CampaignLanguage} from './copy'
 import {campaignPaths} from './metadata'
 import CampaignLink from './campaign-link'
 import './campaign.css'
 
-const layers = ['flow', 'equipment', 'services'] as const
-const icons = [DraftingCompass, PanelsTopLeft, Cable]
+const drawings = [
+  {file: 'flow', icon: Route},
+  {file: 'equipment', icon: PanelsTopLeft},
+  {file: 'services', icon: Cable},
+] as const
+const guide = '/ga-mep-media/NASAQ_Kitchen_Planning_GA_MEP.pdf'
 
 export default function CampaignPage({lang}: {lang: CampaignLanguage}) {
   const c = copy[lang]
   const other = lang === 'en' ? 'ar' : 'en'
+  const enquiry = '/' + lang + '?intent=ga-mep#contact'
   const email = 'mailto:growth@nasaqfb.com?subject=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.emailBody)
+
   return <div className="gm" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
     <a className="skip" href="#ga-mep-main">{c.skip}</a>
-    <header className="gm-top"><div className="gm-wrap gm-nav">
-      <a className="gm-logo" href={'/' + lang} aria-label={c.home}>
-        <img src="/brand/nasaq-horizontal.webp" alt="NASAQ | نَسَق" width="180" height="59"/>
-      </a>
-      <nav aria-label={c.nav}><a href="#scope">{c.scope}</a><a href="#drawing">{c.example}</a></nav>
-      <div className="gm-tools"><CampaignLink className="gm-language" href={campaignPaths[other]} lang={other} hrefLang={other}><Globe2 size={16} aria-hidden="true"/>{c.other}</CampaignLink>
-        <a className="gm-button gm-header-cta" href="#brief">{c.discuss}</a></div>
-    </div></header>
+    <header className="gm-top">
+      <div className="gm-wrap gm-nav">
+        <a className="gm-logo" href={'/' + lang} aria-label={c.home}>
+          <img src="/brand/nasaq-horizontal.webp" alt="NASAQ | نَسَق" width="180" height="59"/>
+        </a>
+        <nav aria-label={c.nav}><a href="#drawing">{c.example}</a><a href="#scope">{c.scope}</a></nav>
+        <div className="gm-tools">
+          <CampaignLink className="gm-language" href={campaignPaths[other]} lang={other} hrefLang={other}><Globe2 aria-hidden="true" size={16}/>{c.other}</CampaignLink>
+          <CampaignLink className="gm-button gm-header-cta" href={enquiry}>{c.discuss}</CampaignLink>
+        </div>
+      </div>
+    </header>
 
     <main id="ga-mep-main" tabIndex={-1}>
       <section className="gm-hero" aria-labelledby="gm-title">
-        <div className="gm-hero-inner">
+        <div className="gm-wrap gm-hero-grid">
           <div className="gm-hero-copy">
-            <div className="gm-kicker gm-hero-label"><span className="gm-rule" aria-hidden="true"/>{c.kicker}</div>
+            <p className="gm-eyebrow">{c.kicker}</p>
             <h1 id="gm-title">{c.h1} <span>{c.accent}</span></h1>
-            <p>{c.intro}</p>
-            <div className="gm-actions"><a className="gm-button gm-light" href="#brief">{c.discuss}</a><a className="gm-under" href="#drawing">{c.example}</a></div>
+            <p className="gm-intro">{c.intro}</p>
+            <div className="gm-actions">
+              <CampaignLink className="gm-button" href={enquiry}>{c.discuss}<ArrowRight size={18} className="gm-arrow" aria-hidden="true"/></CampaignLink>
+              <a className="gm-text-link" href={guide} download><Download size={16} aria-hidden="true"/>{c.download}</a>
+            </div>
           </div>
-          <figure className="gm-photo">
-            <img src="/ga-mep-media/hero.webp" srcSet="/ga-mep-media/hero-small.webp 770w, /ga-mep-media/hero.webp 1450w" sizes="(max-width: 800px) 100vw, 56vw" alt={c.heroAlt} width="1450" height="967" fetchPriority="high"/>
-            <figcaption><span>{c.caption}</span><span>{c.concept}</span></figcaption>
-          </figure>
+
+          <section className="gm-desk" id="drawing" aria-labelledby="drawing-heading">
+            <header className="gm-desk-header">
+              <h2 id="drawing-heading"><Layers2 size={19} aria-hidden="true"/>{c.exampleHeading}</h2>
+            </header>
+            <fieldset className="gm-sheets">
+              <legend className="gm-sr">{c.layerLabel}</legend>
+              {drawings.map(({file, icon: Icon}, i) => <Fragment key={file}>
+                <input className="gm-radio" id={'gm-' + file} name="gm-layer" type="radio" defaultChecked={i === 0} aria-controls={'gm-panel-' + file}/>
+                <label className="gm-tab" htmlFor={'gm-' + file}><Icon size={15} aria-hidden="true"/>{c.layerCopy[i].label}</label>
+              </Fragment>)}
+              {drawings.map(({file}, i) => <figure className={'gm-panel gm-panel-' + file} id={'gm-panel-' + file} key={file}>
+                <a className="gm-drawing-link" href={'/ga-mep-media/' + file + '-' + lang + '.svg'} title={c.fullDrawing} aria-label={c.fullDrawing + ' · ' + c.layerCopy[i].label}>
+                  <img src={'/ga-mep-media/' + file + '-' + lang + '.svg'} alt={c.layerCopy[i].alt} width="620" height="370"/>
+                  <span className="gm-expand"><Expand size={18} aria-hidden="true"/></span>
+                </a>
+                <figcaption><h3>{c.layerCopy[i].head}</h3><p>{c.layerCopy[i].body}</p></figcaption>
+              </figure>)}
+            </fieldset>
+          </section>
         </div>
       </section>
 
-      <section className="gm-wrap gm-scope gm-section" id="scope" aria-labelledby="scope-heading">
-        <div className="gm-section-head"><p className="gm-kicker">{c.scopeKicker}</p><h2 id="scope-heading">{c.scopeHeading}</h2></div>
-        <div className="gm-stages">{c.stages.map((s, i) => {
-          const Icon = icons[i]
-          return <article key={s.tag} className="gm-stage">
-            <div className="gm-stage-mark"><Icon size={28} strokeWidth={1.5} aria-hidden="true"/><span dir="ltr">{s.tag}</span></div>
-            <h3>{s.name}</h3><p className="gm-question">{s.question}</p><p className="gm-stage-body">{s.body}</p>
-            <div className="gm-output"><strong>{c.outputLabel}</strong><p>{s.output}</p></div>
-          </article>
-        })}</div>
+      <section className="gm-wrap gm-section" id="scope" aria-labelledby="scope-heading">
+        <div className="gm-section-head"><p className="gm-eyebrow">{c.scopeKicker}</p><h2 id="scope-heading">{c.scopeHeading}</h2></div>
+        <div className="gm-stages">{c.stages.map(stage => <article className="gm-stage" key={stage.tag}>
+          <div className="gm-stage-title"><span className="gm-tag" dir="ltr">{stage.tag}</span><h3>{stage.name}</h3></div>
+          <p>{stage.body}</p>
+          <div className="gm-output"><strong>{c.outputLabel}</strong><p>{stage.output}</p></div>
+        </article>)}</div>
+        <aside className="gm-handoff"><DraftingCompass size={24} aria-hidden="true"/><div><h3>{c.handover}</h3><p>{c.handoverBody}</p></div></aside>
       </section>
 
-      <section className="gm-drawing gm-section" id="drawing" aria-labelledby="drawing-heading">
-        <div className="gm-wrap gm-ex-grid">
-          <div className="gm-ex-intro"><p className="gm-kicker">{c.exampleKicker}</p><h2 id="drawing-heading">{c.exampleHeading}</h2><p className="gm-summary">{c.exampleIntro}</p></div>
-          <fieldset className="gm-sheets">
-            <legend className="gm-sr">{c.layerLabel}</legend>
-            {layers.map((key, i) => <Fragment key={key}>
-              <input className="gm-radio" id={'gm-'+key} name="gm-layer" type="radio" defaultChecked={i===0} aria-controls={'gm-panel-'+key}/>
-              <label className="gm-tab" htmlFor={'gm-'+key}>{c.layerCopy[i].label}</label>
-            </Fragment>)}
-            {layers.map((key, i) => <figure className={'gm-panel gm-panel-'+key} id={'gm-panel-'+key} key={key}>
-              <div className="gm-drawing-label"><strong>{c.sheet}</strong><span>{c.drawingNote}</span></div>
-              <img src={'/ga-mep-media/'+key+'-'+lang+'.svg'} alt={c.layerCopy[i].alt} width="620" height="370" loading="lazy"/>
-              <figcaption><strong>{c.layerCopy[i].head}</strong><p>{c.layerCopy[i].body}</p><a className="gm-full-size" href={'/ga-mep-media/'+key+'-'+lang+'.svg'}>{c.fullDrawing}</a></figcaption>
-            </figure>)}
-          </fieldset>
-          <aside className="gm-handoff"><h3>{c.handover}</h3><p>{c.handoverBody}</p></aside>
+      <section className="gm-brief" id="brief" aria-labelledby="brief-heading">
+        <div className="gm-wrap gm-brief-inner">
+          <div><p className="gm-eyebrow">{c.briefKicker}</p><h2 id="brief-heading">{c.briefHead}</h2><p className="gm-brief-text">{c.briefText}</p></div>
+          <div className="gm-brief-actions">
+            <CampaignLink className="gm-button" href={enquiry}>{c.contactLabel}<ArrowRight size={18} className="gm-arrow" aria-hidden="true"/></CampaignLink>
+            <a className="gm-text-link" href={email}><Mail size={17} aria-hidden="true"/>{c.email}</a>
+            <p>{c.note}</p>
+          </div>
         </div>
-      </section>
-
-      <section className="gm-wrap gm-brief gm-section" id="brief" aria-labelledby="brief-heading">
-        <div className="gm-brief-copy"><p className="gm-kicker">{c.briefKicker}</p><h2 id="brief-heading">{c.briefHead}</h2><p className="gm-summary">{c.briefText}</p></div>
-        <div className="gm-brief-actions"><CampaignLink className="gm-button" href={'/'+lang+'?intent=ga-mep#contact'}>{c.contactLabel}</CampaignLink><a className="gm-email" href={email}><Mail size={18} aria-hidden="true"/>{c.email}</a><p>{c.note}</p></div>
       </section>
     </main>
-    <footer className="gm-footer"><div className="gm-wrap gm-footer-row"><a className="gm-logo" href={'/' + lang} aria-label={c.home}><img src="/brand/nasaq-horizontal.webp" alt="NASAQ | نَسَق" width="155" height="51" loading="lazy"/></a><div><a href={'/'+lang+'/services'}>{c.allServices}</a><a href={'/'+lang+'/privacy'}>{c.privacy}</a></div></div></footer>
+
+    <footer className="gm-footer"><div className="gm-wrap gm-footer-row">
+      <a className="gm-logo" href={'/' + lang} aria-label={c.home}><img src="/brand/nasaq-horizontal.webp" alt="NASAQ | نَسَق" width="145" height="48" loading="lazy"/></a>
+      <p>{c.footer}</p><div><a href={'/' + lang + '/services'}>{c.allServices}</a><a href={'/' + lang + '/privacy'}>{c.privacy}</a></div>
+    </div></footer>
   </div>
 }
