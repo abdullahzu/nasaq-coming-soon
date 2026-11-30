@@ -60,6 +60,7 @@
 .gm-record > div { display: grid; grid-template-columns: minmax(104px,.7fr) minmax(0,1.3fr); gap: 12px; padding-block: 9px; border-block-end: 1px solid var(--line); }
 .gm-record dt { font-size: .8rem; align-self: center; color: var(--body); }
 .gm-record dd { margin: 0; font-size: .93rem; font-weight: 700; }
+.gm a.gm-concepts-link { margin-block-start: 10px; color: var(--teal); }
 .gm-scope { background: #f1f4ef; }
 .gm .gm-eyebrow { color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .085em; text-transform: uppercase; }
 .gm .gm-hero-copy h1 {
