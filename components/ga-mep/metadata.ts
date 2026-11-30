@@ -5,7 +5,7 @@ export const campaignPaths = {en: '/GA-MEP', ar: '/ar/GA-MEP'}
 export function campaignMetadata(lang: CampaignLanguage): Metadata {
   const {title, description, heroAlt} = copy[lang]
   const path = campaignPaths[lang]
-  const image = {url: '/ga-mep-media/share.jpg?v=plan', width: 1200, height: 630, alt: heroAlt}
+  const image = {url: '/ga-mep-media/share.jpg?v=counter', width: 1200, height: 630, alt: heroAlt}
   return {
     metadataBase: new URL('https://nasaqfb.com'), title, description,
     alternates: {canonical: path, languages: {...campaignPaths, 'x-default': campaignPaths.en}},

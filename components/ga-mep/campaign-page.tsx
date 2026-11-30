@@ -1,8 +1,9 @@
 import {Fragment} from 'react'
-import {ArrowRight, Cable, Download, DraftingCompass, Expand, Globe2, Layers2, Mail, PanelsTopLeft, Route} from 'lucide-react'
+import {ArrowDown, ArrowRight, Cable, Download, DraftingCompass, Globe2, Mail, PanelsTopLeft, Route} from 'lucide-react'
 import {copy, type CampaignLanguage} from './copy'
 import {campaignPaths} from './metadata'
 import CampaignLink from './campaign-link'
+import DrawingLink from './drawing-link'
 import './campaign.css'
 
 const drawings = [
@@ -27,7 +28,7 @@ export default function CampaignPage({lang}: {lang: CampaignLanguage}) {
         </a>
         <nav aria-label={c.nav}><a href="#drawing">{c.example}</a><a href="#scope">{c.scope}</a></nav>
         <div className="gm-tools">
-          <CampaignLink className="gm-language" href={campaignPaths[other]} lang={other} hrefLang={other}><Globe2 aria-hidden="true" size={16}/>{c.other}</CampaignLink>
+          <CampaignLink keepDrawing className="gm-language" href={campaignPaths[other]} lang={other} hrefLang={other}><Globe2 aria-hidden="true" size={16}/>{c.other}</CampaignLink>
           <CampaignLink className="gm-button gm-header-cta" href={enquiry}>{c.discuss}</CampaignLink>
         </div>
       </div>
@@ -46,41 +47,56 @@ export default function CampaignPage({lang}: {lang: CampaignLanguage}) {
             </div>
           </div>
 
-          <section className="gm-desk" id="drawing" aria-labelledby="drawing-heading">
-            <header className="gm-desk-header">
-              <h2 id="drawing-heading"><Layers2 size={19} aria-hidden="true"/>{c.exampleHeading}</h2>
-            </header>
-            <fieldset className="gm-sheets">
-              <legend className="gm-sr">{c.layerLabel}</legend>
-              {drawings.map(({file, icon: Icon}, i) => <Fragment key={file}>
-                <input className="gm-radio" id={'gm-' + file} name="gm-layer" type="radio" defaultChecked={i === 0} aria-controls={'gm-panel-' + file}/>
-                <label className="gm-tab" htmlFor={'gm-' + file}><Icon size={15} aria-hidden="true"/>{c.layerCopy[i].label}</label>
-              </Fragment>)}
-              {drawings.map(({file}, i) => <figure className={'gm-panel gm-panel-' + file} id={'gm-panel-' + file} key={file}>
-                <a className="gm-drawing-link" href={'/ga-mep-media/' + file + '-' + lang + '.svg'} title={c.fullDrawing} aria-label={c.fullDrawing + ' · ' + c.layerCopy[i].label}>
-                  <img src={'/ga-mep-media/' + file + '-' + lang + '.svg'} alt={c.layerCopy[i].alt} width="620" height="370"/>
-                  <span className="gm-expand"><Expand size={18} aria-hidden="true"/></span>
-                </a>
-                <figcaption><h3>{c.layerCopy[i].head}</h3><p>{c.layerCopy[i].body}</p></figcaption>
-              </figure>)}
-            </fieldset>
-          </section>
+          <div className="gm-hero-photo">
+            <img
+              src="/ga-mep-media/hero.webp"
+              srcSet="/ga-mep-media/hero-small.webp 770w, /ga-mep-media/hero.webp 1450w"
+              sizes="(max-width: 760px) 100vw, (max-width: 1460px) 56vw, 790px"
+              alt={c.heroAlt} width="1450" height="967" fetchPriority="high"
+            />
+            <a className="gm-photo-link" href="#drawing">{c.explore}<ArrowDown aria-hidden="true" size={17}/></a>
+          </div>
         </div>
       </section>
 
-      <section className="gm-wrap gm-section" id="scope" aria-labelledby="scope-heading">
-        <div className="gm-section-head"><p className="gm-eyebrow">{c.scopeKicker}</p><h2 id="scope-heading">{c.scopeHeading}</h2></div>
+      <section className="gm-wrap gm-drawing-layout" id="drawing" aria-labelledby="drawing-heading">
+        <div className="gm-drawing-intro">
+          <p className="gm-eyebrow">{c.exampleHeading}</p>
+          <h2 id="drawing-heading">{c.drawingHeading}</h2>
+          <p>{c.drawingIntro}</p>
+          <dl className="gm-record">
+            {c.record.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
+          </dl>
+        </div>
+        <div className="gm-desk">
+            <fieldset className="gm-sheets">
+              <legend className="gm-sr">{c.layerLabel}</legend>
+              {drawings.map(({file, icon: Icon}, i) => <Fragment key={file}>
+                <input className="gm-radio" id={'gm-' + file} name="gm-layer" type="radio" value={file} defaultChecked={i === 0} aria-controls={'gm-panel-' + file}/>
+                <label className="gm-tab" htmlFor={'gm-' + file}><Icon size={15} aria-hidden="true"/>{c.layerCopy[i].label}</label>
+              </Fragment>)}
+              {drawings.map(({file}, i) => <figure className={'gm-panel gm-panel-' + file} id={'gm-panel-' + file} key={file}>
+                <DrawingLink src={'/ga-mep-media/' + file + '-' + lang + '.svg'} alt={c.layerCopy[i].alt} label={c.fullDrawing} title={c.layerCopy[i].head} lang={lang}/>
+                <figcaption><h3>{c.layerCopy[i].head}</h3><p>{c.layerCopy[i].body}</p></figcaption>
+              </figure>)}
+            </fieldset>
+        </div>
+      </section>
+
+      <section className="gm-scope" id="scope" aria-labelledby="scope-heading">
+        <div className="gm-wrap gm-section">
+        <div className="gm-section-head"><h2 id="scope-heading">{c.scopeHeading}</h2></div>
         <div className="gm-stages">{c.stages.map(stage => <article className="gm-stage" key={stage.tag}>
           <div className="gm-stage-title"><span className="gm-tag" dir="ltr">{stage.tag}</span><h3>{stage.name}</h3></div>
-          <p>{stage.body}</p>
-          <div className="gm-output"><strong>{c.outputLabel}</strong><p>{stage.output}</p></div>
+          <p>{stage.output}</p>
         </article>)}</div>
         <aside className="gm-handoff"><DraftingCompass size={24} aria-hidden="true"/><div><h3>{c.handover}</h3><p>{c.handoverBody}</p></div></aside>
+        </div>
       </section>
 
       <section className="gm-brief" id="brief" aria-labelledby="brief-heading">
         <div className="gm-wrap gm-brief-inner">
-          <div><p className="gm-eyebrow">{c.briefKicker}</p><h2 id="brief-heading">{c.briefHead}</h2><p className="gm-brief-text">{c.briefText}</p></div>
+          <div><h2 id="brief-heading">{c.briefHead}</h2><p className="gm-brief-text">{c.briefText}</p></div>
           <div className="gm-brief-actions">
             <CampaignLink className="gm-button" href={enquiry}>{c.contactLabel}<ArrowRight size={18} className="gm-arrow" aria-hidden="true"/></CampaignLink>
             <a className="gm-text-link" href={email}><Mail size={17} aria-hidden="true"/>{c.email}</a>
