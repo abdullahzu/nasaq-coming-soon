@@ -61,6 +61,7 @@ export default function CampaignPage({lang}: {lang: CampaignLanguage}) {
 
       <section className="gm-wrap gm-drawing-layout" id="drawing" aria-labelledby="drawing-heading">
         <div className="gm-drawing-intro">
+          <p className="gm-eyebrow">{c.drawingContext}</p>
           <h2 id="drawing-heading">{c.drawingHeading}</h2>
           <p>{c.drawingIntro}</p>
           <dl className="gm-record">

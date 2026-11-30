@@ -18,8 +18,10 @@ for (const [path, lang, dir] of [['/GA-MEP', 'en', 'ltr'], ['/ar/GA-MEP', 'ar', 
   assert.ok(canonical?.includes('href="' + origin + path + '"'), path);
   assert.match(html, /<img\b[^>]*src="\/ga-mep-media\/hero\.webp"/, path);
   assert.ok(html.includes(lang === 'en' ? 'around your concept.' : 'يبدأ بفكرة مشروعك.'), path);
-  const exampleTitle = lang === 'en' ? 'Example layout for a bakery café' : 'مثال تطبيقي لمخطط مخبز ومقهى';
-  assert.ok(html.includes('<h2 id="drawing-heading">' + exampleTitle + '</h2>'), path);
+  const exampleLabel = lang === 'en' ? 'Example layout for a bakery café' : 'مثال تطبيقي لمخطط مخبز ومقهى';
+  const ovenQuestion = lang === 'en' ? 'Where does the oven go?' : 'أين نضع الفرن؟';
+  assert.ok(html.includes('<p class="gm-eyebrow">' + exampleLabel + '</p>'), path);
+  assert.ok(html.includes('<h2 id="drawing-heading">' + ovenQuestion + '</h2>'), path);
   assert.ok(html.includes('/ga-mep-media/share.jpg?v=counter'), path);
   assert.ok(html.includes('/ga-mep-media/NASAQ_Kitchen_Planning_GA_MEP.pdf'), path);
   console.log('GA + MEP page verified ' + path);
