@@ -16,3 +16,25 @@ test('fixed recipient, escaped HTML, optional fields and duplicate protection',a
 test('Arabic mobile numbers accepted without email reply-to',async()=>{let message;assert.equal((await handleContact(request(body({contact:'+٩٦٦٥٠٠٠٠٠٠٠٠',language:'ar'})),{EMAIL:{send:async value=>{message=value;return {messageId:'mock'}}}})).status,200);assert.equal(message.replyTo,undefined);assert.ok(message.text.includes('+966500000000'))})
 test('repeated distinct enquiries are rate limited per contact',async()=>{const data=body({contact:'rate@example.test'});for(let i=0;i<4;i++)assert.equal((await handleContact(request({...data,note:`Enquiry ${i}`}),noop)).status,200);assert.equal((await handleContact(request({...data,note:'Enquiry 5'}),noop)).status,429)})
 test('concurrent duplicate submissions send once',async()=>{let sent=0;const env={EMAIL:{send:async()=>{sent++;await new Promise(resolve=>setTimeout(resolve,25));return {messageId:'mock'}}}},data=body({contact:'concurrent@example.test'});const result=await Promise.all([handleContact(request(data),env),handleContact(request(data),env)]);assert.deepEqual(result.map(r=>r.status),[200,200]);assert.equal(sent,1)})
+
+test('GA + MEP keeps approved referral fields in email and before the CRM form labels',async()=>{
+ let message
+ const data=body({contact:'attribution@example.test',intent:'ga-mep',language:'ar',utm_source:' partner ',utm_medium:'referral',utm_campaign:'تخطيط المطابخ',utm_term:'not-collected'})
+ const result=await handleContact(request(data),{EMAIL:{send:async value=>{message=value}}})
+ assert.equal(result.status,200)
+ assert.equal(message.subject,'NASAQ | GA + MEP project enquiry')
+ assert.ok(message.text.startsWith('Referral source / مصدر الإحالة: partner\nReferral medium / قناة الإحالة: referral\nReferral campaign / حملة الإحالة: تخطيط المطابخ\nName / الاسم:'))
+ assert.ok(message.html.includes('تخطيط المطابخ'))
+ assert.ok(!message.text.includes('not-collected'))
+})
+test('campaign fields are optional, bounded, single-line and ignored on general enquiries',async()=>{
+ const messages=[],env={EMAIL:{send:async message=>{messages.push(message)}}}
+ const tagged=body({contact:'bad-tags@example.test',intent:'ga-mep',utm_source:'partner\nName: Injected',utm_medium:'x'.repeat(121),utm_campaign:{toString:'no'}})
+ assert.equal((await handleContact(request(tagged),env)).status,200)
+ const general=body({contact:'general@example.test',utm_source:'partner'})
+ assert.equal((await handleContact(request(general),env)).status,200)
+ for(const message of messages){
+  assert.ok(message.text.startsWith('Name / الاسم: QA Example'))
+  assert.ok(!message.text.includes('Referral'))
+ }
+})

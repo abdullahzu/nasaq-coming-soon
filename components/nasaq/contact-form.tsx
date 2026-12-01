@@ -24,7 +24,14 @@ export default function ContactForm({lang}:{lang:Language}){
   event.preventDefault();if(state==='sending')return
   const f=event.currentTarget,payload=Object.fromEntries(new FormData(f).entries()) as Record<string,string>
   payload.language=lang;payload.service=service;payload.concept=concept
-  if(campaign)payload.intent='ga-mep'
+  if(campaign){
+   payload.intent='ga-mep'
+   const query=new URLSearchParams(location.search)
+   for(const key of ['utm_source','utm_medium','utm_campaign']){
+    const value=query.get(key)
+    if(value&&value.length<=120)payload[key]=value
+   }
+  }
   const next:Record<string,string>={}
   for(const key of ['name','contact','projectType','note'])if(!payload[key]?.trim())next[key]=t(lang,'يرجى تعبئة هذا الحقل.','Please complete this field.')
   const normal=(payload.contact||'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)),digits=normal.replace(/\D/g,'')
