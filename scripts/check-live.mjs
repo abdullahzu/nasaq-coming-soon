@@ -14,9 +14,11 @@ for (const path of ['/ET', '/ET/']) {
   assert.equal(response.status, 200, path);
   assert.match(response.headers.get('content-type') || '', /text\/html/i, path);
   const html = await response.text();
-  assert.ok(html.includes(etVersion), 'Unexpected Email Studio release on ' + path);
-  for (const id of ['free-topic', 'nav-library', 'body']) assert.ok(html.includes('id="' + id + '"'), path + ' lacks ' + id);
-  console.log('Email Studio release and composer verified on ' + origin + path);
+  assert.equal(html.match(/<meta name="nasaq-et-release" content="([a-f0-9]{64})">/)?.[1], etVersion, 'Unexpected Email Studio release on ' + path);
+  for (const id of ['choose-stage', 'facts-stage', 'review-stage', 'free-topic', 'nav-library', 'body', 'nav-runs', 'run-workspace']) {
+    assert.ok(html.includes('id="' + id + '"'), path + ' lacks ' + id);
+  }
+  console.log('Email Studio release, guided composer and run workspace verified on ' + origin + path);
 }
 // The campaign has independent English and Arabic routes, outside the catalogue.
 for (const [path, lang, dir] of [['/GA-MEP', 'en', 'ltr'], ['/ar/GA-MEP', 'ar', 'rtl']]) {

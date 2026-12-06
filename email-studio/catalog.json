@@ -3195,5 +3195,954 @@
         "example": "12 March"
       }
     ]
+  },
+  {
+    "id": "nq-v2-tender-baseline",
+    "pack": "NASAQ advisory",
+    "topic": "Tender issue",
+    "title": "Confirm which revisions bidders should price",
+    "subject": "Tender issue for {{project}}: confirm the pricing documents",
+    "body": "For {{project}}, we propose issuing drawing {{drawing}} and equipment schedule {{schedule}} together. Please confirm that these are the revisions all bidders should price.\n\nIf an item is still under review, identify it and tell us whether to exclude it or show it as an allowance. We can then issue the same instruction to every bidder.",
+    "subjectAr": "اعتماد مستندات التسعير لمناقصة {{project}}",
+    "bodyAr": "نقترح طرح المخطط {{drawing}} وجدول المعدات {{schedule}} معًا لمشروع {{project}}. هل تعتمدون هاتين النسختين أساسًا للتسعير لجميع المتنافسين؟\n\nإذا بقي بند قيد المراجعة، يرجى تحديده وتوضيح ما إذا كنتم تفضلون استبعاده أو إدراجه بمبلغ تقديري، حتى يتلقى الجميع تعليمات التسعير نفسها.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project",
+        "example": "Courtyard café"
+      },
+      {
+        "key": "drawing",
+        "label": "Drawing and revision",
+        "example": "GA-E7 rev C"
+      },
+      {
+        "key": "schedule",
+        "label": "Equipment schedule and revision",
+        "example": "ES-E7 rev B"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "tender",
+      "bid",
+      "baseline",
+      "مناقصة",
+      "تسعير",
+      "إصدار"
+    ]
+  },
+  {
+    "id": "nq-v2-equipment-ownership",
+    "pack": "NASAQ advisory",
+    "topic": "Scope coordination",
+    "title": "Assign responsibility for a client-supplied item",
+    "subject": "Who will supply and install {{item}}?",
+    "body": "On {{project}}, the schedule lists {{item}} as client-supplied. We still need a named owner for delivery, final connection and commissioning.\n\nCould you identify the responsible party for each activity and flag anything still unassigned? We will record the split against {{line}} so both teams can check their scope.",
+    "subjectAr": "تحديد مسؤوليات التوريد والتركيب للبند {{item}}",
+    "bodyAr": "يُبيّن جدول مشروع {{project}} أن توريد {{item}} من مسؤولية العميل. نحتاج إلى تحديد الجهة المسؤولة عن التسليم والتوصيل النهائي والتشغيل الأولي.\n\nنرجو تسمية الجهة المسؤولة عن كل عمل وتحديد ما لم يُسند بعد، لنسجّل توزيع المسؤوليات تحت البند {{line}} ويراجع كل فريق نطاقه.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project",
+        "example": "Juniper kitchen"
+      },
+      {
+        "key": "item",
+        "label": "Client-supplied item",
+        "example": "Countertop brewer"
+      },
+      {
+        "key": "line",
+        "label": "Schedule line",
+        "example": "E-19"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "client supplied",
+      "by others",
+      "commissioning",
+      "توزيع المسؤوليات",
+      "توريد العميل"
+    ]
+  },
+  {
+    "id": "nq-v2-day-in-operation",
+    "pack": "NASAQ advisory",
+    "topic": "Operational walk-through",
+    "title": "Invite operators to test a layout against a busy shift",
+    "subject": "Walk-through of {{service}} before layout approval",
+    "body": "Before the layout for {{project}} moves to approval, could someone who works {{service}} walk us through one order from receipt to collection? Please include a used tray or waste return on the same plan.\n\nMark the first point where two people need the same space and tell us what each person is carrying. We can use that observation when reviewing {{zone}}.",
+    "subjectAr": "اختبار مسار {{service}} قبل اعتماد المخطط",
+    "bodyAr": "قبل عرض مخطط {{project}} للاعتماد، هل يمكن لأحد العاملين في {{service}} تتبّع طلب واحد من استلامه حتى تسليمه؟ نرجو أيضًا بيان مسار صينية مستعملة أو نقل النفايات على المخطط نفسه.\n\nيرجى تحديد أول موضع يحتاج فيه شخصان إلى المساحة نفسها، مع توضيح ما يحمله كل منهما، لنأخذ هذه الملاحظة في مراجعة {{zone}}.",
+    "fields": [
+      {
+        "key": "service",
+        "label": "Service or shift",
+        "example": "Breakfast takeaway"
+      },
+      {
+        "key": "project",
+        "label": "Project",
+        "example": "Garden café"
+      },
+      {
+        "key": "zone",
+        "label": "Area to review",
+        "example": "Pickup counter"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "rush",
+      "walkthrough",
+      "service flow",
+      "ساعة الذروة",
+      "تشغيل"
+    ]
+  },
+  {
+    "id": "ss-v2-substitution",
+    "pack": "Stainless fabrication",
+    "topic": "Material substitution",
+    "title": "Seek written approval for a material substitution",
+    "subject": "Material decision for {{item}} under {{reference}}",
+    "body": "The specification for {{item}} under {{reference}} calls for {{specified}}. We are proposing {{alternative}} for your review. Please let us know which performance, finish or certification details you need to assess the difference.\n\nCould you confirm whether to retain the specified material or authorize the alternative in writing? We will identify any price or schedule effect separately before proceeding.",
+    "subjectAr": "طلب قرار بشأن مادة تصنيع {{item}} ضمن {{reference}}",
+    "bodyAr": "تنص مواصفة {{item}} ضمن {{reference}} على استخدام {{specified}}. نقترح دراسة {{alternative}}، ونرجو تحديد بيانات الأداء أو التشطيب أو الشهادات اللازمة لتقييم الفرق.\n\nهل نعتمد المادة المحددة في المواصفة أم تأذنون باستخدام البديل خطيًا؟ سنوضح أي أثر على السعر أو البرنامج الزمني قبل التنفيذ.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item",
+        "example": "Worktop panel"
+      },
+      {
+        "key": "reference",
+        "label": "Order or specification",
+        "example": "FAB-E61"
+      },
+      {
+        "key": "specified",
+        "label": "Specified material",
+        "example": "Specified sheet grade A"
+      },
+      {
+        "key": "alternative",
+        "label": "Proposed material",
+        "example": "Alternative sheet grade B"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "grade",
+      "material approval",
+      "substitution",
+      "بديل",
+      "درجة المادة"
+    ]
+  },
+  {
+    "id": "ss-v2-material-trace",
+    "pack": "Stainless fabrication",
+    "topic": "Quality traceability",
+    "title": "Match a material certificate to a fabrication batch",
+    "subject": "Certificate traceability for {{batch}}",
+    "body": "We need to connect the certificate for {{material}} to the pieces supplied under {{reference}}. The batch recorded at receipt is {{batch}}.\n\nPlease identify the certificate number and the matching heat or lot number. If the supplied pieces came from more than one batch, list the affected items against each certificate so Quality can complete its review.",
+    "subjectAr": "مطابقة شهادة المادة مع الدفعة {{batch}}",
+    "bodyAr": "نحتاج إلى ربط شهادة {{material}} بالقطع المورّدة ضمن {{reference}}. رقم الدفعة المسجّل عند الاستلام هو {{batch}}.\n\nنرجو تحديد رقم الشهادة ورقم الصهرة أو التشغيلة المطابق. وإذا كانت القطع من دفعات مختلفة، يرجى بيان القطع التي تغطيها كل شهادة حتى يستكمل فريق الجودة مراجعته.",
+    "fields": [
+      {
+        "key": "batch",
+        "label": "Recorded batch",
+        "example": "LOT-E42"
+      },
+      {
+        "key": "material",
+        "label": "Material",
+        "example": "Brushed sheet"
+      },
+      {
+        "key": "reference",
+        "label": "Supply reference",
+        "example": "RCV-E14"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "mill certificate",
+      "heat number",
+      "batch",
+      "شهادة مادة",
+      "رقم الصهرة"
+    ]
+  },
+  {
+    "id": "ss-v2-site-template",
+    "pack": "Stainless fabrication",
+    "topic": "Field measurements",
+    "title": "Release a cut-out from a verified site template",
+    "subject": "Site template for the cut-out in {{item}}",
+    "body": "Before cutting {{item}}, we need the measured opening for {{fitting}} referenced to {{datum}}. Please identify the finished face, orientation and fixing points on the site template.\n\nCould the person who checked the actual fitting return the dated template with their name? If the fitting is still unavailable, let us know so we can keep the cut-out open for review.",
+    "subjectAr": "مراجعة قالب الموقع لفتحة {{item}}",
+    "bodyAr": "قبل قص {{item}}، نحتاج إلى قياس فتحة {{fitting}} من النقطة المرجعية {{datum}}. نرجو توضيح الوجه النهائي واتجاه التركيب ونقاط التثبيت على قالب الموقع.\n\nهل يمكن لمن تحقّق من القطعة الفعلية إعادة القالب مع اسمه وتاريخ القياس؟ إذا لم تتوفر القطعة بعد، يرجى إبلاغنا لإبقاء الفتحة قيد المراجعة.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Fabricated item",
+        "example": "Front counter top"
+      },
+      {
+        "key": "fitting",
+        "label": "Actual fitting",
+        "example": "Drop-in tray"
+      },
+      {
+        "key": "datum",
+        "label": "Measurement datum",
+        "example": "Left finished edge"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "cut-out",
+      "template",
+      "measurement",
+      "فتحة",
+      "قالب",
+      "قياس"
+    ]
+  },
+  {
+    "id": "br-v2-stock-transfer",
+    "pack": "Brodan refrigeration",
+    "topic": "Order reallocation",
+    "title": "Reallocate reserved units between two orders",
+    "subject": "Approval requested to move {{units}} from {{source_po}} to {{target_po}}",
+    "body": "May we reassign {{units}} reserved for {{source_po}} to {{target_po}}? The impact we currently have on record for the original order is {{impact}}.\n\nPlease ask the owners of both orders to confirm the source and destination lines. Once both agree, we can update the allocation and issue the revised collection details.",
+    "subjectAr": "طلب الموافقة على نقل تخصيص {{units}} من {{source_po}} إلى {{target_po}}",
+    "bodyAr": "هل توافقون على إعادة تخصيص {{units}} المحجوزة للطلب {{source_po}} لصالح الطلب {{target_po}}؟ الأثر المسجّل حاليًا على الطلب الأصلي هو {{impact}}.\n\nنرجو تأكيد بندي التحويل من المسؤول عن كل طلب. بعد موافقة الطرفين يمكننا تعديل التخصيص وإصدار بيانات الاستلام المحدّثة.",
+    "fields": [
+      {
+        "key": "units",
+        "label": "Quantity and model",
+        "example": "Two display cases, model EX-1200"
+      },
+      {
+        "key": "source_po",
+        "label": "Original order",
+        "example": "PO-E11"
+      },
+      {
+        "key": "target_po",
+        "label": "Receiving order",
+        "example": "PO-E22"
+      },
+      {
+        "key": "impact",
+        "label": "Confirmed or pending effect on original order",
+        "example": "Replacement timing is under review"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "stock transfer",
+      "allocation",
+      "two POs",
+      "إعادة تخصيص",
+      "تحويل الحجز"
+    ]
+  },
+  {
+    "id": "br-v2-frequency",
+    "pack": "Brodan refrigeration",
+    "topic": "Power compatibility",
+    "title": "Resolve a frequency mismatch before equipment release",
+    "subject": "Power-supply discrepancy for {{model}} at {{site}}",
+    "body": "The order for {{model}} lists {{ordered}}. The site record for {{site}} shows {{site_supply}}. Engineering needs the confirmed supply and the exact unit reference before assessing compatibility.\n\nPlease have the site electrical lead verify the supply in writing. We will refer the two records for a decision before releasing the unit.",
+    "subjectAr": "مراجعة اختلاف بيانات التغذية للموديل {{model}} في {{site}}",
+    "bodyAr": "ترد قيمة {{ordered}} في طلب {{model}}، بينما يبيّن سجل الموقع {{site}} أن التغذية هي {{site_supply}}. يحتاج فريق الهندسة إلى التغذية المعتمدة ومرجع الوحدة المحدد لتقييم التوافق.\n\nنرجو أن يؤكد مسؤول كهرباء الموقع بيانات التغذية خطيًا. سنحيل السجلين للمراجعة قبل الإفراج عن الوحدة.",
+    "fields": [
+      {
+        "key": "model",
+        "label": "Equipment model or unit ID",
+        "example": "EX-C90 / Unit 4"
+      },
+      {
+        "key": "site",
+        "label": "Site",
+        "example": "East concourse"
+      },
+      {
+        "key": "ordered",
+        "label": "Frequency or supply on order",
+        "example": "50 Hz"
+      },
+      {
+        "key": "site_supply",
+        "label": "Frequency or supply on site record",
+        "example": "60 Hz"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "nameplate",
+      "50 hz",
+      "60 hz",
+      "تردد",
+      "تغذية كهربائية"
+    ]
+  },
+  {
+    "id": "br-v2-factory-evidence",
+    "pack": "Brodan refrigeration",
+    "topic": "Factory acceptance",
+    "title": "Request a release decision on a factory test record",
+    "subject": "Factory test review for {{unit}}",
+    "body": "The factory test record for {{unit}} is {{test}}. Please review the recorded result against {{criterion}} and identify any point requiring a repeat test.\n\nCould the appointed reviewer confirm release, or specify the evidence still needed? We will record that decision against the unit before scheduling dispatch.",
+    "subjectAr": "مراجعة محضر اختبار المصنع للوحدة {{unit}}",
+    "bodyAr": "مرجع محضر اختبار {{unit}} هو {{test}}. نرجو مراجعة النتيجة المسجّلة في ضوء {{criterion}} وتحديد أي نقطة تتطلب إعادة الاختبار.\n\nهل يمكن للمراجع المكلّف تأكيد السماح بالشحن أو تحديد ما يلزم من أدلة إضافية؟ سنسجّل قراره على ملف الوحدة قبل جدولة الشحن.",
+    "fields": [
+      {
+        "key": "unit",
+        "label": "Unit or serial reference",
+        "example": "CASE-EX04"
+      },
+      {
+        "key": "test",
+        "label": "Test record or video reference",
+        "example": "TEST-E8"
+      },
+      {
+        "key": "criterion",
+        "label": "Agreed acceptance criterion",
+        "example": "Approved lid-travel check"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "factory acceptance",
+      "test video",
+      "release",
+      "اختبار المصنع",
+      "إذن الشحن"
+    ]
+  },
+  {
+    "id": "ar-v2-quote-exception",
+    "pack": "AREMDE distribution",
+    "topic": "Channel pricing",
+    "title": "Route a model and price exception for a distributor",
+    "subject": "Distributor price decision for {{requested}}",
+    "body": "The distributor in {{market}} is asking to replace {{quoted}} with {{requested}} while retaining {{basis}}. Please review the request against the current channel terms for this market.\n\nMay we submit the requested basis, or should we return with a revised offer? Please specify exactly which model, accessories and spares the authorized price covers before we reply.",
+    "subjectAr": "طلب اعتماد استثناء سعري للموديل {{requested}}",
+    "bodyAr": "يطلب الموزّع في {{market}} استبدال {{quoted}} بالموديل {{requested}} مع الإبقاء على {{basis}}. نرجو مراجعة الطلب في ضوء شروط التوزيع المعتمدة لهذا السوق.\n\nهل نعرض السعر المطلوب أم نعود بعرض معدّل؟ قبل الرد، نرجو تحديد الموديل والملحقات وقطع الغيار التي يشملها السعر المعتمد.",
+    "fields": [
+      {
+        "key": "requested",
+        "label": "Requested machine configuration",
+        "example": "EX three-group configuration"
+      },
+      {
+        "key": "market",
+        "label": "Distributor market",
+        "example": "Example territory"
+      },
+      {
+        "key": "quoted",
+        "label": "Previously quoted configuration",
+        "example": "EX two-group configuration"
+      },
+      {
+        "key": "basis",
+        "label": "Requested commercial basis",
+        "example": "The previously quoted machine price"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "channel pricing",
+      "exception",
+      "model upgrade",
+      "استثناء سعري",
+      "تسعير موزع"
+    ]
+  },
+  {
+    "id": "ar-v2-panel-proof",
+    "pack": "AREMDE distribution",
+    "topic": "Artwork proof",
+    "title": "Approve a dealer’s machine-panel artwork proof",
+    "subject": "Artwork proof {{proof}} for {{model}}",
+    "body": "Please check proof {{proof}} for the {{panel}} panel on {{model}}. The approval needs to cover the artwork orientation, logo position and visible finish.\n\nPlease return one marked-up proof or confirm that this exact revision is approved for production. If the logo belongs to another party, identify who can authorize its use on the panel.",
+    "subjectAr": "اعتماد نموذج التصميم {{proof}} للماكينة {{model}}",
+    "bodyAr": "نرجو مراجعة نموذج التصميم {{proof}} للوح {{panel}} في الماكينة {{model}}، والتحقّق من اتجاه الرسم وموضع الشعار وتشطيب الوجه الظاهر.\n\nيرجى إعادة نسخة واحدة عليها الملاحظات أو تأكيد اعتماد هذه المراجعة تحديدًا للإنتاج. إذا كان الشعار مملوكًا لطرف آخر، فمن الجهة المخوّلة بالسماح باستخدامه على اللوح؟",
+    "fields": [
+      {
+        "key": "proof",
+        "label": "Artwork proof and revision",
+        "example": "ART-E5 rev 2"
+      },
+      {
+        "key": "model",
+        "label": "Machine configuration",
+        "example": "EX three-group"
+      },
+      {
+        "key": "panel",
+        "label": "Panel position",
+        "example": "Rear"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "custom artwork",
+      "brand panel",
+      "proof",
+      "شعار",
+      "لوح",
+      "اعتماد التصميم"
+    ]
+  },
+  {
+    "id": "ar-v2-forecast",
+    "pack": "AREMDE distribution",
+    "topic": "Distributor planning",
+    "title": "Separate a dealer’s stock forecast from firm orders",
+    "subject": "Dealer stock forecast for {{period}} in {{market}}",
+    "body": "We are reviewing production demand for {{period}}. For {{market}}, could you split your estimate for {{range}} into confirmed customer orders, showroom stock and opportunities still under discussion?\n\nPlease indicate the model, quantity and preferred month for each. We will use the forecast for planning and will ask for a separate order before reserving production.",
+    "subjectAr": "توقعات احتياجات الموزّع في {{market}} خلال {{period}}",
+    "bodyAr": "نراجع احتياجات الإنتاج خلال {{period}}. هل يمكنكم توزيع الطلب المتوقع على {{range}} في {{market}} بين طلبات العملاء المؤكدة ومخزون صالة العرض والفرص التي ما زالت قيد النقاش؟\n\nيرجى بيان الموديل والكمية والشهر المطلوب لكل بند. سنستخدم التوقع للتخطيط وسنطلب أمر شراء منفصلًا قبل حجز الإنتاج.",
+    "fields": [
+      {
+        "key": "period",
+        "label": "Forecast period",
+        "example": "Next quarter"
+      },
+      {
+        "key": "market",
+        "label": "Market or channel",
+        "example": "Example territory"
+      },
+      {
+        "key": "range",
+        "label": "Product range",
+        "example": "Espresso machines"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "forecast",
+      "pipeline",
+      "stock planning",
+      "توقعات",
+      "مخزون"
+    ]
+  },
+  {
+    "id": "pl-v2-transit-claim",
+    "pack": "Procurement and logistics",
+    "topic": "Transit damage",
+    "title": "Request a carrier inspection after delivery damage",
+    "subject": "Inspection request for consignment {{shipment}}",
+    "body": "At receipt of {{shipment}} on {{date}}, the receiving team recorded {{damage}}. We can identify the affected package by {{package}}.\n\nPlease provide your incident reference, the evidence required and instructions for making the packaging available for inspection. We will keep costs and responsibility open until the findings are reviewed.",
+    "subjectAr": "طلب معاينة التلف في الشحنة {{shipment}}",
+    "bodyAr": "عند استلام الشحنة {{shipment}} بتاريخ {{date}}، سجّل فريق الاستلام {{damage}}. يمكن تحديد الطرد المتأثر بالمرجع {{package}}.\n\nنرجو تزويدنا برقم البلاغ والأدلة المطلوبة وطريقة إتاحة التغليف للمعاينة. تبقى التكاليف والمسؤولية قيد المراجعة لحين الاطلاع على النتائج.",
+    "fields": [
+      {
+        "key": "shipment",
+        "label": "Carrier consignment reference",
+        "example": "CN-E24"
+      },
+      {
+        "key": "date",
+        "label": "Receipt date",
+        "example": "12 May"
+      },
+      {
+        "key": "damage",
+        "label": "Observed condition",
+        "example": "A dent on the upper crate frame"
+      },
+      {
+        "key": "package",
+        "label": "Package identifier",
+        "example": "Crate E-2"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "carrier",
+      "inspection",
+      "damage",
+      "ناقل",
+      "تلف",
+      "معاينة"
+    ]
+  },
+  {
+    "id": "pl-v2-no-fulfilment",
+    "pack": "Procurement and logistics",
+    "topic": "Order exception",
+    "title": "Tell a buyer a supplier cannot fulfil a line",
+    "subject": "Supply decision needed for line {{line}} of {{order}}",
+    "body": "We cannot supply {{item}} against line {{line}} of {{order}} as requested. We do not have a replacement date to offer.\n\nWould you like us to review an alternative specification, or should we process a request to remove this line? Please identify any other lines that depend on it so we can review their status with you.",
+    "subjectAr": "تعذّر توريد البند {{line}} من الطلب {{order}}",
+    "bodyAr": "يتعذّر علينا توريد {{item}} وفق المطلوب في البند {{line}} من الطلب {{order}}، ولا يتوفر لدينا موعد بديل حاليًا.\n\nهل تفضّلون أن ندرس مواصفة بديلة أم نتابع طلب حذف هذا البند؟ نرجو تحديد أي بنود أخرى تعتمد عليه لمراجعة حالتها معكم.",
+    "fields": [
+      {
+        "key": "line",
+        "label": "Affected line",
+        "example": "Line E-3"
+      },
+      {
+        "key": "order",
+        "label": "Order reference",
+        "example": "PO-E480"
+      },
+      {
+        "key": "item",
+        "label": "Unavailable item",
+        "example": "Fixture EX-7"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "cannot fulfil",
+      "unavailable",
+      "cancellation",
+      "تعذر التوريد",
+      "بند غير متاح"
+    ]
+  },
+  {
+    "id": "pl-v2-authorized-pickup",
+    "pack": "Procurement and logistics",
+    "topic": "Collection authorization",
+    "title": "Name the forwarder authorized to collect an order",
+    "subject": "Collection authority for {{forwarder}} under {{order}}",
+    "body": "Our nominated forwarder for {{order}} is {{forwarder}}. The authority covers the packages listed on {{packing}} for collection from {{location}}.\n\nPlease confirm receipt of this nomination and tell us which dispatch reference the driver will need at the gate. If a separate authorization form is required, please send the approved version.",
+    "subjectAr": "تفويض {{forwarder}} باستلام الطلب {{order}}",
+    "bodyAr": "وكيل الشحن المكلّف من طرفنا باستلام الطلب {{order}} هو {{forwarder}}. يشمل التفويض الطرود الواردة في {{packing}} للاستلام من {{location}}.\n\nنرجو تأكيد استلام التفويض وتحديد مرجع الشحن الذي سيحتاج إليه السائق عند البوابة. إذا لزم نموذج تفويض منفصل، يرجى إرسال النسخة المعتمدة.",
+    "fields": [
+      {
+        "key": "forwarder",
+        "label": "Authorized forwarder",
+        "example": "Example Freight Co."
+      },
+      {
+        "key": "order",
+        "label": "Order reference",
+        "example": "PO-E56"
+      },
+      {
+        "key": "packing",
+        "label": "Packing list reference",
+        "example": "PL-E56A"
+      },
+      {
+        "key": "location",
+        "label": "Collection point",
+        "example": "Example warehouse, Gate C"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "forwarder",
+      "collection authority",
+      "gate",
+      "تفويض استلام",
+      "وكيل شحن"
+    ]
+  },
+  {
+    "id": "fi-v2-proforma-final",
+    "pack": "Finance and billing",
+    "topic": "Commercial invoicing",
+    "title": "Send the final invoice for a shipment",
+    "subject": "Final commercial invoice {{invoice}} for shipment {{shipment}}",
+    "body": "For shipment {{shipment}}, the final commercial invoice is {{invoice}}. The earlier pro forma reference was {{proforma}}. You can retrieve the final document via {{delivery}}.\n\nPlease confirm that your accounts and shipping teams can access the final version and will reference it for this shipment. If an entry differs from your records, identify the line for review.",
+    "subjectAr": "الفاتورة التجارية النهائية {{invoice}} للشحنة {{shipment}}",
+    "bodyAr": "الفاتورة التجارية النهائية للشحنة {{shipment}} هي {{invoice}}، وقد سبق إصدار فاتورة مبدئية بالمرجع {{proforma}}. يمكنكم الحصول على المستند النهائي عبر {{delivery}}.\n\nنرجو التأكد من وصول النسخة النهائية إلى فريقي الحسابات والشحن واعتماد رقمها مرجعًا لهذه الشحنة. إذا اختلف أحد البنود عن سجلاتكم، يرجى تحديده للمراجعة.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Issued final invoice reference",
+        "example": "INV-EX42"
+      },
+      {
+        "key": "shipment",
+        "label": "Shipment reference",
+        "example": "SHIP-E19"
+      },
+      {
+        "key": "proforma",
+        "label": "Prior pro forma reference",
+        "example": "PI-E8"
+      },
+      {
+        "key": "delivery",
+        "label": "Actual document delivery channel",
+        "example": "The agreed customer document portal"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "final commercial invoice",
+      "pro forma",
+      "customs",
+      "فاتورة تجارية",
+      "فاتورة مبدئية"
+    ]
+  },
+  {
+    "id": "fi-v2-audit-confirmation",
+    "pack": "Finance and billing",
+    "topic": "Audit confirmation",
+    "title": "Request an independent balance confirmation",
+    "subject": "Balance confirmation as at {{cutoff}} for {{account}}",
+    "body": "For the audit of {{account}}, our records show {{balance}} as at {{cutoff}}. Please compare that figure with your ledger at the same date.\n\nIf the balances agree, confirm the amount and date. If they differ, list the open items and their references. Please send your response directly through {{channel}}, the audit response channel agreed for this request.",
+    "subjectAr": "مصادقة على رصيد {{account}} كما في {{cutoff}}",
+    "bodyAr": "لأغراض تدقيق حساب {{account}}، يظهر في سجلاتنا رصيد {{balance}} كما في {{cutoff}}. نرجو مقارنته بالرصيد الظاهر في دفاتركم في التاريخ نفسه.\n\nإذا تطابق الرصيدان، يرجى تأكيد المبلغ والتاريخ. وفي حال وجود فرق، يرجى بيان البنود المفتوحة ومراجعها. نرجو إرسال ردكم مباشرة عبر {{channel}}، وهي القناة المتفق عليها لهذه المصادقة.",
+    "fields": [
+      {
+        "key": "cutoff",
+        "label": "Audit cutoff date",
+        "example": "31 March"
+      },
+      {
+        "key": "account",
+        "label": "Account under audit",
+        "example": "Example trade account"
+      },
+      {
+        "key": "balance",
+        "label": "Recorded amount and currency",
+        "example": "SAR 2,400"
+      },
+      {
+        "key": "channel",
+        "label": "Verified independent audit response channel",
+        "example": "The auditor’s established confirmation portal"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "audit",
+      "balance confirmation",
+      "cutoff",
+      "مصادقة رصيد",
+      "تدقيق"
+    ]
+  },
+  {
+    "id": "fi-v2-vendor-change",
+    "pack": "Finance and billing",
+    "topic": "Vendor master",
+    "title": "Independently verify a supplier payment-detail change",
+    "subject": "Verification of payment-detail change request {{reference}}",
+    "body": "We received request {{reference}} to amend the payment details for {{supplier}}. Before our finance team updates the vendor record, we need confirmation from the authorized contact through the channel already registered with us.\n\nPlease arrange a callback through {{channel}} and quote the request reference. Please leave bank details out of your email reply.",
+    "subjectAr": "التحقق من طلب تعديل بيانات الدفع {{reference}}",
+    "bodyAr": "تلقّينا الطلب {{reference}} لتعديل بيانات الدفع الخاصة بالمورّد {{supplier}}. قبل تحديث سجل المورّد، يحتاج فريق المالية إلى تأكيد من الشخص المخوّل عبر قناة التواصل المسجّلة لدينا مسبقًا.\n\nنرجو ترتيب اتصال عبر {{channel}} وذكر مرجع الطلب. يرجى عدم تضمين البيانات البنكية في الرد البريدي.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Change request reference",
+        "example": "VEND-E19"
+      },
+      {
+        "key": "supplier",
+        "label": "Supplier name",
+        "example": "Example Supply Co."
+      },
+      {
+        "key": "channel",
+        "label": "Previously verified channel",
+        "example": "The purchasing office number on file"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "supplier master",
+      "payment details",
+      "callback",
+      "بيانات دفع",
+      "التحقق من المورّد"
+    ]
+  },
+  {
+    "id": "op-v2-part-visit",
+    "pack": "Service and operations",
+    "topic": "Service scheduling",
+    "title": "Offer a repair visit after a replacement part arrives",
+    "subject": "Repair visit for {{asset}} under {{ticket}}",
+    "body": "We have received {{part}} for {{asset}} under service case {{ticket}}. Can your site team make the equipment available during {{window}}?\n\nPlease identify the contact who will meet the technician and any trading hours we need to work around. We will confirm the appointment after checking technician availability.",
+    "subjectAr": "تنسيق زيارة إصلاح {{asset}} للبلاغ {{ticket}}",
+    "bodyAr": "استلمنا {{part}} اللازم لإصلاح {{asset}} ضمن البلاغ {{ticket}}. هل يمكن لفريق الموقع إتاحة المعدة خلال {{window}}؟\n\nيرجى تحديد من سيستقبل الفني وساعات التشغيل التي يجب مراعاتها. سنؤكد الموعد بعد التحقق من توفر الفني.",
+    "fields": [
+      {
+        "key": "asset",
+        "label": "Asset or model",
+        "example": "Espresso unit EX-4"
+      },
+      {
+        "key": "ticket",
+        "label": "Service case",
+        "example": "SVC-E84"
+      },
+      {
+        "key": "part",
+        "label": "Part received",
+        "example": "Replacement valve assembly"
+      },
+      {
+        "key": "window",
+        "label": "Proposed access window",
+        "example": "Tuesday before opening"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "spare part received",
+      "technician",
+      "service visit",
+      "وصول القطعة",
+      "زيارة فني"
+    ]
+  },
+  {
+    "id": "op-v2-paid-repair",
+    "pack": "Service and operations",
+    "topic": "Repair authorization",
+    "title": "Seek authority for a chargeable repair",
+    "subject": "Repair authorization for {{asset}}: quotation {{quote}}",
+    "body": "Following assessment of {{asset}}, quotation {{quote}} covers {{scope}}. The recorded basis for charging this work is {{basis}}.\n\nPlease confirm whether you authorize this quoted scope or would like us to hold the repair for review. If you authorize the work, please supply the approval reference your accounts team will recognize.",
+    "subjectAr": "طلب الموافقة على إصلاح {{asset}} بموجب العرض {{quote}}",
+    "bodyAr": "بعد تقييم {{asset}}، أعددنا العرض {{quote}} لتنفيذ {{scope}}. أساس احتساب التكلفة المسجّل لدينا هو {{basis}}.\n\nنرجو تأكيد الموافقة على نطاق الإصلاح الوارد في العرض أو طلب تعليقه للمراجعة. عند الموافقة، يرجى تزويدنا بمرجع الاعتماد المقبول لدى فريق حساباتكم.",
+    "fields": [
+      {
+        "key": "asset",
+        "label": "Asset",
+        "example": "Display unit EX-5"
+      },
+      {
+        "key": "quote",
+        "label": "Repair quotation",
+        "example": "RQ-E21"
+      },
+      {
+        "key": "scope",
+        "label": "Quoted scope",
+        "example": "Replace the identified assembly"
+      },
+      {
+        "key": "basis",
+        "label": "Verified commercial basis",
+        "example": "An approved chargeable-service assessment"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "chargeable repair",
+      "quote approval",
+      "service",
+      "إصلاح بمقابل",
+      "موافقة"
+    ]
+  },
+  {
+    "id": "sw-v2-maintenance-window",
+    "pack": "Software and professional services",
+    "topic": "Service availability",
+    "title": "Agree an outage window with an affected team",
+    "subject": "Maintenance window for {{service}}",
+    "body": "We are planning maintenance on {{service}}. The proposed window is {{window}}, and the expected effect on users is {{impact}}.\n\nWould this interrupt a critical activity for {{team}}? Please confirm the window or suggest a time when that activity can pause. We will issue the final notice once the window is agreed.",
+    "subjectAr": "الاتفاق على موعد صيانة {{service}}",
+    "bodyAr": "نخطط لصيانة {{service}} خلال {{window}}، والأثر المتوقع على المستخدمين هو {{impact}}.\n\nهل يتعارض الموعد مع نشاط أساسي لدى {{team}}؟ نرجو تأكيد الموعد أو اقتراح وقت يمكن فيه إيقاف النشاط مؤقتًا، لنصدر الإشعار النهائي بعد الاتفاق.",
+    "fields": [
+      {
+        "key": "service",
+        "label": "Service or application",
+        "example": "Example booking portal"
+      },
+      {
+        "key": "window",
+        "label": "Proposed time including time zone",
+        "example": "Tuesday 18:00–18:30 UTC"
+      },
+      {
+        "key": "impact",
+        "label": "Expected user impact",
+        "example": "Booking edits may be unavailable"
+      },
+      {
+        "key": "team",
+        "label": "Affected team",
+        "example": "Evening reservations"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "planned maintenance",
+      "outage",
+      "window",
+      "صيانة",
+      "توقف الخدمة"
+    ]
+  },
+  {
+    "id": "pe-v2-contractor-references",
+    "pack": "People and administration",
+    "topic": "Partner due diligence",
+    "title": "Request references for a specialist contractor",
+    "subject": "Relevant project references for {{scope}}",
+    "body": "As we review contractors for {{project}}, we would like to understand your experience with {{scope}}. Could you describe {{count}} comparable assignments, including the work you carried out and the type of site?\n\nIf a past client is willing to act as a reference, please obtain their permission before sharing a contact or making an introduction.",
+    "subjectAr": "طلب أعمال مرجعية في مجال {{scope}}",
+    "bodyAr": "ندرس حاليًا تأهيل المقاولين لمشروع {{project}} ونود التعرّف إلى خبرتكم في {{scope}}. نرجو تقديم أمثلة من أعمال مشابهة، بالعدد الآتي: {{count}}، مع بيان طبيعة الموقع والعمل الذي نفّذتموه في كل حالة.\n\nإذا كان أحد العملاء السابقين مستعدًا لتزكيتكم، يرجى الحصول على موافقته قبل مشاركة بيانات التواصل أو ترتيب التعارف.",
+    "fields": [
+      {
+        "key": "scope",
+        "label": "Specialist work",
+        "example": "Equipment commissioning"
+      },
+      {
+        "key": "project",
+        "label": "Project or vendor review",
+        "example": "Example branch opening"
+      },
+      {
+        "key": "count",
+        "label": "Number of assignments requested",
+        "example": "2"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "references",
+      "installer",
+      "prequalification",
+      "تأهيل المقاولين",
+      "أعمال مرجعية"
+    ]
+  },
+  {
+    "id": "sa-v2-tender-deviation",
+    "pack": "Sales and accounts",
+    "topic": "Tender clarification",
+    "title": "Declare a deviation in a bid before evaluation",
+    "subject": "Clarification of tender clause {{clause}} in {{bid}}",
+    "body": "For bid {{bid}}, clause {{clause}} requests {{requirement}}. Our proposal offers {{offered}}. Please record this difference when evaluating this line.\n\nCould you confirm whether the alternative may be evaluated, or whether you require a revised submission against the stated requirement? We can prepare the corresponding response once you advise.",
+    "subjectAr": "إيضاح اختلاف عن متطلبات البند {{clause}} في العرض {{bid}}",
+    "bodyAr": "في العرض {{bid}}، يطلب البند {{clause}} توفير {{requirement}}، بينما يتضمن عرضنا {{offered}}. نرجو أخذ هذا الاختلاف في الاعتبار عند تقييم البند.\n\nهل يمكن تقييم البديل المقترح، أم يلزم تقديم عرض معدّل يطابق المتطلب المذكور؟ سنعد الرد المناسب بعد توجيهكم.",
+    "fields": [
+      {
+        "key": "clause",
+        "label": "Tender clause",
+        "example": "Clause E-12"
+      },
+      {
+        "key": "bid",
+        "label": "Bid reference",
+        "example": "BID-E27"
+      },
+      {
+        "key": "requirement",
+        "label": "Specified requirement",
+        "example": "A removable shelf at each level"
+      },
+      {
+        "key": "offered",
+        "label": "Offered configuration",
+        "example": "One fixed lower shelf"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "deviation",
+      "exception schedule",
+      "bid evaluation",
+      "استثناء فني",
+      "مناقصة"
+    ]
+  },
+  {
+    "id": "ec-v2-discontinued",
+    "pack": "Retail and e-commerce",
+    "topic": "Product migration",
+    "title": "Guide a buyer from a discontinued product to a candidate replacement",
+    "subject": "Replacement enquiry for {{old_model}}",
+    "body": "{{old_model}} has been discontinued. A model we can assess for your application is {{candidate}}. Before recommending it, we need to check {{constraint}} against your existing setup.\n\nCould you share the relevant measurements or configuration? We can then tell you whether the candidate fits or whether we should look at another option.",
+    "subjectAr": "دراسة بديل للموديل المتوقف {{old_model}}",
+    "bodyAr": "توقّف إنتاج الموديل {{old_model}}. يمكننا دراسة الموديل {{candidate}} كخيار لاستخدامكم. وقبل التوصية به نحتاج إلى التحقق من {{constraint}} في تجهيزاتكم الحالية.\n\nهل يمكنكم مشاركة القياسات أو تفاصيل التجهيز ذات الصلة؟ سنوضح بعدها مدى ملاءمة هذا الخيار أو الحاجة إلى البحث عن بديل آخر.",
+    "fields": [
+      {
+        "key": "old_model",
+        "label": "Verified discontinued model",
+        "example": "EX-A10"
+      },
+      {
+        "key": "candidate",
+        "label": "Candidate replacement",
+        "example": "EX-B20"
+      },
+      {
+        "key": "constraint",
+        "label": "Compatibility point to verify",
+        "example": "Clearance at the mounting point"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "discontinued",
+      "replacement model",
+      "compatibility",
+      "موديل متوقف",
+      "توافق"
+    ]
+  },
+  {
+    "id": "pl-v2-partial-rejection",
+    "pack": "Procurement and logistics",
+    "topic": "Receiving disposition",
+    "title": "Separate accepted and rejected quantities from one delivery",
+    "subject": "Disposition requested for {{item}} on {{receipt}}",
+    "body": "For {{item}} on receipt {{receipt}}, we recorded {{accepted}} accepted and {{affected}} set aside because of {{reason}}. Please check these quantities against the delivery record.\n\nHow should we handle the affected units: keep them available for inspection or prepare them for an authorized return? Please confirm the disposition in writing before we move them.",
+    "subjectAr": "طلب توجيه بشأن الكمية المعزولة من {{item}} في {{receipt}}",
+    "bodyAr": "عند استلام {{item}} بالمرجع {{receipt}}، سجّلنا كمية مقبولة قدرها {{accepted}} وعزلنا كمية قدرها {{affected}} بسبب {{reason}}. نرجو مطابقة الكميتين مع سجل التسليم.\n\nهل نُبقي الوحدات المعزولة متاحة للمعاينة أم نجهّزها للإرجاع بعد التصريح بذلك؟ نرجو تأكيد الإجراء خطيًا قبل نقلها.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item",
+        "example": "Adjustable shelf"
+      },
+      {
+        "key": "receipt",
+        "label": "Receipt reference",
+        "example": "GR-E65"
+      },
+      {
+        "key": "accepted",
+        "label": "Accepted quantity with unit",
+        "example": "8 pieces"
+      },
+      {
+        "key": "affected",
+        "label": "Quantity set aside with unit",
+        "example": "2 pieces"
+      },
+      {
+        "key": "reason",
+        "label": "Observed nonconformity",
+        "example": "Incorrect hole spacing"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "partial rejection",
+      "quarantine",
+      "receiving",
+      "رفض جزئي",
+      "كمية معزولة"
+    ]
   }
 ]
