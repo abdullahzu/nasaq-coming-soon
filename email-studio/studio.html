@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7ef">
+<title>Email studio · NASAQ</title>
+<link rel="canonical" href="https://nasaqfb.com/ET">
+<style>
+:root{--paper:#f7f7ef;--surface:#fffef9;--ink:#20362e;--soft:#54645a;--border:#cdd3c5;--green:#214e3b;--sage:#e3ebdf;--blue:#e1edf0;--rust:#924226;--serif:"Hedvig Letters Serif",Georgia,"Times New Roman",serif;--sans:"DM Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:9px 14px;display:inline-flex;gap:8px;align-items:center;justify-content:center;font-weight:610;line-height:1.28}
+button:hover{background:var(--sage);border-color:#93a694}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #50839a;outline-offset:3px}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#143e2c}
+button.quiet{background:transparent;border-color:transparent;padding:6px;color:var(--green)}
+button.quiet:hover{background:var(--sage)}
+button.tiny{font-size:12px;padding:6px 9px}
+input,textarea,select{display:block;width:100%;padding:10px 11px;border-radius:6px;background:#fffefa;border:1px solid #bac4b7;line-height:1.35;min-width:0}
+textarea{resize:vertical}
+::placeholder{color:#738074;opacity:1}
+option{color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+.icon{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.shell{max-width:1472px;margin:0 auto;padding-inline:clamp(18px,4vw,68px)}
+.topbar{border-bottom:1px solid var(--border);background:#f2f3e9}
+.bar{min-height:73px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.identity{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.wordmark{font-family:var(--serif);font-size:25px;letter-spacing:.06em;line-height:1;font-weight:700}
+.mark{width:32px;height:32px;color:var(--green)}
+.identity-rule{height:23px;width:1px;background:#bac4b4}
+.product{font-size:14px;letter-spacing:.01em;font-weight:550}
+.topnav{display:flex;align-items:center;gap:6px}
+.navbtn{background:transparent;border:1px solid transparent;color:var(--soft);font-size:14px}
+.navbtn[aria-current="page"]{background:#e2e9db;color:#173b2b;border-color:#bdc9b7}
+.hero{padding-block:36px 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(36px,4.1vw,62px);letter-spacing:-.055em;line-height:1.06}
+h2{font-size:30px;line-height:1.18;letter-spacing:-.04em}
+h3{font-size:16px;line-height:1.4}
+.hero p{color:var(--soft);margin-top:9px;font-size:16px}
+.hero-actions{flex-shrink:0}
+.layout{display:grid;grid-template-columns:minmax(310px,0.85fr) minmax(360px,1.2fr);gap:22px;align-items:start}
+.card{min-width:0;border:1px solid var(--border);background:var(--surface);border-radius:13px;overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 24px;border-bottom:1px solid var(--border)}
+.card-head h2{font-size:26px}
+.briefhead{background:var(--sage)}
+.drafthead{background:var(--blue)}
+.headicon{background:rgba(255,255,255,.5);border:1px solid #b9cabc;display:grid;place-items:center;width:33px;height:33px;border-radius:8px}
+.headtitle{display:flex;gap:11px;align-items:center}
+.panel{padding:19px 24px}
+.panel+.panel{border-top:1px solid #dce0d6}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.fields,.collection{display:grid;gap:13px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.form-label{display:grid;gap:5px;font-size:13px;font-weight:630;align-content:start}
+.form-label input,.form-label textarea,.form-label select{font-size:14px;font-weight:400}
+.smalltext{font-size:13px;color:var(--soft)}
+.hint{font-size:13px;color:var(--soft);margin:0 0 12px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #bdccba;background:#edf3e9;border-radius:20px;padding:4px 9px;color:#365d42;font-size:12px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.brief-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+details summary{font-weight:620;color:var(--green);cursor:pointer;font-size:14px}
+details[open] summary{margin-bottom:13px}
+.draft-list{display:grid;gap:14px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.draft-state{font-size:12px;color:var(--soft);font-weight:600}
+.draft-state::before{content:"";display:inline-block;width:7px;height:7px;border-radius:100%;background:#719b81;vertical-align:1px;margin-right:6px}
+.subject-input{font-weight:600!important}
+.body-input{min-height:265px;line-height:1.7;resize:vertical}
+.draft-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.draft-actions .smalltext{margin-left:auto}
+.note{border-left:3px solid #96afb2;background:#f0f5f3;border-radius:0 5px 5px 0;padding:9px 12px;color:#3b5956;font-size:13px}
+.note strong{font-weight:650}
+.foot{margin:28px 0;padding:16px 0 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:12px}
+.foot-brand{color:var(--green);font-weight:690;letter-spacing:.06em}
+.library-tools{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px;align-items:end}
+.lib-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.template-card{border-radius:10px;border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;padding:17px 17px 12px;gap:8px;min-width:0}
+.template-card .pack{font-size:12px;color:#42644c;font-weight:650}
+.template-card h3{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;font-size:22px}
+.template-card .lib-action{display:flex;justify-content:space-between;align-items:end;flex:1;gap:10px;margin-top:6px}
+.template-card .lib-action .smalltext{font-size:12px}
+.template-card .group{display:flex;gap:4px}
+.empty{grid-column:1/-1;text-align:center;padding:28px;border:1px dashed var(--border);border-radius:8px;color:var(--soft)}
+dialog{width:min(620px,calc(100vw - 26px));border:1px solid var(--border);border-radius:12px;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 18px 80px #12271d33}
+dialog::backdrop{background:#17261e65}
+.dialoghead,.dialogfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:#f2f4e9}
+.dialoghead{border-bottom:1px solid var(--border)}
+.dialogfoot{border-top:1px solid var(--border)}
+.dialogbody{padding:17px 22px;display:grid;gap:13px}
+.dialoghead h2{font-size:25px}
+.status{position:fixed;z-index:20;bottom:18px;left:50%;transform:translateX(-50%);background:#213c30;color:#fff;border-radius:7px;box-shadow:0 2px 14px #0002;padding:9px 15px;font-size:14px;max-width:calc(100vw - 25px);width:max-content;pointer-events:none}
+.status:empty{display:none}
+#more-wrap{display:flex;justify-content:center;margin-top:15px}
+@media(min-width:1100px){.layout{grid-template-columns:minmax(400px,.85fr) minmax(475px,1.2fr)}.panel{padding:22px 26px}.body-input{min-height:310px}}
+@media(max-width:850px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.library-tools{grid-template-columns:1fr 1fr}.layout{gap:14px;grid-template-columns:minmax(285px,.85fr) minmax(300px,1fr)}.panel{padding:15px}.card-head{padding:15px}.identity{gap:8px}.draft-actions .smalltext{margin-left:0}}
+@media(max-width:670px){.shell{padding-inline:14px}.hero{padding:26px 0 18px;align-items:flex-start;flex-direction:column}.hero-actions{display:none}.layout{display:flex;flex-direction:column}.card{width:100%}.bar{min-height:60px;gap:5px}.identity-rule,.product{display:none}.topnav{gap:2px}.navbtn{padding:7px;font-size:13px}.topnav .icon{display:none}.wordmark{font-size:21px}.mark{width:26px;height:26px}.library-grid{grid-template-columns:1fr}.foot{margin-top:22px}.body-input{min-height:250px}}
+@media(max-width:400px){.pair,.library-tools{grid-template-columns:1fr}.panel{padding:14px}.template-card{padding:13px}.card-head h2{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="sym-compose" viewBox="0 0 24 24"><path d="M13 5H5v14h14v-8M11 14l2.8-.6L21 6.2 17.8 3l-7.2 7.3z"/></symbol>
+<symbol id="sym-book" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM10 5h4v15h-4zM16 6l3-1 4 14-3 1z"/></symbol>
+<symbol id="sym-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="sym-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="sym-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+<symbol id="sym-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="sym-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+<header class="topbar"><div class="shell bar">
+<div class="identity" aria-label="NASAQ Email studio"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="none"><path d="M2 28V8l14 11V5m4 26V17l14 11V8" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg><span class="wordmark">NASAQ</span><span class="identity-rule"></span><span class="product">Email studio</span></div>
+<nav class="topnav" aria-label="Workspace"><button class="navbtn" id="nav-compose" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#sym-compose"/></svg>Compose</button><button class="navbtn" id="nav-library"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>Template library</button></nav></div></header>
+<main class="shell">
+<section id="compose">
+<div class="hero"><div><h1>Compose an email.</h1><p>Start with your own topic or choose a scenario from the library.</p></div><div class="hero-actions"><button id="browse"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg><span id="browse-text">Browse templates</span></button></div></div>
+<div class="layout">
+<section class="card" aria-labelledby="brief-title">
+<div class="card-head briefhead"><div class="headtitle"><span class="headicon"><svg class="icon" aria-hidden="true"><use href="#sym-compose"/></svg></span><h2 id="brief-title">Email brief</h2></div></div>
+<div class="panel" style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="start-own"><svg class="icon" aria-hidden="true"><use href="#sym-compose"/></svg>Start with my own topic</button><button id="switch-library" hidden><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>Use a library template</button></div>
+<div id="free-panel" class="panel" hidden><div class="section-head"><h3>Your own topic</h3></div>
+<div class="fields">
+<label class="form-label">What is your email about?<input id="free-topic" dir="auto" maxlength="150" placeholder="Example: A tasting session for a new menu"></label>
+<div class="pair"><label class="form-label">Message model<select id="free-model"></select></label><label class="form-label">Recipient or audience (optional)<input id="free-audience" dir="auto" placeholder="Name, team or department"></label></div>
+<label class="form-label">Main point or context (optional)<textarea id="free-context" dir="auto" rows="2" placeholder="What should the reader know? A short sentence is enough."></textarea></label>
+<label class="form-label">Confirmed facts (optional)<textarea id="free-facts" dir="auto" rows="2" placeholder="Add known quantities, references or agreed details."></textarea></label>
+<label class="form-label">What should the reader do? (optional)<textarea id="free-action" dir="auto" rows="2" placeholder="Example: Please share your preferred time."></textarea></label>
+<label class="form-label">Requested response date (optional)<input id="free-date" dir="auto" placeholder="Enter only if you want to request a date"></label>
+<p class="smalltext" id="free-language-note">Write your details in the language you want the recipient to read. Your text is used as entered.</p></div></div>
+<div class="panel" id="template-picker">
+<div class="pair"><label class="form-label">Business pack<select id="pack"></select></label><label class="form-label">Message model<select id="model"></select></label></div>
+<div style="margin-top:12px"><label class="form-label">Scenario<select id="scenario"></select></label></div>
+<div class="brief-meta"><span class="chip" id="topic-chip"></span></div>
+</div>
+<div class="panel" id="scenario-panel"><div class="section-head"><h3>Scenario details</h3><button class="tiny" id="sample">Use examples</button></div><p class="hint" id="field-hint">Enter the details to use in your email.</p><div class="fields" id="details"></div></div>
+<div class="panel"><div class="section-head"><h3>Message settings</h3></div>
+<div class="pair"><label class="form-label">Language<select id="language"><option value="en">English</option><option value="ar">العربية</option></select></label><label class="form-label">Greeting and closing<select id="tone"><option value="professional">Professional</option><option value="warm">Warm</option><option value="direct">Direct</option></select></label></div>
+<details style="margin-top:15px"><summary>Recipient, signature and reference</summary>
+<div class="fields"><label class="form-label">Recipient name<input dir="auto" id="recipient" autocomplete="off" placeholder="Person or team"></label><label class="form-label">Sender signature<textarea rows="2" dir="auto" id="signature" placeholder="Your name, role or company"></textarea></label><label class="form-label">Subject reference<input dir="auto" id="reference" placeholder="PO, project or equipment model"></label></div></details>
+</div></section>
+<section class="card" aria-labelledby="draft-title"><div class="card-head drafthead"><div class="headtitle"><span class="headicon"><svg class="icon" aria-hidden="true"><use href="#sym-mail"/></svg></span><h2 id="draft-title">Email draft</h2></div><span class="draft-state" id="draft-state">Live draft</span></div>
+<div class="panel draft-list">
+<label class="form-label">Subject<input dir="auto" id="subject" class="subject-input" autocomplete="off"></label>
+<label class="form-label">Email body<textarea dir="auto" id="body" class="body-input" rows="11"></textarea></label>
+<div id="draft-note" class="note" role="status"></div>
+<div class="draft-actions"><button class="primary" id="copy"><svg class="icon" aria-hidden="true"><use href="#sym-copy"/></svg>Copy email</button><button id="download"><svg class="icon" aria-hidden="true"><use href="#sym-down"/></svg>Download .txt</button><button id="save-own" hidden>Save as reusable template</button><span class="smalltext" id="words"></span></div>
+<div id="rebuild-wrap" hidden><button class="tiny" id="rebuild">Rebuild from brief</button></div></div>
+<div class="panel" id="ai-wrap"><div id="et-ai"></div></div>
+</section></div>
+</section>
+<section id="library" hidden>
+<div class="hero"><div><h1>Template library.</h1><p>Find an email by topic, model, or business pack. Save your own reusable wording.</p></div></div>
+<div class="card panel"><div class="library-tools"><label class="form-label">Search templates<input type="search" dir="auto" id="search" placeholder="Example: quotation, approval, service"></label><label class="form-label">Business pack<select id="lib-pack"></select></label><label class="form-label">Topic<select id="lib-topic"></select></label><label class="form-label">Message model<select id="lib-model"></select></label></div></div>
+<div class="lib-toolbar"><span id="matchcount" role="status"></span><div class="draft-actions"><button class="tiny" id="reset-filter">Clear filters</button><button id="new-template" class="primary"><svg class="icon" aria-hidden="true"><use href="#sym-plus"/></svg>New template</button></div></div>
+<div class="library-grid" id="cards"></div><div id="more-wrap"><button id="more" hidden>Show more templates</button></div></section>
+<footer class="foot"><span class="foot-brand">NASAQ</span><span>Custom templates are saved in this browser. Drafts clear on reload.</span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editor-title"><form id="template-form"><div class="dialoghead"><h2 id="editor-title">New template</h2><button class="tiny" type="button" id="close-editor" aria-label="Close template editor">Close</button></div>
+<div class="dialogbody">
+<label class="form-label">Template title<input id="edit-title" required maxlength="140" dir="auto"></label><div class="pair"><label class="form-label">Business pack<input id="edit-pack" list="packs-list" required maxlength="100"></label><label class="form-label">Topic<input id="edit-topic" list="topics-list" required maxlength="100"></label></div>
+<label class="form-label">Message model<input id="edit-model" list="models-list" required maxlength="100"></label>
+<p class="smalltext">Use {{field_name}} for a detail that changes each time. The composer turns each field into a question. Add the greeting and signature in the brief.</p>
+<label class="form-label">English subject<input id="edit-subject" required dir="auto"></label><label class="form-label">English body<textarea id="edit-body" rows="4" required dir="auto"></textarea></label>
+<details id="arabic-details"><summary>Arabic version (optional)</summary><div class="fields"><label class="form-label">Arabic subject<input id="edit-subject-ar" dir="rtl" lang="ar"></label><label class="form-label">Arabic body<textarea id="edit-body-ar" dir="rtl" lang="ar" rows="4"></textarea></label></div></details>
+<p class="note" id="edit-error" hidden></p></div>
+<div class="dialogfoot"><button type="button" class="tiny" id="delete-template" hidden>Delete saved template</button><button type="submit" class="primary" style="margin-left:auto">Save template</button></div></form></dialog>
+<datalist id="packs-list"></datalist><datalist id="topics-list"></datalist><datalist id="models-list"></datalist>
+<div id="status" role="status" aria-live="polite" class="status"></div>
+<script>
+/*__CATALOG__*/
+</script>
+<script>
+/*__AI__*/
+</script>
+<script>
+'use strict';
+(()=>{
+const byId=(id)=>document.getElementById(id);
+const elems=(ids)=>ids.map(byId);
+const [pack,model,scenario,language,tone,recipient,signature,reference,subject,body]=elems(['pack','model','scenario','language','tone','recipient','signature','reference','subject','body']);
+const base=Array.isArray(window.ET_CATALOG)?window.ET_CATALOG:[];
+const storeKey='nasaq.et.custom.v1';
+let customs=[], template=null,values=Object.create(null),manual=false,stale=false,sampleKeys=new Set(),editingId='',pageSize=24,statusTimer;
+try{
+ const data=JSON.parse(localStorage.getItem(storeKey)||'[]');
+ if(Array.isArray(data)) customs=data.filter(t=>typeof t?.id==='string'&&t.id.startsWith('custom-')&&['title','pack','model','topic','subject','body'].every(k=>typeof t[k]==='string')&&Array.isArray(t.fields)&&t.fields.every(f=>typeof f?.key==='string'&&typeof f.label==='string'));
+}catch{}
+const all=()=>[...base,...customs];
+let freeMode=false;
+const freeIds=['topic','audience','context','facts','action','date'];
+const freeKeys={topic:'email_topic',context:'main_point',facts:'confirmed_facts',action:'requested_action',date:'reply_date'};
+const freeModels={
+ general:{title:'General message',en:['','I’m writing about','I would welcome your thoughts.'],ar:['','أكتب إليكم بخصوص','يسعدني الاطلاع على رأيكم.']},
+ request:{title:'Request or approval',en:['Request','I would appreciate your input on','Please let me know how you would like to proceed.'],ar:['طلب','أرجو إبداء الرأي بشأن','أرجو إبلاغي بالخطوة التي ترونها مناسبة.']},
+ update:{title:'Update or announcement',en:['Update','Here is an update on','Please let me know if you have any questions.'],ar:['مستجدات','أوافيكم بالمستجدات حول','يسعدني تلقي استفساراتكم.']},
+ proposal:{title:'Proposal or offer',en:['Proposal','I would like to propose','I would welcome your feedback on the proposal.'],ar:['مقترح','أود أن أقترح','يسعدني الاطلاع على ملاحظاتكم حول المقترح.']},
+ followup:{title:'Follow-up',en:['Follow-up','I’m following up on','Could you share an update when convenient?'],ar:['متابعة','أتابع معكم موضوع','هل يمكنكم موافاتي بالمستجدات في الوقت المناسب لكم؟']},
+ apology:{title:'Apology',en:['Apology','I’m sorry about','I welcome any further details you would like me to consider.'],ar:['اعتذار','أعتذر عن','أرحب بأي تفاصيل إضافية تودون مشاركتها.']},
+ concern:{title:'Raise a concern',en:['Concern','I would like to raise a concern about','Could you share your view on how we should address this?'],ar:['ملاحظة','أود لفت انتباهكم إلى','ما رأيكم في الخطوة المناسبة لمعالجة هذا الأمر؟']},
+ reply:{title:'Reply to an enquiry',en:['Response','Thank you for your enquiry about','Please let me know if you would like more detail.'],ar:['رد على استفسار','شكرًا لاستفساركم بشأن','يرجى إبلاغي إذا رغبتم في مزيد من التفاصيل.']},
+ invitation:{title:'Invitation',en:['Invitation','I would like to invite you to','Please let me know if you would like to attend.'],ar:['دعوة','يسرني دعوتكم إلى','يرجى إبلاغي إذا كنتم تودون الحضور.']},
+ thanks:{title:'Thank-you',en:['Thank you','Thank you for',''],ar:['شكر','شكرًا لكم على','']}
+};
+function freeData(){return Object.fromEntries(freeIds.map(k=>[k,byId('free-'+k).value.trim()]))}
+function ownParts(ar,reusable=false){
+ const data=freeData(),lang=ar?'ar':'en',m=freeModels[byId('free-model').value]||freeModels.general;
+ if(!data.topic)return {subject:'',body:''};
+ const value=k=>data[k]?(reusable?'{{'+freeKeys[k]+'}}':data[k]):'';
+ const [prefix,intro,defaultEnd]=m[lang],topic=value('topic');
+ const lead=intro+' '+topic+(/[.!?؟。…]$/u.test(topic)?'':'.');
+ const end=value('action')||defaultEnd;
+ const due=value('date');
+ return {subject:prefix?prefix+(ar?' | ':': ')+topic:topic,body:[lead,value('context'),value('facts'),end,due?(ar?'التاريخ المطلوب للرد: ':'Requested response date: ')+due:''].filter(Boolean).join('\n\n')};
+}
+function setFreeMode(on){
+ freeMode=on;
+ byId('start-own').hidden=on;byId('switch-library').hidden=!on;byId('free-panel').hidden=!on;
+ byId('template-picker').hidden=on;byId('scenario-panel').hidden=on;byId('save-own').hidden=!on;
+}
+function startOwn(seed=''){
+ if(!freeMode||seed&&seed!==byId('free-topic').value.trim()){
+  if(!confirmChange())return;
+  for(const k of freeIds)byId('free-'+k).value='';
+  byId('free-topic').value=seed;byId('free-model').value='general';manual=false;stale=false;sampleKeys=new Set();values=Object.create(null);
+  setFreeMode(true);language.options[1].disabled=false;generate();
+ }
+ showPage('compose');byId('free-topic').focus();
+}
+function templateFromOwn(){
+ const currentIsAr=body.lang==='ar',data=freeData();if(!data.topic)return;
+ const en=ownParts(false,true),ar=ownParts(true,true);
+ if(manual){
+  const pair=currentIsAr?ar:en;const lines=framing(currentIsAr);
+  let rawBody=body.value.trim(),rawSubject=subject.value.trim();
+  if(lines.opening&&rawBody.startsWith(lines.opening+'\n\n'))rawBody=rawBody.slice(lines.opening.length+2);
+  if(lines.signoff&&rawBody.endsWith('\n\n'+lines.signoff))rawBody=rawBody.slice(0,-(lines.signoff.length+2));
+  if(lines.ref&&rawSubject.endsWith(' | '+lines.ref))rawSubject=rawSubject.slice(0,-(lines.ref.length+3));
+  const found=Object.keys(freeKeys).filter(k=>data[k]).sort((a,b)=>data[b].length-data[a].length);
+  function generalize(str){for(const k of found)str=str.split(data[k]).join('{{'+freeKeys[k]+'}}');return str}
+  pair.subject=generalize(rawSubject);pair.body=generalize(rawBody);
+ }
+ openEditor({id:'free-draft',title:freeModels[byId('free-model').value].title+' email',pack:'My business',topic:freeModels[byId('free-model').value].title,model:freeModels[byId('free-model').value].title,subject:en.subject,body:en.body,subjectAr:ar.subject,bodyAr:ar.body},true);
+}
+const unique=(items,key)=>[...new Set(items.map(t=>t[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+function option(value,title){const o=document.createElement('option');o.value=value;o.textContent=title;return o}
+function options(el,items,any='',prefer=el.value){
+ el.replaceChildren(...(any?[option('',any)]:[]),...items.map(v=>option(v,v)));
+ if(Array.from(el.options).some(o=>o.value===prefer)) el.value=prefer;
+}
+function announce(msg){const s=byId('status');s.textContent=msg;clearTimeout(statusTimer);statusTimer=setTimeout(()=>{s.textContent=''},4000)}
+function showPage(target,focus=false){
+ const compose=target==='compose';byId('compose').hidden=!compose;byId('library').hidden=compose;
+ for(const [id,on] of [['nav-compose',compose],['nav-library',!compose]]) {if(on)byId(id).setAttribute('aria-current','page');else byId(id).removeAttribute('aria-current')}
+ if(!compose){library();if(focus)byId('search').focus({preventScroll:true})}
+ window.scrollTo(0,0);
+}
+function showLibrary(){showPage('library',true)}
+function fillLibraryFilters(){
+ const list=all();options(byId('lib-pack'),unique(list,'pack'),'All packs');
+ options(byId('lib-topic'),unique(list,'topic'),'All topics');
+ options(byId('lib-model'),unique(list,'model'),'All models');
+ for(const [id,key] of [['packs-list','pack'],['topics-list','topic'],['models-list','model']])byId(id).replaceChildren(...unique(list,key).map(v=>option(v,v)));
+ byId('browse-text').textContent='Browse '+list.length+' templates';
+}
+function chosenTemplate(t){
+ if(!t)return;
+ const list=all();options(pack,unique(list,'pack'),'All packs',t.pack);options(model,unique(list.filter(i=>i.pack===t.pack),'model'),'All models','');
+ chooseScenarioList(t.id);setTemplate(t);
+}
+function chooseScenarioList(preferred){
+ const matches=all().filter(t=>(!pack.value||t.pack===pack.value)&&(!model.value||t.model===model.value));
+ scenario.replaceChildren(...matches.map(t=>option(t.id,t.title)));if(matches.some(t=>t.id===preferred))scenario.value=preferred;
+ return matches.find(t=>t.id===scenario.value);
+}
+function confirmChange(){const hasInput=freeMode?Object.values(freeData()).some(Boolean):sampleKeys.size||Object.values(values).some(v=>v.trim());return !(manual||hasInput)||window.confirm('Replace the current draft and its brief?')}
+function setTemplate(t){
+ setFreeMode(false);template=t;values=Object.create(null);manual=false;stale=false;sampleKeys=new Set();
+ byId('topic-chip').textContent=[t.topic,t.model].filter(Boolean).join(' · ');
+ const ar=Boolean(t.subjectAr&&t.bodyAr);language.options[1].disabled=!ar;if(!ar)language.value='en';
+ const details=byId('details');details.replaceChildren();
+ for(const f of t.fields){
+  const label=document.createElement('label');label.className='form-label';label.append(document.createTextNode(f.label));
+  const inp=document.createElement('input');inp.dataset.field=f.key;inp.dir='auto';inp.autocomplete='off';inp.placeholder=f.example||'Enter '+f.label.toLowerCase();label.append(inp);details.append(label);
+  inp.addEventListener('input',()=>{values[f.key]=inp.value;sampleKeys.delete(f.key);briefChanged()});
+ }
+ byId('sample').hidden=!t.fields.some(f=>f.example);
+ byId('field-hint').textContent=t.fields.length?'Enter the details to use in your email.':'This template has no variable fields. Edit the draft directly.';
+ generate();
+}
+function settingsChanged(control){
+ if(!confirmChange()){if(template)chosenSelectors();return}
+ if(control===pack)options(model,unique(all().filter(t=>!pack.value||pack.value===t.pack),'model'),'All models','');
+ const next=chooseScenarioList(control===scenario?scenario.value:null);if(next)setTemplate(next);
+}
+function chosenSelectors(){
+ if(!template)return;
+ options(pack,unique(all(),'pack'),'All packs',template.pack);options(model,unique(all().filter(t=>t.pack===template.pack),'model'),'All models','');chooseScenarioList(template.id);
+}
+function briefChanged(){if(manual){stale=true;updateState()}else generate()}
+function replaceTokens(str){
+ const map=new Map(template.fields.map(f=>[f.key,f.label]));
+ return str.replace(/\{\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}\}/g,(_,key)=>values[key]?.trim()||'⟦'+(map.get(key)||key)+'⟧');
+}
+function framing(ar){
+ const who=(freeMode?byId('free-audience').value.trim():'')||recipient.value.trim(),sign=signature.value.trim(),ref=reference.value.trim(),voice=tone.value;
+ const opening=ar?(who?({'professional':'إلى ','warm':'مرحباً ','direct':'إلى '}[voice]+who+'،'):({'professional':'تحية طيبة،','warm':'مرحباً،','direct':''}[voice])):(who?({'professional':'Dear ','warm':'Hi ','direct':'Hello '}[voice]+who+','):({'professional':'Hello,','warm':'Hello,','direct':''}[voice]));
+ const closing=ar?({'professional':'مع خالص التحية،','warm':'أطيب التحيات،','direct':'مع التحية،'}[voice]):({'professional':'Best regards,','warm':'Warm regards,','direct':'Regards,'}[voice]);
+ return {opening,signoff:sign?closing+'\n'+sign:'',ref};
+}
+function generate(){
+ if(!template&&!freeMode)return;const ar=language.value==='ar'&&(freeMode||(template.bodyAr&&template.subjectAr));
+ const {opening,signoff,ref}=framing(ar);
+ const parts=freeMode?ownParts(ar):{subject:replaceTokens(ar?template.subjectAr:template.subject),body:replaceTokens(ar?template.bodyAr:template.body)};
+ subject.value=parts.subject&&ref&&!parts.subject.includes(ref)?parts.subject+' | '+ref:parts.subject;
+ body.value=parts.body?[opening,parts.body,signoff].filter(Boolean).join('\n\n'):'';
+ [subject,body].forEach(el=>{el.dir=ar?'rtl':'ltr';el.lang=ar?'ar':'en'});
+ manual=false;stale=false;updateState();
+}
+function updateState(){
+ const matches=(subject.value+' '+body.value).match(/⟦[^⟧]*⟧|\{\{[^}]*\}\}/g)||[];const missing=new Set(matches).size;
+ const label=byId('draft-state');label.textContent=sampleKeys.size?'Example details':manual?'Edited draft':'Live draft';
+ byId('words').textContent=(body.value.trim()?body.value.trim().split(/\s+/).length:0)+' words';
+ const note=byId('draft-note');const messages=[];
+ if(freeMode){
+  const hasTopic=Boolean(byId('free-topic').value.trim());byId('save-own').disabled=!hasTopic||!subject.value.trim()||!body.value.trim();
+  byId('free-language-note').textContent=language.value==='ar'?'اكتب التفاصيل بالعربية إذا كنت تريد رسالة عربية. تُدرج مدخلاتك كما كتبتها.':'Write your details in the language you want the recipient to read. Your text is used as entered.';
+  if(!hasTopic)messages.push('Enter a topic to start your draft. Add context or an action to make it more specific.');
+ }
+ if(stale)messages.push('Your brief changed. Rebuild when you want those changes to replace your edits.');
+ if(missing)messages.push('Complete '+missing+' bracketed '+(missing===1?'detail':'details')+' in the brief or replace the ⟦placeholders⟧ in your draft.');
+ if(sampleKeys.size)messages.push('This draft contains example details. Replace them with the actual facts before sending.');
+ note.textContent=messages.join(' ');note.hidden=!messages.length;byId('rebuild-wrap').hidden=!manual;
+ const disable=!subject.value.trim()||!body.value.trim()||missing>0;byId('copy').disabled=disable;byId('download').disabled=disable;
+}
+function draftText(){return (body.lang==='ar'?'الموضوع: ':'Subject: ')+subject.value.trim()+'\n\n'+body.value.trim()}
+async function copy(){
+ const str=draftText();try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(str);announce('Email copied');return}catch{}
+ const temp=document.createElement('textarea');temp.value=str;temp.style.position='fixed';temp.style.left='-10000px';document.body.append(temp);temp.select();let ok=false;
+ try{ok=document.execCommand('copy')}catch{}temp.remove();if(ok)announce('Email copied');else announce('Copy is unavailable. Select the text or use Download .txt.');
+}
+function download(){
+ const url=URL.createObjectURL(new Blob([draftText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');
+ a.href=url;a.download='NASAQ-Email-'+(freeMode?'custom-topic':template?.id||'draft').replace(/[^a-z0-9_-]/gi,'-')+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);announce('Email downloaded');
+}
+function makeEl(tag,text,cls){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el}
+function library(){
+ const search=byId('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);const p=byId('lib-pack').value,m=byId('lib-model').value,topic=byId('lib-topic').value;
+ const results=all().filter(t=>{const txt=[t.title,t.pack,t.topic,t.model,t.subject,t.subjectAr||'',[].concat(t.keywords||[]).join(' ')].join(' ').toLowerCase();return (!p||p===t.pack)&&(!m||m===t.model)&&(!topic||topic===t.topic)&&search.every(w=>txt.includes(w))});
+ const grid=byId('cards');grid.replaceChildren();byId('matchcount').textContent=results.length+' '+(results.length===1?'template':'templates');
+ for(const t of results.slice(0,pageSize)){
+  const card=makeEl('article',null,'template-card');card.append(makeEl('p',t.pack,'pack'),makeEl('h3',t.title),makeEl('p',t.topic+' · '+t.model,'smalltext'));
+  const actions=makeEl('div',null,'lib-action'),group=makeEl('div',null,'group');
+  const edit=makeEl('button',t.id.startsWith('custom-')?'Edit':'Customize','tiny');edit.addEventListener('click',()=>openEditor(t));group.append(edit);
+  const use=makeEl('button','Use template','tiny');use.addEventListener('click',()=>{if(freeMode||template?.id!==t.id){if(!confirmChange())return;chosenTemplate(t)}showPage('compose')});group.append(use);
+  actions.append(makeEl('span',t.subjectAr&&t.bodyAr?'EN / AR':'EN','smalltext'),group);card.append(actions);grid.append(card);
+ }
+ if(!results.length){
+  const empty=makeEl('div',null,'empty');empty.append(makeEl('p','No matching templates. Start a draft using your search as the topic.'));
+  const start=makeEl('button','Start with my own topic','primary');start.style.marginTop='10px';start.addEventListener('click',()=>startOwn(byId('search').value.trim()));empty.append(start);grid.append(empty);
+ }
+ const more=byId('more');more.hidden=results.length<=pageSize;more.textContent='Show '+Math.min(24,Math.max(0,results.length-pageSize))+' more';
+}
+function openEditor(t=null,fromOwn=false){
+ const isCustom=t?.id.startsWith('custom-');editingId=isCustom?t.id:'';
+ byId('template-form').reset();byId('edit-error').hidden=true;byId('delete-template').hidden=!isCustom;
+ byId('editor-title').textContent=isCustom?'Edit template':t?'Customize a template':'New template';
+ for(const [el,key,def] of [['title','title',''],['pack','pack','My business'],['topic','topic','General'],['model','model','Request and action'],['subject','subject',''],['body','body',''],['subject-ar','subjectAr',''],['body-ar','bodyAr','']])byId('edit-'+el).value=t?.[key]||def;
+ if(t&&!isCustom&&!fromOwn)byId('edit-title').value=t.title+' (custom)';
+ if(fromOwn){byId('editor-title').textContent='Save a reusable template';formError('Review both versions and replace any person, date or deal-specific detail you want to keep out of the saved template.')}
+ byId('arabic-details').open=false;byId('editor').showModal();
+}
+function formError(msg){const el=byId('edit-error');el.textContent=msg;el.hidden=false}
+function saveCustom(event){
+ event.preventDefault();
+ const t={id:editingId||'custom-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2))};
+ for(const [el,key] of [['title','title'],['pack','pack'],['topic','topic'],['model','model'],['subject','subject'],['body','body'],['subject-ar','subjectAr'],['body-ar','bodyAr']])t[key]=byId('edit-'+el).value.trim();
+ if([t.title,t.pack,t.topic,t.model,t.subject,t.body].some(v=>!v))return formError('Complete each required field with text.');
+ if(Boolean(t.subjectAr)!==Boolean(t.bodyAr))return formError('Add both Arabic fields or clear both.');
+ const text=[t.subject,t.body,t.subjectAr,t.bodyAr].join(' ');const token=/\{\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}\}/g;
+ if(/\{\{|\}\}/.test(text.replace(token,'')))return formError('Use matched tokens such as {{project_name}}. Start with a letter and use letters, numbers or underscores.');
+ const known=new Map(all().flatMap(i=>i.fields).map(f=>[f.key,f]));t.fields=[...new Set(Array.from(text.matchAll(token),m=>m[1]))].map(key=>known.get(key)||{key,label:(key[0].toUpperCase()+key.slice(1)).replace(/_/g,' ')});
+ const next=[...customs.filter(c=>c.id!==t.id),t];try{localStorage.setItem(storeKey,JSON.stringify(next))}catch{return formError('This browser could not save the template. Check local storage permissions or free up space.')}
+ customs=next;fillLibraryFilters();byId('editor').close();
+ if(!freeMode&&template?.id===t.id){
+  const saved={subject:subject.value,body:body.value,values,manual,sampleKeys};
+  chosenTemplate(t);
+  for(const inp of byId('details').querySelectorAll('input')){
+   const key=inp.dataset.field;inp.value=saved.values[key]||'';values[key]=inp.value;
+   if(saved.sampleKeys.has(key))sampleKeys.add(key);
+  }
+  if(saved.manual){subject.value=saved.subject;body.value=saved.body;manual=true;stale=true;updateState()}else generate();
+ }else if(!template&&!freeMode){byId('nav-compose').disabled=false;chosenTemplate(t)}
+ byId('search').value=t.title;byId('lib-pack').value='';byId('lib-model').value='';byId('lib-topic').value='';library();announce('Template saved in this browser');
+}
+function clearFilters(){byId('search').value='';for(const id of ['lib-pack','lib-topic','lib-model'])byId(id).value='';pageSize=24;library()}
+byId('nav-compose').onclick=()=>showPage('compose');byId('nav-library').onclick=showLibrary;byId('browse').onclick=showLibrary;
+for(const el of [pack,model,scenario])el.onchange=()=>settingsChanged(el);
+for(const el of [language,tone])el.onchange=briefChanged;
+for(const el of [recipient,signature,reference])el.oninput=briefChanged;
+for(const el of [subject,body])el.oninput=()=>{manual=true;updateState()};
+byId('sample').onclick=()=>{if((manual||Object.values(values).some(v=>v.trim()))&&!window.confirm('Replace these scenario details with examples and rebuild the draft?'))return;for(const [i,inp] of Array.from(byId('details').querySelectorAll('input')).entries()){const f=template.fields[i];inp.value=f.example||'';values[f.key]=inp.value;if(inp.value)sampleKeys.add(f.key)}generate()};
+byId('rebuild').onclick=()=>{if(window.confirm('Replace the edited draft with the current brief?'))generate()};
+byId('copy').onclick=copy;byId('download').onclick=download;
+for(const el of elems(['lib-pack','lib-model','lib-topic','search']))el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>{pageSize=24;library()});
+byId('free-model').replaceChildren(...Object.entries(freeModels).map(([key,v])=>option(key,v.title)));
+byId('free-model').onchange=briefChanged;for(const k of freeIds)byId('free-'+k).oninput=briefChanged;
+byId('start-own').onclick=()=>startOwn();byId('switch-library').onclick=showLibrary;byId('save-own').onclick=templateFromOwn;
+byId('reset-filter').onclick=clearFilters;byId('more').onclick=()=>{pageSize+=24;library()};
+byId('new-template').onclick=()=>openEditor();byId('close-editor').onclick=()=>byId('editor').close();byId('template-form').onsubmit=saveCustom;
+byId('delete-template').onclick=()=>{if(!editingId||!window.confirm('Delete this saved template from this browser?'))return;const next=customs.filter(t=>t.id!==editingId);try{localStorage.setItem(storeKey,JSON.stringify(next))}catch{return formError('Could not update local storage.')}customs=next;fillLibraryFilters();if(!freeMode&&template?.id===editingId&&all().length)chosenTemplate(all()[0]);byId('editor').close();clearFilters();announce('Template deleted')};
+fillLibraryFilters();
+const initial=all().find(t=>/nasaq/i.test(t.pack))||all()[0];if(initial)chosenTemplate(initial);else startOwn();
+if(window.ET_AI?.mount){window.ET_AI.mount(byId('et-ai'),{getDraft:()=>({subject:subject.value,body:body.value,language:body.lang||language.value}),setDraft:revision=>{subject.value=revision.subject;body.value=revision.body;manual=true;updateState();announce('Revision applied to your draft')}})}else{byId('ai-wrap').hidden=true}
+})();
+</script>
+</body>
+</html>

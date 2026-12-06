@@ -1,0 +1,3199 @@
+[
+  {
+    "id": "nq-discovery",
+    "pack": "NASAQ advisory",
+    "topic": "Discovery",
+    "title": "Request an operator brief",
+    "subject": "Operating brief for {{project}}",
+    "body": "For {{project}}, how will the team run {{use}} during the busiest hour? Please share the expected order volume, service channels and staffing.\n\nWe will use these inputs to size the work areas and map the route from production to handover.",
+    "subjectAr": "موجز التشغيل لمشروع {{project}}",
+    "bodyAr": "بالنسبة إلى مشروع {{project}}، كيف سيُدار نشاط {{use}} خلال ساعة الذروة؟ نرجو مشاركة عدد الطلبات المتوقع وقنوات الخدمة وعدد العاملين.\n\nسنستخدم هذه المعطيات لتحديد مساحات العمل ورسم مسار الطلب من الإنتاج إلى التسليم.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "use",
+        "label": "Operating purpose",
+        "example": "Bakery production and collection"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "foodservice",
+      "capacity",
+      "operator brief",
+      "menu"
+    ]
+  },
+  {
+    "id": "nq-survey",
+    "pack": "NASAQ advisory",
+    "topic": "Site survey",
+    "title": "Request missing site records",
+    "subject": "Site information needed for {{project}}",
+    "body": "Before we position equipment in {{area}}, could you share {{site_data}}? Mark any dimensions measured on site and identify the drawing revision.\n\nPlease flag inaccessible areas so we can carry them as open survey items.",
+    "subjectAr": "بيانات الموقع المطلوبة لمشروع {{project}}",
+    "bodyAr": "قبل توزيع المعدات في {{area}}، هل يمكن تزويدنا بما يتوفر من {{site_data}}؟ يُرجى تمييز الأبعاد المقاسة في الموقع وتحديد إصدار المخطط.\n\nنرجو تحديد المواضع التي تعذّر الوصول إليها لإبقائها ضمن نقاط الرفع الميداني المفتوحة.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "area",
+        "label": "Area or room",
+        "example": "Wash-up room"
+      },
+      {
+        "key": "site_data",
+        "label": "Available site information",
+        "example": "An updated survey and services plan"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "survey",
+      "as-built",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "nq-flow",
+    "pack": "NASAQ advisory",
+    "topic": "Concept review",
+    "title": "Choose a service flow",
+    "subject": "Service flow decision for {{project}}",
+    "body": "For {{project}}, the layouts in {{file}} present two ways to handle {{use}}. The decision is between {{options}}.\n\nWhich option best matches the way staff will work at peak time? Please identify the preferred option and any stage where two teams would share a work surface.",
+    "subjectAr": "اختيار مسار الخدمة لمشروع {{project}}",
+    "bodyAr": "تعرض بدائل التوزيع في {{file}} طريقتين لتشغيل {{use}} في مشروع {{project}}. الخيارات المطروحة هي {{options}}.\n\nأي خيار يناسب عمل الفريق وقت الذروة؟ نرجو تحديد الخيار المفضل وأي مرحلة سيتشارك فيها فريقان سطح العمل نفسه.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "file",
+        "label": "Document or drawing reference",
+        "example": "GA-02 revision B"
+      },
+      {
+        "key": "use",
+        "label": "Operating purpose",
+        "example": "Bakery production and collection"
+      },
+      {
+        "key": "options",
+        "label": "Options under consideration",
+        "example": "A single delivery or two collections"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "general arrangement",
+      "peak service",
+      "flows"
+    ]
+  },
+  {
+    "id": "nq-mep",
+    "pack": "NASAQ advisory",
+    "topic": "Design coordination",
+    "title": "Confirm a utility interface",
+    "subject": "Utility coordination for {{item}} at {{location}}",
+    "body": "The location of {{item}} depends on {{detail}}. Could your MEP coordinator mark the proposed service point on {{file}}?\n\nPlease show the reference wall and identify any service information that still needs confirmation at {{location}}.",
+    "subjectAr": "تنسيق خدمات {{item}} في {{location}}",
+    "bodyAr": "يتوقف تحديد موقع {{item}} على {{detail}}. هل يمكن لمنسق الأعمال الكهروميكانيكية توضيح نقطة الخدمة المقترحة على {{file}}؟\n\nنرجو تحديد الجدار المرجعي وبيان أي معلومات عن الخدمات لا تزال تحتاج إلى تأكيد في {{location}}.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      },
+      {
+        "key": "detail",
+        "label": "Specific detail",
+        "example": "Clear opening at the goods entrance"
+      },
+      {
+        "key": "file",
+        "label": "Document or drawing reference",
+        "example": "GA-02 revision B"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "MEP",
+      "utilities",
+      "service point"
+    ]
+  },
+  {
+    "id": "nq-submittal",
+    "pack": "NASAQ advisory",
+    "topic": "Design approval",
+    "title": "Request consolidated drawing comments",
+    "subject": "Design comments requested on {{file}}",
+    "body": "Please review {{file}} for {{project}}. We need the operator’s comments on {{area}}, particularly equipment access and the route during service.\n\nCould you return one marked-up copy by {{date}} with the agreed comments and the name of the person coordinating the response?",
+    "subjectAr": "طلب ملاحظات التصميم على {{file}}",
+    "bodyAr": "نرجو مراجعة {{file}} لمشروع {{project}}. نحتاج إلى رأي المشغل بشأن {{area}}، وخصوصاً الوصول إلى المعدات ومسار الحركة أثناء الخدمة.\n\nهل يمكن إعادة نسخة واحدة موضّحاً عليها الملاحظات المتفق عليها بحلول {{date}}، مع اسم منسق الرد؟",
+    "fields": [
+      {
+        "key": "file",
+        "label": "Document or drawing reference",
+        "example": "GA-02 revision B"
+      },
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "area",
+        "label": "Area or room",
+        "example": "Wash-up room"
+      },
+      {
+        "key": "date",
+        "label": "Date or deadline",
+        "example": "15 May"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "GA",
+      "consolidated comments",
+      "review"
+    ]
+  },
+  {
+    "id": "nq-variation",
+    "pack": "NASAQ advisory",
+    "topic": "Change control",
+    "title": "Clarify a design change",
+    "subject": "Decision on {{change}} for {{project}}",
+    "body": "We have recorded the requested change for {{project}} as follows: {{change}}. The item for review is {{impact}}.\n\nPlease confirm whether to assess this change against the current scope or retain the arrangement shown in {{file}}. We can then document the selected approach.",
+    "subjectAr": "قرار بشأن {{change}} لمشروع {{project}}",
+    "bodyAr": "سجلنا التغيير المطلوب لمشروع {{project}} على النحو الآتي: {{change}}. والنقطة التي تحتاج إلى مراجعة هي {{impact}}.\n\nنرجو تأكيد رغبتكم في تقييم التغيير ضمن نطاق العمل الحالي أو الإبقاء على التوزيع الوارد في {{file}}، ليتسنى توثيق القرار.",
+    "fields": [
+      {
+        "key": "change",
+        "label": "Requested change",
+        "example": "Move the sink to the left-hand end"
+      },
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "impact",
+        "label": "Known effect to review",
+        "example": "One additional site measurement"
+      },
+      {
+        "key": "file",
+        "label": "Document or drawing reference",
+        "example": "GA-02 revision B"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "design change",
+      "scope",
+      "decision"
+    ]
+  },
+  {
+    "id": "nq-handover",
+    "pack": "NASAQ advisory",
+    "topic": "Design handover",
+    "title": "Hand over an equipment schedule",
+    "subject": "Equipment schedule for {{project}}",
+    "body": "The equipment schedule for {{project}} is identified as {{document}}. Please use its item codes when commenting on sizes, service points or quantities.\n\nCould you confirm which revision your procurement team will price and return any exceptions against the relevant line items?",
+    "subjectAr": "جدول المعدات لمشروع {{project}}",
+    "bodyAr": "مرجع جدول معدات مشروع {{project}} هو {{document}}. نرجو استخدام رموز الأصناف عند التعليق على المقاسات أو نقاط الخدمات أو الكميات.\n\nهل يمكن تأكيد الإصدار الذي سيعتمده فريق المشتريات للتسعير، وبيان أي استثناءات مقابل بنودها؟",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "document",
+        "label": "Document name or reference",
+        "example": "Packing list PL-104"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "BOQ",
+      "equipment",
+      "procurement"
+    ]
+  },
+  {
+    "id": "ss-rfq",
+    "pack": "Stainless fabrication",
+    "topic": "Quotation",
+    "title": "Clarify a fabrication RFQ",
+    "subject": "Details needed to price {{item}}",
+    "body": "To price {{quantity}} of {{item}}, could you confirm {{spec}} and the required finish? A marked-up sketch showing exposed faces and adjacent equipment would help us interpret the detail.\n\nPlease identify any dimensions that the site team still needs to measure.",
+    "subjectAr": "تفاصيل تسعير {{item}}",
+    "bodyAr": "لتسعير كمية {{quantity}} من {{item}}، نرجو تأكيد {{spec}} والتشطيب المطلوب. سيساعدنا رسم يوضح الواجهات الظاهرة والمعدات المجاورة على فهم التفاصيل.\n\nيرجى تحديد أي أبعاد ما زالت بحاجة إلى قياس ميداني.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "quantity",
+        "label": "Quantity and unit",
+        "example": "Two counter sections"
+      },
+      {
+        "key": "spec",
+        "label": "Specification to check",
+        "example": "Finished counter height and depth"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "RFQ",
+      "custom fabrication",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "ss-finish",
+    "pack": "Stainless fabrication",
+    "topic": "Material approval",
+    "title": "Confirm a finish sample",
+    "subject": "Finish selection for {{item}}",
+    "body": "For {{item}}, the finish under consideration is {{finish}}. Please identify the face that will remain visible and the required direction of the grain.\n\nIf a physical sample is required, please nominate the reviewer and the delivery point before we close the finish selection.",
+    "subjectAr": "اختيار تشطيب {{item}}",
+    "bodyAr": "التشطيب قيد الدراسة للصنف {{item}} هو {{finish}}. نرجو تحديد الوجه الظاهر واتجاه الصقل المطلوب.\n\nإذا كانت هناك حاجة إلى عينة فعلية، يرجى تحديد المسؤول عن مراجعتها وموقع تسليمها قبل تثبيت اختيار التشطيب.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "finish",
+        "label": "Finish or material",
+        "example": "Brushed stainless steel"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "finish",
+      "grain",
+      "stainless"
+    ]
+  },
+  {
+    "id": "ss-drawing",
+    "pack": "Stainless fabrication",
+    "topic": "Production release",
+    "title": "Request signed shop drawings",
+    "subject": "Shop drawing sign-off for {{reference}}",
+    "body": "Please review {{file}} for {{item}} under {{reference}}. Check dimensions, cut-outs, handedness and adjacent services against the installed conditions.\n\nPlease return a signed copy identifying the approved revision, or mark the changes needed before fabrication release.",
+    "subjectAr": "اعتماد المخطط التنفيذي للمرجع {{reference}}",
+    "bodyAr": "نرجو مراجعة {{file}} للصنف {{item}} ضمن المرجع {{reference}}، والتحقق من الأبعاد والفتحات واتجاه التركيب والخدمات المجاورة مقارنة بظروف الموقع.\n\nيرجى إعادة نسخة موقّعة تحدد الإصدار المعتمد، أو توضيح التعديلات المطلوبة قبل إصدار أمر التصنيع.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "file",
+        "label": "Document or drawing reference",
+        "example": "GA-02 revision B"
+      },
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "shop drawing",
+      "sign-off",
+      "cut-outs"
+    ]
+  },
+  {
+    "id": "ss-mockup",
+    "pack": "Stainless fabrication",
+    "topic": "Mock-up",
+    "title": "Agree mock-up acceptance points",
+    "subject": "Mock-up review for {{item}}",
+    "body": "Could we agree how the mock-up for {{item}} will be assessed? We propose focusing the review on {{detail}}.\n\nPlease confirm the features you want demonstrated and whether photographs, a video or an in-person review will support your decision.",
+    "subjectAr": "بنود تقييم عينة {{item}}",
+    "bodyAr": "هل يمكن الاتفاق على طريقة تقييم العينة التنفيذية للصنف {{item}}؟ نقترح أن تركز المراجعة على {{detail}}.\n\nيرجى تحديد الخصائص المطلوب عرضها، وما إذا كنتم تفضلون صوراً أو تسجيلاً مرئياً أو معاينة مباشرة لاتخاذ القرار.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "detail",
+        "label": "Specific detail",
+        "example": "Clear opening at the goods entrance"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "mockup",
+      "sample",
+      "inspection"
+    ]
+  },
+  {
+    "id": "ss-access",
+    "pack": "Stainless fabrication",
+    "topic": "Delivery planning",
+    "title": "Check access for fabricated modules",
+    "subject": "Access check for {{item}} at {{location}}",
+    "body": "Before we plan module sizes for {{item}} at {{location}}, could you share the clear door openings, lift dimensions and any turns on the delivery route?\n\nA sketch or photographs keyed to the route would help us assess {{detail}} before the joints are finalized.",
+    "subjectAr": "التحقق من مسار إدخال {{item}} في {{location}}",
+    "bodyAr": "قبل تحديد أحجام وحدات {{item}} في {{location}}، نرجو تزويدنا بصافي فتحات الأبواب وأبعاد المصعد والمنعطفات على مسار الإدخال.\n\nسيساعدنا رسم أو صور مرتبطة بالمسار في تقييم {{detail}} قبل تثبيت مواقع الوصلات.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      },
+      {
+        "key": "detail",
+        "label": "Specific detail",
+        "example": "Clear opening at the goods entrance"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "knock-down",
+      "site access",
+      "installation"
+    ]
+  },
+  {
+    "id": "ss-revision",
+    "pack": "Stainless fabrication",
+    "topic": "Production change",
+    "title": "Resolve a post-approval change",
+    "subject": "Revision check before changing {{item}}",
+    "body": "The change you requested for {{item}} on {{file}} is as follows: {{change}}. Before proceeding, we need to establish the status of the affected fabrication work.\n\nPlease identify the specific drawing detail you want revised. We can then review feasibility and advise whether cost or timing needs your approval.",
+    "subjectAr": "مراجعة تعديل {{item}} بعد الاعتماد",
+    "bodyAr": "يتعلق طلب التغيير «{{change}}» بالصنف {{item}} الوارد في {{file}}. قبل المتابعة، يلزم التحقق من مرحلة التصنيع التي وصل إليها البند.\n\nيرجى تحديد التفصيلة المطلوب تعديلها لندرس إمكانية التنفيذ ونوضح ما إذا كانت الكلفة أو المدة تتطلب موافقتكم.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "file",
+        "label": "Document or drawing reference",
+        "example": "GA-02 revision B"
+      },
+      {
+        "key": "change",
+        "label": "Requested change",
+        "example": "Move the sink to the left-hand end"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "post-approval",
+      "fabrication change",
+      "variation"
+    ]
+  },
+  {
+    "id": "br-selection",
+    "pack": "Brodan refrigeration",
+    "topic": "Equipment selection",
+    "title": "Qualify a display-case enquiry",
+    "subject": "Display case selection for {{location}}",
+    "body": "To review {{model}} for {{location}}, could you confirm the products to be displayed, their required holding conditions and the available clear frontage?\n\nPlease include the site power supply and any limits on ventilation or service access so we can check the proposed selection.",
+    "subjectAr": "اختيار واجهة العرض لموقع {{location}}",
+    "bodyAr": "لدراسة ملاءمة {{model}} لموقع {{location}}، نرجو تحديد المنتجات المعروضة وظروف حفظها المطلوبة وصافي عرض المساحة المتاحة.\n\nيرجى إرفاق بيانات التغذية الكهربائية بالموقع وأي قيود على التهوية أو الوصول للصيانة لمراجعة الاختيار المقترح.",
+    "fields": [
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      },
+      {
+        "key": "model",
+        "label": "Product model",
+        "example": "Model selected in the quotation"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "display case",
+      "pastry",
+      "product conditions"
+    ]
+  },
+  {
+    "id": "br-split",
+    "pack": "Brodan refrigeration",
+    "topic": "Order allocation",
+    "title": "Request approval to split a shipment",
+    "subject": "Shipment allocation decision for {{reference}}",
+    "body": "For {{reference}}, the proposed allocation is {{quantity}} of {{model}} to {{delivery}}. Please confirm whether the receiving team can accept that allocation separately.\n\nIf approved, please identify the PO line to use and the contact who can confirm the final collection arrangements.",
+    "subjectAr": "قرار توزيع شحنة {{reference}}",
+    "bodyAr": "التوزيع المقترح للمرجع {{reference}} هو تخصيص {{quantity}} من {{model}} إلى {{delivery}}. نرجو تأكيد إمكانية استلام هذه الكمية بشكل منفصل.\n\nفي حال الموافقة، يرجى تحديد بند أمر الشراء المعني وجهة الاتصال المخولة بتأكيد ترتيبات الاستلام النهائية.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "quantity",
+        "label": "Quantity and unit",
+        "example": "Two counter sections"
+      },
+      {
+        "key": "model",
+        "label": "Product model",
+        "example": "Model selected in the quotation"
+      },
+      {
+        "key": "delivery",
+        "label": "Delivery or collection location",
+        "example": "Customer consolidation warehouse"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "reallocation",
+      "split shipment",
+      "purchase order"
+    ]
+  },
+  {
+    "id": "br-site",
+    "pack": "Brodan refrigeration",
+    "topic": "Installation readiness",
+    "title": "Verify refrigeration site readiness",
+    "subject": "Site readiness check for {{model}} at {{location}}",
+    "body": "Before arranging the installation of {{model}} at {{location}}, please confirm access, the nominated electrical contact and the utilities shown on {{file}}.\n\nCould you mark any item still outstanding and share the date when the installation team can verify it on site?",
+    "subjectAr": "جاهزية موقع {{location}} لتركيب {{model}}",
+    "bodyAr": "قبل ترتيب تركيب {{model}} في {{location}}، نرجو تأكيد جاهزية مسار الوصول وتحديد مسؤول الأعمال الكهربائية وحالة الخدمات المبينة في {{file}}.\n\nيرجى تحديد أي بند معلّق وتاريخ إتاحته للتحقق الميداني من فريق التركيب.",
+    "fields": [
+      {
+        "key": "model",
+        "label": "Product model",
+        "example": "Model selected in the quotation"
+      },
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      },
+      {
+        "key": "file",
+        "label": "Document or drawing reference",
+        "example": "GA-02 revision B"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "installation",
+      "power",
+      "readiness"
+    ]
+  },
+  {
+    "id": "br-service",
+    "pack": "Brodan refrigeration",
+    "topic": "Service intake",
+    "title": "Collect details for a temperature complaint",
+    "subject": "Service information for {{unit}}",
+    "body": "You reported the following for {{unit}}: {{condition}}. To help the service team assess the report, please share the model, serial number, time of observation and any alarm displayed.\n\nA photograph of the display and a contact at {{location}} will help us coordinate a service review.",
+    "subjectAr": "بيانات طلب الصيانة للوحدة {{unit}}",
+    "bodyAr": "وردتنا الملاحظة التالية بشأن {{unit}}: {{condition}}. لمساعدة فريق الصيانة في التقييم، يرجى إرسال الطراز والرقم التسلسلي ووقت رصد الحالة وأي تنبيه ظاهر.\n\nستساعدنا صورة للشاشة وبيانات مسؤول التواصل في {{location}} على تنسيق مراجعة الحالة.",
+    "fields": [
+      {
+        "key": "unit",
+        "label": "Equipment identifier",
+        "example": "Display case DC-02"
+      },
+      {
+        "key": "condition",
+        "label": "Observed condition",
+        "example": "Display reading differs from the recorded product temperature"
+      },
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "service",
+      "temperature",
+      "fault details"
+    ]
+  },
+  {
+    "id": "br-submittal",
+    "pack": "Brodan refrigeration",
+    "topic": "Technical submittal",
+    "title": "Confirm the required cold-room duty",
+    "subject": "Cold room design inputs for {{project}}",
+    "body": "Could you confirm the products, incoming product temperatures and daily loading profile for {{project}}? We also need the required storage conditions and approximate door opening pattern for {{area}}.\n\nPlease identify the assumptions your team wants us to use where operating data is still open.",
+    "subjectAr": "معطيات تصميم غرفة التبريد لمشروع {{project}}",
+    "bodyAr": "هل يمكن تأكيد نوع المنتجات ودرجات حرارتها عند الإدخال ونمط التحميل اليومي لمشروع {{project}}؟ نحتاج أيضاً إلى ظروف التخزين المطلوبة ونمط فتح الباب المتوقع في {{area}}.\n\nيرجى تحديد الافتراضات التي ترون اعتمادها عند غياب بعض بيانات التشغيل.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "area",
+        "label": "Area or room",
+        "example": "Wash-up room"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "cold room",
+      "duty",
+      "loading"
+    ]
+  },
+  {
+    "id": "br-warranty",
+    "pack": "Brodan refrigeration",
+    "topic": "Service assessment",
+    "title": "Request a warranty assessment record",
+    "subject": "Warranty assessment request for {{unit}}",
+    "body": "For the assessment of {{unit}}, please share the purchase reference, commissioning date and service history, together with the photographs relating to {{condition}}.\n\nOnce the records are available, the service team can review the case against the applicable terms and advise the next step.",
+    "subjectAr": "طلب بيانات تقييم الضمان للوحدة {{unit}}",
+    "bodyAr": "لتقييم حالة {{unit}}، نرجو مشاركة مرجع الشراء وتاريخ بدء التشغيل وسجل الصيانة والصور المتعلقة بالحالة التالية: {{condition}}.\n\nبعد استلام السجلات، يمكن لفريق الصيانة مراجعة الحالة وفق الشروط المعمول بها وتحديد الخطوة التالية.",
+    "fields": [
+      {
+        "key": "unit",
+        "label": "Equipment identifier",
+        "example": "Display case DC-02"
+      },
+      {
+        "key": "condition",
+        "label": "Observed condition",
+        "example": "Display reading differs from the recorded product temperature"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "warranty",
+      "case review",
+      "service history"
+    ]
+  },
+  {
+    "id": "ar-qualify",
+    "pack": "AREMDE distribution",
+    "topic": "Dealer qualification",
+    "title": "Qualify a prospective dealer",
+    "subject": "Distribution enquiry for {{market}}",
+    "body": "Thank you for your interest in representing {{product}} in {{market}}. Could you share your company profile, current equipment brands and the cities where you provide installation and after-sales support?\n\nPlease include your target customers and a first-year sales estimate so we can review the opportunity with you.",
+    "subjectAr": "استفسار التوزيع في {{market}}",
+    "bodyAr": "شكراً لاهتمامكم بتمثيل {{product}} في {{market}}. هل يمكن مشاركة نبذة عن شركتكم والعلامات التي تمثلونها والمدن التي تغطونها بالتركيب وخدمات ما بعد البيع؟\n\nنرجو ذكر العملاء المستهدفين وتقدير المبيعات للسنة الأولى حتى نتمكن من دراسة الفرصة معكم.",
+    "fields": [
+      {
+        "key": "market",
+        "label": "Sales territory",
+        "example": "Proposed distribution territory"
+      },
+      {
+        "key": "product",
+        "label": "Product or product range",
+        "example": "Commercial espresso machines"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "dealer",
+      "distributor",
+      "qualification"
+    ]
+  },
+  {
+    "id": "ar-config",
+    "pack": "AREMDE distribution",
+    "topic": "Configuration",
+    "title": "Confirm the machine configuration",
+    "subject": "Configuration review for {{model}}",
+    "body": "Before preparing the offer for {{model}}, could you confirm {{spec}}? Please also identify any panel customization and the destination market, {{market}}.\n\nWe can then check the requested configuration with the technical team and include the agreed options in the offer.",
+    "subjectAr": "مراجعة مواصفات {{model}}",
+    "bodyAr": "قبل إعداد عرض {{model}}، نرجو تأكيد {{spec}} وتحديد أي تخصيص مطلوب للألواح، مع تأكيد السوق المقصودة وهي {{market}}.\n\nبناءً على ذلك، يمكننا مراجعة المواصفات مع الفريق الفني وإدراج الخيارات المتفق عليها في العرض.",
+    "fields": [
+      {
+        "key": "model",
+        "label": "Product model",
+        "example": "Model selected in the quotation"
+      },
+      {
+        "key": "spec",
+        "label": "Specification to check",
+        "example": "Finished counter height and depth"
+      },
+      {
+        "key": "market",
+        "label": "Sales territory",
+        "example": "Proposed distribution territory"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "espresso",
+      "groups",
+      "configuration",
+      "panels"
+    ]
+  },
+  {
+    "id": "ar-demo",
+    "pack": "AREMDE distribution",
+    "topic": "Demo opportunity",
+    "title": "Scope a showroom demonstration",
+    "subject": "Showroom demonstration of {{model}}",
+    "body": "Would your team at {{business}} be interested in demonstrating {{model}} to {{segment}}? We can shape the session around the drinks and workflow those customers evaluate when choosing a machine.\n\nPlease suggest a suitable time and tell us which capabilities the demonstration should cover.",
+    "subjectAr": "عرض تجريبي لجهاز {{model}} في صالة العرض",
+    "bodyAr": "هل يرغب فريق {{business}} في تقديم عرض تجريبي لجهاز {{model}} أمام {{segment}}؟ يمكن تخطيط الجلسة حول المشروبات وسير العمل الذي يقيّمه هؤلاء العملاء عند اختيار الجهاز.\n\nيرجى اقتراح موعد مناسب وتحديد الخصائص المطلوب عرضها.",
+    "fields": [
+      {
+        "key": "model",
+        "label": "Product model",
+        "example": "Model selected in the quotation"
+      },
+      {
+        "key": "business",
+        "label": "Company or team",
+        "example": "Local equipment partner"
+      },
+      {
+        "key": "segment",
+        "label": "Customer segment",
+        "example": "Specialty cafés with multiple branches"
+      }
+    ],
+    "model": "Proposal",
+    "keywords": [
+      "showroom",
+      "espresso",
+      "demonstration"
+    ]
+  },
+  {
+    "id": "ar-offer",
+    "pack": "AREMDE distribution",
+    "topic": "Commercial offer",
+    "title": "Follow up on a dealer offer",
+    "subject": "Your review of {{reference}} for {{market}}",
+    "body": "Have you had a chance to review offer {{reference}} for {{market}}? It would help to know which points on territory, service coverage or the first order need discussion.\n\nPlease send your comments on the relevant sections so we can prepare a focused response.",
+    "subjectAr": "متابعة مراجعة العرض {{reference}} لسوق {{market}}",
+    "bodyAr": "هل أتيحت لكم فرصة مراجعة العرض {{reference}} الخاص بسوق {{market}}؟ نود معرفة النقاط التي تحتاج إلى مناقشة بشأن النطاق الجغرافي أو تغطية الصيانة أو الطلب الأول.\n\nيرجى إرسال ملاحظاتكم على البنود المعنية لنتمكن من الرد عليها بشكل محدد.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "market",
+        "label": "Sales territory",
+        "example": "Proposed distribution territory"
+      }
+    ],
+    "model": "Follow-up",
+    "keywords": [
+      "LOO",
+      "dealer offer",
+      "territory"
+    ]
+  },
+  {
+    "id": "ar-spares",
+    "pack": "AREMDE distribution",
+    "topic": "Spare parts",
+    "title": "Verify parts for a distributor order",
+    "subject": "Spare parts check for {{model}}",
+    "body": "To check the parts request for {{model}}, please share the machine serial number and list each part reference with the required quantity.\n\nFor {{item}}, please include a photograph of the existing part or its label so our team can review compatibility before quoting.",
+    "subjectAr": "التحقق من قطع الغيار لجهاز {{model}}",
+    "bodyAr": "للتحقق من طلب قطع غيار {{model}}، نرجو إرسال الرقم التسلسلي للجهاز مع رمز كل قطعة والكمية المطلوبة.\n\nبالنسبة إلى {{item}}، يرجى إرفاق صورة للقطعة الحالية أو ملصقها حتى يتسنى لفريقنا مراجعة التوافق قبل التسعير.",
+    "fields": [
+      {
+        "key": "model",
+        "label": "Product model",
+        "example": "Model selected in the quotation"
+      },
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "spares",
+      "parts",
+      "compatibility"
+    ]
+  },
+  {
+    "id": "ar-territory",
+    "pack": "AREMDE distribution",
+    "topic": "Partner coordination",
+    "title": "Coordinate a distributor introduction",
+    "subject": "Partner introduction for {{market}}",
+    "body": "For your enquiry about {{product}} in {{market}}, we can arrange an introduction to {{business}}. Please confirm whether you would like us to share your contact details and a short summary of your requirements.\n\nIf you prefer an initial discussion with our team, please suggest a time and the topics you want to cover.",
+    "subjectAr": "التنسيق للتعريف بالشريك في {{market}}",
+    "bodyAr": "بالنسبة إلى استفساركم عن {{product}} في {{market}}، يمكننا تنسيق التعارف مع {{business}}. نرجو تأكيد موافقتكم على مشاركة بيانات التواصل وملخص قصير لاحتياجاتكم.\n\nوإذا فضلتم مناقشة أولية مع فريقنا، يرجى اقتراح موعد وتحديد المواضيع المطلوبة.",
+    "fields": [
+      {
+        "key": "market",
+        "label": "Sales territory",
+        "example": "Proposed distribution territory"
+      },
+      {
+        "key": "product",
+        "label": "Product or product range",
+        "example": "Commercial espresso machines"
+      },
+      {
+        "key": "business",
+        "label": "Company or team",
+        "example": "Local equipment partner"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "introduction",
+      "partner routing",
+      "dealer"
+    ]
+  },
+  {
+    "id": "ar-training",
+    "pack": "AREMDE distribution",
+    "topic": "Partner enablement",
+    "title": "Plan dealer service training",
+    "subject": "Service training for {{team}} on {{model}}",
+    "body": "To prepare training for {{team}} on {{model}}, could you confirm the number of technicians, their experience and the language they prefer?\n\nPlease tell us whether a machine will be available for the session and which service topics should take priority.",
+    "subjectAr": "تدريب فريق {{team}} على صيانة {{model}}",
+    "bodyAr": "لإعداد تدريب فريق {{team}} على صيانة {{model}}، نرجو تحديد عدد الفنيين ومستوى خبرتهم واللغة المناسبة لهم.\n\nيرجى توضيح مدى توفر جهاز أثناء الجلسة وتحديد مواضيع الصيانة ذات الأولوية.",
+    "fields": [
+      {
+        "key": "team",
+        "label": "Team or department",
+        "example": "Customer operations"
+      },
+      {
+        "key": "model",
+        "label": "Product model",
+        "example": "Model selected in the quotation"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "dealer training",
+      "servicing",
+      "technicians"
+    ]
+  },
+  {
+    "id": "sa-intro",
+    "pack": "Sales and accounts",
+    "topic": "Introduction",
+    "title": "Introduce a service to a new account",
+    "subject": "A discussion about {{service}} for {{business}}",
+    "body": "I am reaching out about {{service}} for {{business}}. We would like to understand how you currently handle {{process}} and where the largest delays occur.\n\nWould {{slot}} work for a brief discussion, or is another colleague better placed to advise?",
+    "subjectAr": "مناقشة {{service}} مع {{business}}",
+    "bodyAr": "أتواصل معكم بخصوص {{service}} لشركة {{business}}. نود فهم الطريقة التي تديرون بها {{process}} حالياً والمرحلة التي يحدث فيها أكبر تأخير.\n\nهل يناسبكم موعد {{slot}} لنقاش قصير، أم تفضلون إحالتنا إلى زميل يتابع هذا الموضوع؟",
+    "fields": [
+      {
+        "key": "service",
+        "label": "Service or support package",
+        "example": "On-site installation and training"
+      },
+      {
+        "key": "business",
+        "label": "Company or team",
+        "example": "Local equipment partner"
+      },
+      {
+        "key": "process",
+        "label": "Process or workflow",
+        "example": "Incoming inspection"
+      },
+      {
+        "key": "slot",
+        "label": "Proposed time and time zone",
+        "example": "Tuesday, 10:00–10:30, Riyadh time"
+      }
+    ],
+    "model": "Proposal",
+    "keywords": [
+      "outreach",
+      "discovery",
+      "business development"
+    ]
+  },
+  {
+    "id": "sa-quote",
+    "pack": "Sales and accounts",
+    "topic": "Quotation",
+    "title": "Introduce a commercial quotation",
+    "subject": "Quotation {{reference}} for {{scope}}",
+    "body": "Quotation {{reference}} covers {{scope}}. Please review the stated quantities, inclusions and delivery basis against your enquiry.\n\nIf another party will handle part of the scope, please identify the relevant line so we can align the offer before your purchasing review.",
+    "subjectAr": "عرض السعر {{reference}} لنطاق {{scope}}",
+    "bodyAr": "يغطي عرض السعر {{reference}} نطاق {{scope}}. نرجو مطابقة الكميات والبنود المشمولة وأساس التسليم مع طلبكم.\n\nإذا كان طرف آخر سيتولى جزءاً من العمل، يرجى تحديد البند المعني حتى نتمكن من مواءمة العرض قبل مراجعة المشتريات.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      }
+    ],
+    "model": "Proposal",
+    "keywords": [
+      "quotation",
+      "proposal",
+      "exclusions"
+    ]
+  },
+  {
+    "id": "sa-recap",
+    "pack": "Sales and accounts",
+    "topic": "Meeting recap",
+    "title": "Summarize the next account action",
+    "subject": "Next step for {{project}}",
+    "body": "Following our discussion about {{project}}, my understanding is that the next action is to {{action}}. The proposed owner is {{owner}}.\n\nCould you confirm that this matches your understanding and flag any dependency we should add before we schedule the next review?",
+    "subjectAr": "الخطوة التالية لمشروع {{project}}",
+    "bodyAr": "بعد مناقشتنا بشأن {{project}}، فهمت أن الإجراء التالي هو {{action}}، وأن المسؤول المقترح هو {{owner}}.\n\nهل يمكن تأكيد أن هذا ما اتفقنا عليه وذكر أي متطلب ينبغي إضافته قبل تحديد موعد المراجعة القادمة؟",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "action",
+        "label": "Requested next action",
+        "example": "Confirm the nominated receiving contact"
+      },
+      {
+        "key": "owner",
+        "label": "Named contact or role",
+        "example": "Project coordinator"
+      }
+    ],
+    "model": "Recap and agreement",
+    "keywords": [
+      "recap",
+      "account review",
+      "action owner"
+    ]
+  },
+  {
+    "id": "sa-stalled",
+    "pack": "Sales and accounts",
+    "topic": "Opportunity follow-up",
+    "title": "Check whether an opportunity is active",
+    "subject": "Status of your plans for {{project}}",
+    "body": "We last discussed {{scope}} for {{project}}. Has your team decided to proceed this cycle, revisit the requirement later or close the enquiry?\n\nA short update will help us keep the quotation and follow-up aligned with your plans.",
+    "subjectAr": "مستجدات خطتكم لمشروع {{project}}",
+    "bodyAr": "كان آخر تواصل بيننا بشأن {{scope}} لمشروع {{project}}. هل قرر فريقكم المضي قدماً خلال هذه الفترة، أم تأجيل دراسة المتطلب، أم إغلاق الاستفسار؟\n\nيساعدنا تحديث مختصر على مواءمة عرض السعر والمتابعة مع خطتكم.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      }
+    ],
+    "model": "Follow-up",
+    "keywords": [
+      "pipeline",
+      "reactivation",
+      "qualification"
+    ]
+  },
+  {
+    "id": "sa-renew",
+    "pack": "Sales and accounts",
+    "topic": "Renewal",
+    "title": "Check renewal scope",
+    "subject": "Renewal review for {{reference}}",
+    "body": "As you review {{reference}}, would you like the next proposal to retain {{scope}} or reflect changes in usage?\n\nPlease share any items to add or remove and the person who will coordinate the renewal decision for {{business}}.",
+    "subjectAr": "مراجعة نطاق تجديد {{reference}}",
+    "bodyAr": "عند مراجعة {{reference}}، هل ترغبون في إبقاء {{scope}} في العرض القادم أم تعديله ليتناسب مع الاستخدام الحالي؟\n\nيرجى تحديد البنود المراد إضافتها أو حذفها، واسم منسق قرار التجديد لدى {{business}}.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      },
+      {
+        "key": "business",
+        "label": "Company or team",
+        "example": "Local equipment partner"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "renewal",
+      "coverage",
+      "usage"
+    ]
+  },
+  {
+    "id": "sa-lost",
+    "pack": "Sales and accounts",
+    "topic": "Customer feedback",
+    "title": "Request feedback after an unsuccessful bid",
+    "subject": "Feedback on our submission for {{project}}",
+    "body": "Thank you for considering our proposal for {{project}}. If you can share feedback, we would like to understand which part of {{scope}} had the greatest influence on the evaluation.\n\nCould you identify one change that would make a future submission more relevant?",
+    "subjectAr": "ملاحظاتكم على عرضنا لمشروع {{project}}",
+    "bodyAr": "شكراً للنظر في عرضنا لمشروع {{project}}. إذا أمكن مشاركة رأيكم، يهمنا معرفة الجانب من {{scope}} الذي كان له أكبر أثر في التقييم.\n\nهل يمكن تحديد تعديل واحد من شأنه أن يجعل عرضنا القادم أكثر ملاءمة؟",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "tender feedback",
+      "lost bid",
+      "improvement"
+    ]
+  },
+  {
+    "id": "pl-rfq",
+    "pack": "Procurement and logistics",
+    "topic": "Supplier enquiry",
+    "title": "Invite comparable supplier quotations",
+    "subject": "Request for quotation for {{quantity}} of {{item}}",
+    "body": "Please quote for {{quantity}} of {{item}} on a delivery basis of {{delivery}}. The specification to price is {{spec}}.\n\nPlease show unit price, lead time, offer validity and any deviations as separate entries so we can compare bids consistently.",
+    "subjectAr": "طلب عرض سعر لكمية {{quantity}} من {{item}}",
+    "bodyAr": "نرجو تسعير {{quantity}} من {{item}} على أساس التسليم في {{delivery}} وفق المواصفة {{spec}}.\n\nيرجى بيان سعر الوحدة ومدة التوريد وصلاحية العرض وأي اختلافات عن المواصفة في بنود منفصلة لتوحيد المقارنة.",
+    "fields": [
+      {
+        "key": "quantity",
+        "label": "Quantity and unit",
+        "example": "Two counter sections"
+      },
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "delivery",
+        "label": "Delivery or collection location",
+        "example": "Customer consolidation warehouse"
+      },
+      {
+        "key": "spec",
+        "label": "Specification to check",
+        "example": "Finished counter height and depth"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "RFQ",
+      "bids",
+      "supplier"
+    ]
+  },
+  {
+    "id": "pl-po",
+    "pack": "Procurement and logistics",
+    "topic": "Purchase confirmation",
+    "title": "Obtain a supplier PO acknowledgment",
+    "subject": "Acknowledgment requested for {{reference}}",
+    "body": "Please acknowledge purchase order {{reference}} for {{quantity}} of {{item}}. Confirm the item description, quantity and delivery basis you have entered in your system.\n\nIf a line differs from the order, please highlight it before starting the affected work.",
+    "subjectAr": "طلب تأكيد استلام أمر الشراء {{reference}}",
+    "bodyAr": "نرجو تأكيد استلام أمر الشراء {{reference}} لكمية {{quantity}} من {{item}}، ومطابقة وصف الصنف والكمية وأساس التسليم المسجل في نظامكم.\n\nإذا اختلف أي بند عن الأمر، يرجى تحديده قبل بدء العمل المتعلق به.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "quantity",
+        "label": "Quantity and unit",
+        "example": "Two counter sections"
+      },
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "PO",
+      "supplier acknowledgment",
+      "purchase"
+    ]
+  },
+  {
+    "id": "pl-collect",
+    "pack": "Procurement and logistics",
+    "topic": "Collection coordination",
+    "title": "Arrange a collection slot",
+    "subject": "Collection arrangements for {{reference}}",
+    "body": "To coordinate collection of {{reference}} from {{location}}, please nominate the carrier and share the preferred pickup time. The shipment documents are referenced under {{document}}.\n\nPlease confirm who will supply vehicle and driver details so the dispatch team can coordinate site access.",
+    "subjectAr": "ترتيبات استلام الطلب {{reference}}",
+    "bodyAr": "لتنسيق استلام {{reference}} من {{location}}، نرجو تحديد شركة النقل وموعد الاستلام المفضل. مرجع مستندات الشحنة هو {{document}}.\n\nيرجى تحديد الجهة التي ستقدم بيانات المركبة والسائق ليتسنى لفريق الشحن تنسيق دخول الموقع.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      },
+      {
+        "key": "document",
+        "label": "Document name or reference",
+        "example": "Packing list PL-104"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "packing list",
+      "logistics",
+      "collection"
+    ]
+  },
+  {
+    "id": "pl-short",
+    "pack": "Procurement and logistics",
+    "topic": "Receiving discrepancy",
+    "title": "Report a receiving discrepancy",
+    "subject": "Delivery discrepancy for {{reference}}",
+    "body": "During receipt of {{reference}}, the team recorded {{issue}} against {{item}}. Please review the receiving record and advise how you would like the discrepancy investigated.\n\nWe can cross-check packing details once you identify the carton or dispatch reference used for this line.",
+    "subjectAr": "اختلاف عند استلام {{reference}}",
+    "bodyAr": "عند استلام {{reference}}، سجّل الفريق الملاحظة «{{issue}}» على بند {{item}}. نرجو مراجعة سجل الاستلام وإفادتنا بكيفية التحقق من الاختلاف.\n\nيمكننا مطابقة بيانات التعبئة بعد تحديد رقم الطرد أو مرجع الإرسال الخاص بهذا البند.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "issue",
+        "label": "Issue to address",
+        "example": "Supplier confirmation is outstanding"
+      },
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "short shipment",
+      "receiving",
+      "discrepancy"
+    ]
+  },
+  {
+    "id": "pl-export",
+    "pack": "Procurement and logistics",
+    "topic": "Export documentation",
+    "title": "Confirm shipment-document requirements",
+    "subject": "Documents required for {{reference}}",
+    "body": "For {{reference}} going to {{delivery}}, could your logistics contact confirm the document list and the exact consignee details to use? In particular, please clarify the required format of {{document}}.\n\nPlease identify who will handle any online submission and share the broker’s reference if available.",
+    "subjectAr": "مستندات الشحن المطلوبة للمرجع {{reference}}",
+    "bodyAr": "للشحنة {{reference}} المتجهة إلى {{delivery}}، نرجو أن يؤكد مسؤول الخدمات اللوجستية قائمة المستندات وبيانات المرسل إليه بدقة. ونرجو تحديد الصيغة المطلوبة للمستند {{document}}.\n\nيرجى توضيح الجهة التي ستتولى أي تقديم إلكتروني ومشاركة مرجع المخلص إن توفر.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "delivery",
+        "label": "Delivery or collection location",
+        "example": "Customer consolidation warehouse"
+      },
+      {
+        "key": "document",
+        "label": "Document name or reference",
+        "example": "Packing list PL-104"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "export",
+      "commercial invoice",
+      "consignee"
+    ]
+  },
+  {
+    "id": "pl-return",
+    "pack": "Procurement and logistics",
+    "topic": "Supplier return",
+    "title": "Obtain return instructions",
+    "subject": "Return instructions for {{item}} under {{reference}}",
+    "body": "We would like instructions for returning {{quantity}} of {{item}} under {{reference}}. Please confirm the return authorization reference, destination and packaging requirements.\n\nKindly identify the receiving contact and the documents that should accompany the return.",
+    "subjectAr": "تعليمات إعادة {{item}} بموجب {{reference}}",
+    "bodyAr": "نرجو تزويدنا بتعليمات إعادة {{quantity}} من {{item}} بموجب {{reference}}. يرجى تأكيد رقم تصريح الإرجاع والوجهة ومتطلبات التغليف.\n\nنرجو تحديد مسؤول الاستلام والمستندات الواجب إرفاقها مع المرتجع.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "quantity",
+        "label": "Quantity and unit",
+        "example": "Two counter sections"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "vendor return",
+      "RMA",
+      "reverse logistics"
+    ]
+  },
+  {
+    "id": "fi-billing",
+    "pack": "Finance and billing",
+    "topic": "Billing setup",
+    "title": "Confirm the billing entity",
+    "subject": "Billing details for {{reference}}",
+    "body": "Before we prepare the invoice for {{reference}}, please confirm the registered company name, billing address and registration or tax details your finance team requires.\n\nPlease also confirm the delivery address and identify any PO details that must appear on the invoice.",
+    "subjectAr": "بيانات الفوترة للطلب {{reference}}",
+    "bodyAr": "قبل إعداد فاتورة {{reference}}، نرجو تأكيد الاسم المسجل للشركة وعنوان الفوترة وبيانات التسجيل أو البيانات الضريبية التي يحتاجها فريقكم المالي.\n\nيرجى أيضاً تأكيد عنوان التسليم وأي بيانات من أمر الشراء يجب إدراجها في الفاتورة.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "billing",
+      "entity",
+      "tax details"
+    ]
+  },
+  {
+    "id": "fi-payment",
+    "pack": "Finance and billing",
+    "topic": "Payment follow-up",
+    "title": "Request a payment date",
+    "subject": "Payment date for invoice {{invoice}}",
+    "body": "Could you confirm the planned payment date for invoice {{invoice}}, in the amount of {{amount}}, under {{reference}}? If anything is holding up approval, please identify the document or correction your team needs.\n\nPlease send the expected date or remittance reference so we can update our records.",
+    "subjectAr": "موعد سداد الفاتورة {{invoice}}",
+    "bodyAr": "نرجو تأكيد موعد سداد الفاتورة {{invoice}} بقيمة {{amount}}، والمرتبطة بالمرجع {{reference}}. إذا كان هناك ما يؤخر الاعتماد، يرجى تحديد المستند المطلوب أو البيان الذي يحتاج إلى تصحيح.\n\nنرجو إرسال التاريخ المتوقع أو مرجع التحويل لتحديث سجلاتنا.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-104"
+      },
+      {
+        "key": "amount",
+        "label": "Amount and currency",
+        "example": "SAR 5,000"
+      },
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      }
+    ],
+    "model": "Follow-up",
+    "keywords": [
+      "accounts receivable",
+      "collection",
+      "payment"
+    ]
+  },
+  {
+    "id": "fi-statement",
+    "pack": "Finance and billing",
+    "topic": "Reconciliation",
+    "title": "Reconcile a statement difference",
+    "subject": "Reconciliation of invoice {{invoice}}",
+    "body": "Our review of {{invoice}} shows a difference of {{amount}} against the statement for {{period}}. Could you share the entries applied to this invoice, including any credit or partial payment?\n\nOnce we match the entries, both teams can confirm the outstanding balance.",
+    "subjectAr": "مطابقة حساب الفاتورة {{invoice}}",
+    "bodyAr": "أظهرت مراجعتنا للفاتورة {{invoice}} فرقاً قدره {{amount}} مقارنة بكشف الفترة {{period}}. هل يمكن مشاركة القيود المسجلة على الفاتورة، بما فيها أي إشعار دائن أو دفعة جزئية؟\n\nبعد مطابقة القيود، يمكن للفريقين تأكيد الرصيد القائم.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-104"
+      },
+      {
+        "key": "amount",
+        "label": "Amount and currency",
+        "example": "SAR 5,000"
+      },
+      {
+        "key": "period",
+        "label": "Period or window",
+        "example": "Second week of May"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "statement",
+      "reconciliation",
+      "credit"
+    ]
+  },
+  {
+    "id": "fi-hold",
+    "pack": "Finance and billing",
+    "topic": "Commercial release",
+    "title": "Clarify a release dependency",
+    "subject": "Release decision for {{reference}}",
+    "body": "The release review for {{reference}} depends on {{terms}}. Could you confirm the status of {{invoice}} and identify any approval still required on your side?\n\nPlease share the planned payment date or proof of settlement so our team can review the dispatch schedule.",
+    "subjectAr": "قرار الإفراج عن الطلب {{reference}}",
+    "bodyAr": "تعتمد مراجعة الإفراج عن {{reference}} على {{terms}}. هل يمكن تأكيد وضع الفاتورة {{invoice}} وتحديد أي موافقة لا تزال مطلوبة لديكم؟\n\nنرجو مشاركة موعد الدفع المخطط أو إثبات السداد حتى يتسنى لفريقنا مراجعة جدول الإرسال.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "terms",
+        "label": "Terms to confirm",
+        "example": "Payment milestone in the signed order"
+      },
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-104"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "release",
+      "payment milestone",
+      "dispatch"
+    ]
+  },
+  {
+    "id": "fi-credit",
+    "pack": "Finance and billing",
+    "topic": "Invoice correction",
+    "title": "Request review of a credit adjustment",
+    "subject": "Review of adjustment against {{invoice}}",
+    "body": "Please review the proposed adjustment of {{amount}} against {{invoice}}. The basis submitted for review is {{reason}}.\n\nCould you confirm the affected line, the supporting document required and who will authorize the adjustment if it is accepted?",
+    "subjectAr": "مراجعة تسوية مرتبطة بالفاتورة {{invoice}}",
+    "bodyAr": "نرجو مراجعة التسوية المقترحة بقيمة {{amount}} على الفاتورة {{invoice}}. السبب المطروح للمراجعة هو {{reason}}.\n\nهل يمكن تأكيد البند المتأثر والمستند الداعم المطلوب والجهة المخولة باعتماد التسوية عند قبولها؟",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-104"
+      },
+      {
+        "key": "amount",
+        "label": "Amount and currency",
+        "example": "SAR 5,000"
+      },
+      {
+        "key": "reason",
+        "label": "Reason or dependency",
+        "example": "To coordinate the site installation"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "credit note",
+      "adjustment",
+      "invoicing"
+    ]
+  },
+  {
+    "id": "op-intake",
+    "pack": "Service and operations",
+    "topic": "Service request",
+    "title": "Acknowledge a new service case",
+    "subject": "Service request {{reference}}",
+    "body": "Thank you for reporting {{issue}}. We have identified your request as {{reference}}.\n\nPlease share the effect on your operation, the best contact at {{location}} and the times when our team can reach them. These details will help us prioritize the review.",
+    "subjectAr": "طلب الخدمة {{reference}}",
+    "bodyAr": "شكراً لإبلاغنا بالملاحظة «{{issue}}». مرجع طلبكم هو {{reference}}.\n\nنرجو توضيح أثر الحالة على التشغيل، وتحديد مسؤول التواصل في {{location}} والأوقات المناسبة للاتصال به، لمساعدتنا في ترتيب أولوية المراجعة.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "issue",
+        "label": "Issue to address",
+        "example": "Supplier confirmation is outstanding"
+      },
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "ticket",
+      "customer service",
+      "intake"
+    ]
+  },
+  {
+    "id": "op-delay",
+    "pack": "Service and operations",
+    "topic": "Delivery update",
+    "title": "Explain a delayed milestone",
+    "subject": "Update on {{milestone}} for {{project}}",
+    "body": "For {{project}}, {{issue}} is affecting {{milestone}}. We are reviewing the implications for the remaining activities.\n\nCould you tell us which downstream activity has the least flexibility? We can use that information when we discuss recovery options.",
+    "subjectAr": "تحديث بشأن {{milestone}} لمشروع {{project}}",
+    "bodyAr": "يؤثر الوضع التالي على {{milestone}} في مشروع {{project}}: {{issue}}. نراجع حالياً أثره على الأنشطة المتبقية.\n\nنرجو تحديد النشاط اللاحق الذي يصعب تأجيله حتى نأخذه في الاعتبار عند مناقشة بدائل معالجة التأخير.",
+    "fields": [
+      {
+        "key": "milestone",
+        "label": "Milestone",
+        "example": "Shop drawing approval"
+      },
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "issue",
+        "label": "Issue to address",
+        "example": "Supplier confirmation is outstanding"
+      }
+    ],
+    "model": "Status update",
+    "keywords": [
+      "delay",
+      "exception",
+      "schedule"
+    ]
+  },
+  {
+    "id": "op-handover",
+    "pack": "Service and operations",
+    "topic": "Shift handover",
+    "title": "Hand over an open operational item",
+    "subject": "Shift handover for {{process}}",
+    "body": "For the incoming shift on {{process}}, the open item is {{issue}}. The current point of contact is {{owner}}.\n\nPlease acknowledge receipt and record the time, action taken and any change in status in the shift log.",
+    "subjectAr": "تسليم الوردية المتعلقة بعملية {{process}}",
+    "bodyAr": "للفريق المستلم لعملية {{process}}، البند المعلّق هو {{issue}}، ومسؤول التواصل الحالي هو {{owner}}.\n\nيرجى تأكيد استلام المتابعة وتسجيل الوقت والإجراء المتخذ وأي تغير في الحالة في سجل الوردية.",
+    "fields": [
+      {
+        "key": "process",
+        "label": "Process or workflow",
+        "example": "Incoming inspection"
+      },
+      {
+        "key": "issue",
+        "label": "Issue to address",
+        "example": "Supplier confirmation is outstanding"
+      },
+      {
+        "key": "owner",
+        "label": "Named contact or role",
+        "example": "Project coordinator"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "handover",
+      "operations",
+      "pending action"
+    ]
+  },
+  {
+    "id": "op-inspect",
+    "pack": "Service and operations",
+    "topic": "Inspection action",
+    "title": "Follow up a corrective action",
+    "subject": "Corrective action follow-up for {{reference}}",
+    "body": "The inspection record {{reference}} identifies {{issue}}. Could you confirm who owns the corrective action and when evidence of completion can be reviewed?\n\nPlease reference the finding in your response so the reviewer can verify the outcome and decide whether to close it.",
+    "subjectAr": "متابعة إجراء تصحيحي للمرجع {{reference}}",
+    "bodyAr": "يتضمن سجل التفتيش {{reference}} الملاحظة التالية: {{issue}}. نرجو تحديد المسؤول عن الإجراء التصحيحي وموعد إتاحة ما يثبت إتمامه للمراجعة.\n\nيرجى ذكر مرجع الملاحظة في الرد حتى يتسنى للمراجع التحقق من النتيجة واتخاذ قرار الإغلاق.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "issue",
+        "label": "Issue to address",
+        "example": "Supplier confirmation is outstanding"
+      }
+    ],
+    "model": "Follow-up",
+    "keywords": [
+      "quality",
+      "inspection",
+      "corrective action"
+    ]
+  },
+  {
+    "id": "op-close",
+    "pack": "Service and operations",
+    "topic": "Case closure",
+    "title": "Confirm the service outcome",
+    "subject": "Can we close case {{reference}}?",
+    "body": "For {{reference}}, the recorded outcome is {{result}}. Does this match what your team is observing at {{location}}?\n\nIf the issue persists, please share the latest observation and its timing. Otherwise, please confirm that we may close the case.",
+    "subjectAr": "تأكيد إغلاق الحالة {{reference}}",
+    "bodyAr": "النتيجة المسجلة للحالة {{reference}} هي {{result}}. هل تتوافق مع ملاحظات فريقكم في {{location}}؟\n\nإذا استمرت المشكلة، يرجى إرسال آخر ملاحظة ووقت رصدها. وفي حال زوالها، نرجو تأكيد إمكانية إغلاق الحالة.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "result",
+        "label": "Observed result",
+        "example": "The test booking appears in the weekly report"
+      },
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "resolution",
+      "case closure",
+      "confirmation"
+    ]
+  },
+  {
+    "id": "pe-interview",
+    "pack": "People and administration",
+    "topic": "Recruitment",
+    "title": "Invite a candidate to interview",
+    "subject": "Interview invitation for {{role}}",
+    "body": "We would like to invite you to discuss the {{role}} position with {{team}}. Would {{slot}} suit you?\n\nPlease confirm your availability and let us know if you need an adjustment to participate. We will share the meeting details once the time is agreed.",
+    "subjectAr": "دعوة لمقابلة لوظيفة {{role}}",
+    "bodyAr": "نرغب في دعوتكم لمناقشة وظيفة {{role}} مع فريق {{team}}. هل يناسبكم موعد {{slot}}؟\n\nنرجو تأكيد التوفر وإبلاغنا بأي ترتيبات تحتاجون إليها للمشاركة. سنرسل تفاصيل الاجتماع بعد الاتفاق على الموعد.",
+    "fields": [
+      {
+        "key": "role",
+        "label": "Role or position",
+        "example": "Service coordinator"
+      },
+      {
+        "key": "team",
+        "label": "Team or department",
+        "example": "Customer operations"
+      },
+      {
+        "key": "slot",
+        "label": "Proposed time and time zone",
+        "example": "Tuesday, 10:00–10:30, Riyadh time"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "recruitment",
+      "interview",
+      "scheduling"
+    ]
+  },
+  {
+    "id": "pe-onboard",
+    "pack": "People and administration",
+    "topic": "Onboarding",
+    "title": "Coordinate a new starter’s first day",
+    "subject": "First-day arrangements for {{role}}",
+    "body": "To prepare for the start of the {{role}} position in {{team}}, could you confirm the reporting location, first-day contact and access arrangements for {{date}}?\n\nPlease identify any item the new starter needs to bring so we can send one clear set of joining instructions.",
+    "subjectAr": "ترتيبات اليوم الأول لوظيفة {{role}}",
+    "bodyAr": "استعداداً لبدء العمل في وظيفة {{role}} ضمن فريق {{team}}، نرجو تأكيد موقع الحضور ومسؤول الاستقبال وترتيبات الدخول بتاريخ {{date}}.\n\nيرجى تحديد ما يحتاج الموظف الجديد إلى إحضاره حتى نرسل تعليمات انضمام متكاملة.",
+    "fields": [
+      {
+        "key": "role",
+        "label": "Role or position",
+        "example": "Service coordinator"
+      },
+      {
+        "key": "team",
+        "label": "Team or department",
+        "example": "Customer operations"
+      },
+      {
+        "key": "date",
+        "label": "Date or deadline",
+        "example": "15 May"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "HR",
+      "onboarding",
+      "joining"
+    ]
+  },
+  {
+    "id": "pe-coverage",
+    "pack": "People and administration",
+    "topic": "Coverage planning",
+    "title": "Confirm temporary responsibility cover",
+    "subject": "Coverage for {{process}} during {{period}}",
+    "body": "Could you confirm who will cover {{process}} during {{period}}? The proposed contact is {{owner}}.\n\nPlease identify decisions that require a second approver and tell us where the handover notes should be kept.",
+    "subjectAr": "ترتيب تغطية {{process}} خلال {{period}}",
+    "bodyAr": "نرجو تأكيد من سيتولى متابعة {{process}} خلال {{period}}. جهة الاتصال المقترحة هي {{owner}}.\n\nيرجى تحديد القرارات التي تتطلب معتمداً ثانياً، والمكان المناسب لحفظ ملاحظات التسليم.",
+    "fields": [
+      {
+        "key": "process",
+        "label": "Process or workflow",
+        "example": "Incoming inspection"
+      },
+      {
+        "key": "period",
+        "label": "Period or window",
+        "example": "Second week of May"
+      },
+      {
+        "key": "owner",
+        "label": "Named contact or role",
+        "example": "Project coordinator"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "handover",
+      "leave cover",
+      "delegation"
+    ]
+  },
+  {
+    "id": "pe-training",
+    "pack": "People and administration",
+    "topic": "Training",
+    "title": "Check training attendance and needs",
+    "subject": "Training availability for {{session}}",
+    "body": "We are planning {{session}} for {{audience}}. Would {{slot}} work for your team, and how many people expect to attend?\n\nPlease identify one task participants should be able to perform afterwards so we can tailor the exercises.",
+    "subjectAr": "تأكيد الحضور والاحتياجات التدريبية لجلسة {{session}}",
+    "bodyAr": "نخطط لعقد {{session}} للفئة {{audience}}. هل يناسب فريقكم موعد {{slot}}، وكم عدد المشاركين المتوقع؟\n\nيرجى تحديد مهمة واحدة ينبغي أن يتمكن المشاركون من تنفيذها بعد التدريب حتى نختار تمارين مناسبة.",
+    "fields": [
+      {
+        "key": "session",
+        "label": "Meeting or session",
+        "example": "Equipment handover training"
+      },
+      {
+        "key": "audience",
+        "label": "Intended users or attendees",
+        "example": "Shift supervisors"
+      },
+      {
+        "key": "slot",
+        "label": "Proposed time and time zone",
+        "example": "Tuesday, 10:00–10:30, Riyadh time"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "learning",
+      "training",
+      "attendance"
+    ]
+  },
+  {
+    "id": "pe-offboard",
+    "pack": "People and administration",
+    "topic": "Departure handover",
+    "title": "Arrange an account handover",
+    "subject": "Handover of {{scope}} to {{owner}}",
+    "body": "To transfer responsibility for {{scope}} to {{owner}}, please prepare a list of open decisions, next customer commitments and the location of the latest working documents.\n\nCould we review these items on {{date}} and record which responsibilities have transferred?",
+    "subjectAr": "تسليم مسؤولية {{scope}} إلى {{owner}}",
+    "bodyAr": "لنقل مسؤولية {{scope}} إلى {{owner}}، يرجى إعداد قائمة بالقرارات المعلقة والالتزامات القادمة تجاه العملاء وأماكن حفظ أحدث مستندات العمل.\n\nهل يمكن مراجعة هذه البنود بتاريخ {{date}} وتوثيق المسؤوليات التي اكتمل نقلها؟",
+    "fields": [
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      },
+      {
+        "key": "owner",
+        "label": "Named contact or role",
+        "example": "Project coordinator"
+      },
+      {
+        "key": "date",
+        "label": "Date or deadline",
+        "example": "15 May"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "offboarding",
+      "transition",
+      "continuity"
+    ]
+  },
+  {
+    "id": "sw-pilot",
+    "pack": "Software and professional services",
+    "topic": "Pilot scoping",
+    "title": "Define a software pilot",
+    "subject": "Pilot success criteria for {{feature}}",
+    "body": "Before starting a pilot of {{feature}} with {{team}}, could we agree how to measure {{metric}}? We need the starting value, the target and the person who can verify the result.\n\nPlease also identify one representative workflow to test from beginning to end.",
+    "subjectAr": "معايير نجاح التجربة الأولية لميزة {{feature}}",
+    "bodyAr": "قبل بدء تجربة {{feature}} مع فريق {{team}}، هل يمكن الاتفاق على كيفية قياس {{metric}}؟ نحتاج إلى القيمة الحالية والمستهدفة واسم المسؤول الذي سيتحقق من النتيجة.\n\nيرجى أيضاً تحديد مسار عمل نموذجي لاختباره من البداية إلى النهاية.",
+    "fields": [
+      {
+        "key": "feature",
+        "label": "Feature or system",
+        "example": "Order status dashboard"
+      },
+      {
+        "key": "team",
+        "label": "Team or department",
+        "example": "Customer operations"
+      },
+      {
+        "key": "metric",
+        "label": "Measure or target",
+        "example": "Response time for service enquiries"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "SaaS",
+      "pilot",
+      "success measure"
+    ]
+  },
+  {
+    "id": "sw-uat",
+    "pack": "Software and professional services",
+    "topic": "User acceptance",
+    "title": "Request a user acceptance review",
+    "subject": "User acceptance review for {{feature}}",
+    "body": "Could {{team}} review {{feature}} using the agreed scenario for {{process}}? Please record the expected outcome, the actual outcome and any step where the workflow differs.\n\nOnce the review is complete, please indicate whether the feature is accepted or identify the items that need correction.",
+    "subjectAr": "طلب اختبار قبول المستخدم لميزة {{feature}}",
+    "bodyAr": "هل يمكن لفريق {{team}} مراجعة {{feature}} باستخدام السيناريو المتفق عليه لعملية {{process}}؟ يرجى تسجيل النتيجة المتوقعة والفعلية والخطوة التي يظهر فيها أي اختلاف.\n\nبعد المراجعة، يرجى بيان ما إذا كانت الميزة مقبولة أو تحديد البنود المطلوب تصحيحها.",
+    "fields": [
+      {
+        "key": "feature",
+        "label": "Feature or system",
+        "example": "Order status dashboard"
+      },
+      {
+        "key": "team",
+        "label": "Team or department",
+        "example": "Customer operations"
+      },
+      {
+        "key": "process",
+        "label": "Process or workflow",
+        "example": "Incoming inspection"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "UAT",
+      "product",
+      "acceptance"
+    ]
+  },
+  {
+    "id": "sw-kickoff",
+    "pack": "Software and professional services",
+    "topic": "Consulting kickoff",
+    "title": "Prepare a consulting kickoff",
+    "subject": "Kickoff inputs for {{project}}",
+    "body": "For the kickoff of {{project}}, please nominate the owner of {{process}} and identify the people who can confirm decisions affecting {{scope}}.\n\nCould you also share the available background material and one example of a recent case? That will let us use the session to resolve specific questions.",
+    "subjectAr": "معطيات الاجتماع الافتتاحي لمشروع {{project}}",
+    "bodyAr": "للتحضير للاجتماع الافتتاحي لمشروع {{project}}، يرجى تسمية المسؤول عن {{process}} وتحديد أصحاب صلاحية اتخاذ القرارات المؤثرة في {{scope}}.\n\nهل يمكن أيضاً مشاركة المستندات المتاحة ومثال حديث لإحدى الحالات؟ سيساعدنا ذلك على تخصيص الجلسة لحسم أسئلة محددة.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "process",
+        "label": "Process or workflow",
+        "example": "Incoming inspection"
+      },
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "consulting",
+      "kickoff",
+      "governance"
+    ]
+  },
+  {
+    "id": "sw-access",
+    "pack": "Software and professional services",
+    "topic": "Project access",
+    "title": "Identify an authorized access owner",
+    "subject": "Access coordination for {{feature}}",
+    "body": "For the work on {{feature}}, our team needs the assigned owner to confirm which roles may access {{scope}}.\n\nPlease identify the person who approves access and the process for submitting named requests. Please send any invitation through your usual access-management channel.",
+    "subjectAr": "تنسيق صلاحيات الوصول إلى {{feature}}",
+    "bodyAr": "للعمل على {{feature}}، نحتاج إلى تأكيد المسؤول المكلّف للأدوار المصرح لها بالوصول إلى {{scope}}.\n\nيرجى تحديد معتمد الصلاحيات وآلية تقديم الطلبات بأسماء أصحابها. ونرجو استخدام قناة إدارة الصلاحيات المعتمدة لديكم لإرسال أي دعوة.",
+    "fields": [
+      {
+        "key": "feature",
+        "label": "Feature or system",
+        "example": "Order status dashboard"
+      },
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "access",
+      "onboarding",
+      "roles"
+    ]
+  },
+  {
+    "id": "ev-brief",
+    "pack": "Events and hospitality",
+    "topic": "Event brief",
+    "title": "Collect a catering brief",
+    "subject": "Catering requirements for {{event}}",
+    "body": "For {{event}} at {{location}}, could you share the guest count, service format and timing of each meal or break? Please identify any dietary requirements through your usual event contact.\n\nOnce these details are clear, we can prepare menu and staffing options around the programme.",
+    "subjectAr": "متطلبات الضيافة لفعالية {{event}}",
+    "bodyAr": "لفعالية {{event}} في {{location}}، نرجو مشاركة عدد الضيوف ونمط الخدمة وتوقيت الوجبات أو فترات الاستراحة. يرجى إبلاغ مسؤول الفعالية بأي متطلبات غذائية خاصة.\n\nبعد توضيح التفاصيل، يمكننا إعداد خيارات قائمة الطعام والطاقم بما يتناسب مع البرنامج.",
+    "fields": [
+      {
+        "key": "event",
+        "label": "Event or booking",
+        "example": "Private coffee tasting"
+      },
+      {
+        "key": "location",
+        "label": "Site or market",
+        "example": "North branch"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "catering",
+      "headcount",
+      "guest experience"
+    ]
+  },
+  {
+    "id": "ev-room",
+    "pack": "Events and hospitality",
+    "topic": "Venue allocation",
+    "title": "Confirm a venue setup",
+    "subject": "Room setup decision for {{event}}",
+    "body": "For {{event}}, the setup options under review are {{options}}. Could you confirm the expected attendance and which activities require clear space in {{area}}?\n\nPlease select the arrangement that best fits the programme so the venue team can prepare its layout.",
+    "subjectAr": "اختيار تجهيز القاعة لفعالية {{event}}",
+    "bodyAr": "خيارات التجهيز المطروحة لفعالية {{event}} هي {{options}}. هل يمكن تأكيد عدد الحضور المتوقع والأنشطة التي تتطلب مساحة خالية في {{area}}؟\n\nيرجى اختيار الترتيب الأنسب للبرنامج ليتسنى لفريق الموقع إعداد المخطط.",
+    "fields": [
+      {
+        "key": "event",
+        "label": "Event or booking",
+        "example": "Private coffee tasting"
+      },
+      {
+        "key": "options",
+        "label": "Options under consideration",
+        "example": "A single delivery or two collections"
+      },
+      {
+        "key": "area",
+        "label": "Area or room",
+        "example": "Wash-up room"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "venue",
+      "seating",
+      "event layout"
+    ]
+  },
+  {
+    "id": "ev-count",
+    "pack": "Events and hospitality",
+    "topic": "Booking adjustment",
+    "title": "Reconfirm an event booking count",
+    "subject": "Final headcount request for {{event}}",
+    "body": "As we review the booking for {{event}}, could you confirm the latest participant count and any changes to {{scope}}?\n\nPlease reply by {{date}} and identify the person authorized to confirm any revisions to the booking.",
+    "subjectAr": "تأكيد العدد النهائي لحجز {{event}}",
+    "bodyAr": "أثناء مراجعة حجز {{event}}، نرجو تأكيد آخر عدد للمشاركين وأي تغيير يخص {{scope}}.\n\nيرجى الرد بحلول {{date}} وتحديد الشخص المخول بتأكيد أي تعديل على الحجز.",
+    "fields": [
+      {
+        "key": "event",
+        "label": "Event or booking",
+        "example": "Private coffee tasting"
+      },
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      },
+      {
+        "key": "date",
+        "label": "Date or deadline",
+        "example": "15 May"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "booking",
+      "guest count",
+      "final confirmation"
+    ]
+  },
+  {
+    "id": "ec-exchange",
+    "pack": "Retail and e-commerce",
+    "topic": "Exchange request",
+    "title": "Clarify a product exchange",
+    "subject": "Exchange request for {{item}} on {{reference}}",
+    "body": "Thank you for contacting us about exchanging {{item}} from order {{reference}}. Could you tell us which alternative you prefer and confirm the condition of the original item?\n\nWe can then check availability and the applicable exchange terms before giving you return instructions.",
+    "subjectAr": "طلب استبدال {{item}} من الطلب {{reference}}",
+    "bodyAr": "شكراً لتواصلكم بشأن استبدال {{item}} من الطلب {{reference}}. نرجو تحديد البديل المطلوب وتوضيح حالة الصنف الأصلي.\n\nيمكننا بعد ذلك التحقق من التوفر وشروط الاستبدال المعمول بها قبل إرسال تعليمات الإرجاع.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "retail",
+      "exchange",
+      "online order"
+    ]
+  },
+  {
+    "id": "ec-backorder",
+    "pack": "Retail and e-commerce",
+    "topic": "Backorder",
+    "title": "Offer a choice on a backorder",
+    "subject": "Options for {{item}} on order {{reference}}",
+    "body": "The order review for {{reference}} shows {{item}} as pending supply. One option to consider is {{alternative}}.\n\nWould you like us to check that alternative or confirm the latest estimate for the original item? We will confirm any price or delivery change before making an adjustment.",
+    "subjectAr": "خيارات الصنف {{item}} في الطلب {{reference}}",
+    "bodyAr": "توضح مراجعة الطلب {{reference}} أن {{item}} لا يزال بانتظار التوريد. ومن الخيارات الممكنة {{alternative}}.\n\nهل ترغبون في التحقق من البديل أم الحصول على أحدث موعد متوقع للصنف الأصلي؟ سنؤكد أي تغير في السعر أو التسليم قبل تعديل الطلب.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Item or equipment reference",
+        "example": "Service counter SC-02"
+      },
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "alternative",
+        "label": "Alternative to consider",
+        "example": "A replacement session the following week"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "backorder",
+      "substitution",
+      "retail"
+    ]
+  },
+  {
+    "id": "ec-delivery",
+    "pack": "Retail and e-commerce",
+    "topic": "Delivery exception",
+    "title": "Resolve a failed delivery attempt",
+    "subject": "Delivery details needed for {{reference}}",
+    "body": "The delivery record for {{reference}} lists the following issue: {{issue}}. Could you confirm the correct location and a receiving contact for the next attempt?\n\nOnce we have those details, we can check the available delivery windows with the carrier.",
+    "subjectAr": "بيانات لازمة لإعادة توصيل الطلب {{reference}}",
+    "bodyAr": "يتضمن سجل توصيل الطلب {{reference}} الملاحظة التالية: {{issue}}. نرجو تأكيد الموقع الصحيح وبيانات مسؤول الاستلام للمحاولة القادمة.\n\nبعد استلام البيانات، يمكننا التحقق من مواعيد التوصيل المتاحة لدى شركة النقل.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "issue",
+        "label": "Issue to address",
+        "example": "Supplier confirmation is outstanding"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "last mile",
+      "failed delivery",
+      "carrier"
+    ]
+  },
+  {
+    "id": "ed-course",
+    "pack": "Education and training providers",
+    "topic": "Course design",
+    "title": "Scope a tailored course",
+    "subject": "Course design brief for {{session}}",
+    "body": "To tailor {{session}} for {{audience}}, what task should participants be able to carry out independently by the end of the course?\n\nPlease share their starting level, the time available and any real work examples we may use with the group.",
+    "subjectAr": "موجز تصميم دورة {{session}}",
+    "bodyAr": "لتخصيص {{session}} للفئة {{audience}}، ما المهمة التي ينبغي أن يتمكن المشاركون من تنفيذها باستقلالية بنهاية الدورة؟\n\nنرجو توضيح مستواهم الحالي والوقت المتاح وأي أمثلة عملية مسموح باستخدامها مع المجموعة.",
+    "fields": [
+      {
+        "key": "session",
+        "label": "Meeting or session",
+        "example": "Equipment handover training"
+      },
+      {
+        "key": "audience",
+        "label": "Intended users or attendees",
+        "example": "Shift supervisors"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "course design",
+      "learning outcomes",
+      "B2B training"
+    ]
+  },
+  {
+    "id": "ed-enrol",
+    "pack": "Education and training providers",
+    "topic": "Enrollment",
+    "title": "Clarify group enrollment details",
+    "subject": "Group enrollment for {{session}}",
+    "body": "Thank you for enquiring about {{session}}. Please confirm the number of places required for {{team}}, the preferred delivery format and whether one coordinator will manage registrations.\n\nWe can then advise how to submit participant details through the appropriate channel.",
+    "subjectAr": "تسجيل مجموعة في {{session}}",
+    "bodyAr": "شكراً لاستفساركم عن {{session}}. نرجو تأكيد عدد المقاعد المطلوبة لفريق {{team}} وطريقة تقديم التدريب المفضلة وما إذا كان منسق واحد سيتولى التسجيل.\n\nيمكننا بعد ذلك توضيح آلية إرسال بيانات المشاركين عبر القناة المناسبة.",
+    "fields": [
+      {
+        "key": "session",
+        "label": "Meeting or session",
+        "example": "Equipment handover training"
+      },
+      {
+        "key": "team",
+        "label": "Team or department",
+        "example": "Customer operations"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "enrollment",
+      "registration",
+      "training provider"
+    ]
+  },
+  {
+    "id": "ed-review",
+    "pack": "Education and training providers",
+    "topic": "Learning feedback",
+    "title": "Request practical post-course feedback",
+    "subject": "Feedback on applying {{session}}",
+    "body": "Following {{session}}, has your team had an opportunity to apply the learning to {{process}}?\n\nPlease share one example, any obstacle encountered and the topic you would like revisited. This will help us plan a useful follow-up with {{audience}}.",
+    "subjectAr": "ملاحظات على تطبيق مخرجات {{session}}",
+    "bodyAr": "بعد {{session}}، هل أتيحت لفريقكم فرصة لتطبيق ما تعلمه على {{process}}؟\n\nنرجو مشاركة مثال واحد وأي صعوبة ظهرت والموضوع الذي ترون ضرورة مراجعته. ستساعدنا هذه التفاصيل على التخطيط لمتابعة مناسبة مع {{audience}}.",
+    "fields": [
+      {
+        "key": "session",
+        "label": "Meeting or session",
+        "example": "Equipment handover training"
+      },
+      {
+        "key": "process",
+        "label": "Process or workflow",
+        "example": "Incoming inspection"
+      },
+      {
+        "key": "audience",
+        "label": "Intended users or attendees",
+        "example": "Shift supervisors"
+      }
+    ],
+    "model": "Follow-up",
+    "keywords": [
+      "training impact",
+      "feedback",
+      "learning"
+    ]
+  },
+  {
+    "id": "gb-nudge",
+    "pack": "General business",
+    "topic": "Follow-up",
+    "title": "Follow up on a pending action",
+    "subject": "Follow-up on {{reference}}",
+    "body": "I am following up on {{reference}}. The outstanding action is to {{action}}.\n\nCould you confirm the current status and who will take the next step? If the request has already been completed, please share the completion reference.",
+    "subjectAr": "متابعة الإجراء المعلق للمرجع {{reference}}",
+    "bodyAr": "أتابع معكم المرجع {{reference}}. الإجراء المعلّق هو {{action}}.\n\nهل يمكن تأكيد الوضع الحالي وتحديد من سيتولى الخطوة التالية؟ إذا كان الطلب قد اكتمل، يرجى مشاركة مرجع الإتمام.",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "action",
+        "label": "Requested next action",
+        "example": "Confirm the nominated receiving contact"
+      }
+    ],
+    "model": "Follow-up",
+    "keywords": [
+      "general",
+      "reminder",
+      "action"
+    ]
+  },
+  {
+    "id": "gb-schedule",
+    "pack": "General business",
+    "topic": "Scheduling",
+    "title": "Schedule a focused conversation",
+    "subject": "Meeting request about {{scope}}",
+    "body": "Would {{slot}} suit you for a conversation about {{scope}}? The decision we need to discuss is {{detail}}.\n\nIf another time works better, please suggest a window and confirm the time zone.",
+    "subjectAr": "طلب اجتماع بشأن {{scope}}",
+    "bodyAr": "هل يناسبكم موعد {{slot}} لمناقشة {{scope}}؟ القرار الذي نحتاج إلى مناقشته يتعلق بـ {{detail}}.\n\nإذا كنتم تفضلون وقتاً آخر، يرجى اقتراح موعد وتأكيد المنطقة الزمنية.",
+    "fields": [
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      },
+      {
+        "key": "slot",
+        "label": "Proposed time and time zone",
+        "example": "Tuesday, 10:00–10:30, Riyadh time"
+      },
+      {
+        "key": "detail",
+        "label": "Specific detail",
+        "example": "Clear opening at the goods entrance"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "meeting",
+      "appointment",
+      "scheduling"
+    ]
+  },
+  {
+    "id": "gb-choices",
+    "pack": "General business",
+    "topic": "Decision",
+    "title": "Request a decision between options",
+    "subject": "Decision needed for {{project}}",
+    "body": "For {{project}}, the options currently available are {{options}}. The deciding factor to confirm is {{detail}}.\n\nPlease tell us which option you prefer, or identify the additional information you need before choosing.",
+    "subjectAr": "طلب قرار بشأن {{project}}",
+    "bodyAr": "الخيارات المتاحة حالياً لمشروع {{project}} هي {{options}}. والعامل الذي يحتاج إلى حسم هو {{detail}}.\n\nنرجو تحديد الخيار المفضل أو المعلومات الإضافية التي تحتاجون إليها لاتخاذ القرار.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name",
+        "example": "Central kitchen fit-out"
+      },
+      {
+        "key": "options",
+        "label": "Options under consideration",
+        "example": "A single delivery or two collections"
+      },
+      {
+        "key": "detail",
+        "label": "Specific detail",
+        "example": "Clear opening at the goods entrance"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "decision",
+      "options",
+      "cross-industry"
+    ]
+  },
+  {
+    "id": "gb-docs",
+    "pack": "General business",
+    "topic": "Document request",
+    "title": "Request a missing document",
+    "subject": "Request for {{document}} under {{reference}}",
+    "body": "Could you provide {{document}} for {{reference}}? The reason for the request is as follows: {{reason}}.\n\nPlease confirm the applicable revision and let us know if a colleague is responsible for issuing the document.",
+    "subjectAr": "طلب {{document}} للمرجع {{reference}}",
+    "bodyAr": "هل يمكن تزويدنا بالمستند {{document}} للمرجع {{reference}}؟ سبب الحاجة إليه هو {{reason}}.\n\nيرجى تأكيد الإصدار المعني وإفادتنا إن كان أحد زملائكم مسؤولاً عن إصداره.",
+    "fields": [
+      {
+        "key": "document",
+        "label": "Document name or reference",
+        "example": "Packing list PL-104"
+      },
+      {
+        "key": "reference",
+        "label": "Order, case or request reference",
+        "example": "REF-104"
+      },
+      {
+        "key": "reason",
+        "label": "Reason or dependency",
+        "example": "To coordinate the site installation"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "documentation",
+      "records",
+      "request"
+    ]
+  },
+  {
+    "id": "gb-proposal",
+    "pack": "General business",
+    "topic": "Proposal",
+    "title": "Propose a short working trial",
+    "subject": "Proposed trial for {{scope}}",
+    "body": "Would you consider a limited trial of {{scope}} during {{period}}? We suggest assessing the result using {{metric}}.\n\nIf this is of interest, please identify a participant and a suitable time to agree the scope and review criteria before any work begins.",
+    "subjectAr": "اقتراح تجربة محدودة لنطاق {{scope}}",
+    "bodyAr": "هل تدرسون إجراء تجربة محدودة لنطاق {{scope}} خلال {{period}}؟ نقترح تقييم النتيجة باستخدام {{metric}}.\n\nإذا كان المقترح مناسباً، نرجو تسمية أحد المشاركين واقتراح موعد للاتفاق على النطاق ومعايير التقييم قبل بدء العمل.",
+    "fields": [
+      {
+        "key": "scope",
+        "label": "Scope or work package",
+        "example": "Supply and fitting of the service counter"
+      },
+      {
+        "key": "period",
+        "label": "Period or window",
+        "example": "Second week of May"
+      },
+      {
+        "key": "metric",
+        "label": "Measure or target",
+        "example": "Response time for service enquiries"
+      }
+    ],
+    "model": "Proposal",
+    "keywords": [
+      "pilot",
+      "trial",
+      "proposal"
+    ]
+  },
+  {
+    "id": "etx-remittance-breakdown",
+    "pack": "Finance and billing",
+    "topic": "Payment allocation",
+    "title": "Send the allocation for a supplier payment",
+    "model": "Handover and acknowledgment",
+    "subject": "Payment {{transfer}} covers {{invoices}}",
+    "body": "We transferred {{amount}} on {{date}} under reference {{transfer}}. Please allocate it as follows: {{invoices}}.\n\nPlease confirm the amounts posted against each invoice and flag any balance left unapplied.",
+    "subjectAr": "توزيع الدفعة {{transfer}} على الفواتير {{invoices}}",
+    "bodyAr": "حوّلنا مبلغ {{amount}} بتاريخ {{date}} بالمرجع {{transfer}}. نرجو توزيع الدفعة على الفواتير وفق التفصيل التالي: {{invoices}}.\n\nيرجى تأكيد المبلغ المقيّد لكل فاتورة وإبلاغنا بأي رصيد لم يُوزّع.",
+    "fields": [
+      {
+        "key": "transfer",
+        "label": "Transfer reference",
+        "example": "TR-204"
+      },
+      {
+        "key": "invoices",
+        "label": "Invoice numbers and amount allocated to each",
+        "example": "INV-17: SAR 1,000 / INV-18: SAR 500"
+      },
+      {
+        "key": "amount",
+        "label": "Amount and currency",
+        "example": "SAR 1,500"
+      },
+      {
+        "key": "date",
+        "label": "Relevant date",
+        "example": "8 March"
+      }
+    ]
+  },
+  {
+    "id": "etx-unmatched-transfer",
+    "pack": "Finance and billing",
+    "topic": "Payment allocation",
+    "title": "Identify a transfer with no invoice reference",
+    "model": "Request and action",
+    "subject": "Which invoices does transfer {{transfer}} cover?",
+    "body": "We received {{amount}} on {{date}} under reference {{transfer}}. The payment details do not identify the invoices.\n\nCould you send the invoice numbers and the amount to apply to each? A remittance advice with those details is sufficient.",
+    "subjectAr": "تحديد الفواتير المرتبطة بالحوالة {{transfer}}",
+    "bodyAr": "وصلنا مبلغ {{amount}} بتاريخ {{date}} بالمرجع {{transfer}}، ولم تتضمن بيانات الحوالة أرقام الفواتير.\n\nنرجو إرسال أرقام الفواتير والمبلغ المخصص لكل منها. يكفينا إشعار تحويل يتضمن هذه التفاصيل.",
+    "fields": [
+      {
+        "key": "transfer",
+        "label": "Transfer reference",
+        "example": "TR-204"
+      },
+      {
+        "key": "amount",
+        "label": "Amount and currency",
+        "example": "SAR 1,500"
+      },
+      {
+        "key": "date",
+        "label": "Relevant date",
+        "example": "8 March"
+      }
+    ]
+  },
+  {
+    "id": "etx-short-payment",
+    "pack": "Finance and billing",
+    "topic": "Payment reconciliation",
+    "title": "Clarify a deduction from an invoice payment",
+    "model": "Request and action",
+    "subject": "Clarification on the difference for {{invoice}}",
+    "body": "We matched a payment of {{paid}} to invoice {{invoice}}. The amount due was {{billed}}, leaving a difference of {{difference}}.\n\nPlease confirm what the difference relates to and send any deduction reference so we can reconcile the invoice.",
+    "subjectAr": "استفسار عن فرق السداد في الفاتورة {{invoice}}",
+    "bodyAr": "طابقنا دفعة بقيمة {{paid}} مع الفاتورة {{invoice}}. كان المبلغ المستحق {{billed}}، والفرق بين المبلغين {{difference}}.\n\nنرجو توضيح سبب الفرق وإرسال مرجع أي استقطاع حتى نتمكن من تسوية الفاتورة.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-17"
+      },
+      {
+        "key": "paid",
+        "label": "Amount paid",
+        "example": "SAR 900"
+      },
+      {
+        "key": "billed",
+        "label": "Invoiced amount due",
+        "example": "SAR 1,000"
+      },
+      {
+        "key": "difference",
+        "label": "Difference and currency",
+        "example": "SAR 100"
+      }
+    ]
+  },
+  {
+    "id": "etx-apply-credit",
+    "pack": "Finance and billing",
+    "topic": "Payment allocation",
+    "title": "Confirm which invoice should receive an account credit",
+    "model": "Options and decision",
+    "subject": "Allocation of credit {{credit}}",
+    "body": "Credit {{credit}} for {{amount}} remains available on your account. We propose applying it to {{invoice}}.\n\nPlease confirm that allocation or name the invoice you would prefer us to review.",
+    "subjectAr": "تحديد الفاتورة المقابلة للرصيد الدائن {{credit}}",
+    "bodyAr": "لا يزال في حسابكم رصيد دائن بقيمة {{amount}} بالمرجع {{credit}}. نقترح استخدامه لتسوية الفاتورة {{invoice}}.\n\nنرجو تأكيد التوزيع المقترح أو تحديد فاتورة أخرى لمراجعتها.",
+    "fields": [
+      {
+        "key": "credit",
+        "label": "Credit reference",
+        "example": "CN-12"
+      },
+      {
+        "key": "amount",
+        "label": "Amount and currency",
+        "example": "SAR 1,500"
+      },
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-17"
+      }
+    ]
+  },
+  {
+    "id": "etx-reminder-withdrawn",
+    "pack": "Finance and billing",
+    "topic": "Payment reconciliation",
+    "title": "Withdraw a reminder after locating payment",
+    "model": "Issue and resolution",
+    "subject": "Correction to our reminder for {{invoice}}",
+    "body": "We have matched your payment dated {{date}} to {{invoice}}. Please disregard the reminder we sent on {{reminder_date}}.\n\nWe apologise for the unnecessary follow-up. If you need the updated statement for your records, please let me know.",
+    "subjectAr": "تصحيح تذكير السداد للفاتورة {{invoice}}",
+    "bodyAr": "طابقنا دفعتكم المؤرخة في {{date}} مع الفاتورة {{invoice}}. يرجى تجاهل التذكير الذي أرسلناه في {{reminder_date}}.\n\nنعتذر عن المتابعة غير اللازمة، ويسعدنا تزويدكم بكشف الحساب المحدّث عند الطلب.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-17"
+      },
+      {
+        "key": "date",
+        "label": "Date of matched payment",
+        "example": "8 March"
+      },
+      {
+        "key": "reminder_date",
+        "label": "Date of reminder",
+        "example": "9 March"
+      }
+    ]
+  },
+  {
+    "id": "etx-double-transfer",
+    "pack": "Finance and billing",
+    "topic": "Payment reconciliation",
+    "title": "Verify two payments against the same invoice",
+    "model": "Request and action",
+    "subject": "Two transfer references for invoice {{invoice}}",
+    "body": "Our records show two transfers against invoice {{invoice}}: {{transfers}}. The potential overpayment is {{amount}}.\n\nPlease confirm whether both transfers were intended for this invoice. Once we reconcile the references, we can agree how to handle any remaining balance.",
+    "subjectAr": "التحقق من حوالتين مرتبطتين بالفاتورة {{invoice}}",
+    "bodyAr": "تظهر في سجلاتنا حوالتان مرتبطتان بالفاتورة {{invoice}} بالمرجعين {{transfers}}. وتبلغ الزيادة المحتملة {{amount}}.\n\nنرجو تأكيد ما إذا كانت الحوالتان مخصصتين لهذه الفاتورة. بعد مطابقة المراجع يمكننا الاتفاق على معالجة أي رصيد متبقٍ.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-17"
+      },
+      {
+        "key": "transfers",
+        "label": "Both transfer references",
+        "example": "TR-204 and TR-209"
+      },
+      {
+        "key": "amount",
+        "label": "Amount and currency",
+        "example": "SAR 1,500"
+      }
+    ]
+  },
+  {
+    "id": "etx-statement-close",
+    "pack": "Finance and billing",
+    "topic": "Account reconciliation",
+    "title": "Reconcile the closing balance for a reporting period",
+    "model": "Request and action",
+    "subject": "Account reconciliation for {{period}}",
+    "body": "Our ledger shows a closing balance of {{balance}} as of {{date}} for {{account}}. We are reconciling the account for {{period}}.\n\nPlease confirm your closing balance on the same date. If it differs, send the unmatched invoice, credit or payment entries with their references.",
+    "subjectAr": "مطابقة الرصيد الختامي عن فترة {{period}}",
+    "bodyAr": "يظهر في سجلاتنا رصيد ختامي قدره {{balance}} لحساب {{account}} بتاريخ {{date}}. نعمل على مطابقة الحساب عن فترة {{period}}.\n\nنرجو تأكيد الرصيد لديكم في التاريخ نفسه. وفي حال وجود فرق، يرجى بيان الفواتير أو الإشعارات الدائنة أو الدفعات غير المطابقة مع مراجعها.",
+    "fields": [
+      {
+        "key": "period",
+        "label": "Period covered",
+        "example": "1–31 March"
+      },
+      {
+        "key": "balance",
+        "label": "Balance and currency",
+        "example": "SAR 1,500"
+      },
+      {
+        "key": "date",
+        "label": "Relevant date",
+        "example": "8 March"
+      },
+      {
+        "key": "account",
+        "label": "Account name or reference",
+        "example": "AC-21"
+      }
+    ]
+  },
+  {
+    "id": "etx-plan-offer",
+    "pack": "Finance and billing",
+    "topic": "Payment arrangements",
+    "title": "Propose a dated installment schedule",
+    "model": "Proposal",
+    "subject": "Proposed payment schedule for {{invoice}}",
+    "body": "We propose settling the outstanding {{balance}} on {{invoice}} in the following installments: {{schedule}}.\n\nPlease review each amount and date, and confirm in writing whether you accept the schedule or need an adjustment.",
+    "subjectAr": "جدول سداد مقترح للفاتورة {{invoice}}",
+    "bodyAr": "نقترح سداد الرصيد القائم البالغ {{balance}} للفاتورة {{invoice}} على الدفعات التالية: {{schedule}}.\n\nنرجو مراجعة مبلغ وتاريخ كل دفعة وتأكيد موافقتكم خطياً أو تحديد التعديل المطلوب.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-17"
+      },
+      {
+        "key": "balance",
+        "label": "Balance and currency",
+        "example": "SAR 1,500"
+      },
+      {
+        "key": "schedule",
+        "label": "Dates and amounts of proposed installments",
+        "example": "15 April: SAR 750 / 15 May: SAR 750"
+      }
+    ]
+  },
+  {
+    "id": "etx-installment-posted",
+    "pack": "Finance and billing",
+    "topic": "Payment arrangements",
+    "title": "Acknowledge an installment and identify the next one",
+    "model": "Handover and acknowledgment",
+    "subject": "Payment posted against {{arrangement}}",
+    "body": "We posted your payment of {{paid}} to {{arrangement}} on {{date}}. The remaining balance is {{balance}}.\n\nThe next agreed installment is {{next_payment}}. Please let us know if your transfer reference or balance differs from ours.",
+    "subjectAr": "تقييد دفعة ضمن اتفاق السداد {{arrangement}}",
+    "bodyAr": "قيّدنا دفعتكم البالغة {{paid}} ضمن اتفاق السداد {{arrangement}} بتاريخ {{date}}. ويبلغ الرصيد المتبقي {{balance}}.\n\nالدفعة التالية وفق الاتفاق هي {{next_payment}}. يرجى إبلاغنا إذا اختلف مرجع الحوالة أو الرصيد عن سجلاتكم.",
+    "fields": [
+      {
+        "key": "arrangement",
+        "label": "Payment agreement reference",
+        "example": "PA-08"
+      },
+      {
+        "key": "paid",
+        "label": "Amount paid",
+        "example": "SAR 900"
+      },
+      {
+        "key": "date",
+        "label": "Relevant date",
+        "example": "8 March"
+      },
+      {
+        "key": "balance",
+        "label": "Balance and currency",
+        "example": "SAR 1,500"
+      },
+      {
+        "key": "next_payment",
+        "label": "Next installment and due date",
+        "example": "SAR 750 on 15 April"
+      }
+    ]
+  },
+  {
+    "id": "etx-revised-payment-date",
+    "pack": "Finance and billing",
+    "topic": "Payment arrangements",
+    "title": "Follow up on a missed promised payment date",
+    "model": "Follow-up",
+    "subject": "Updated payment date for {{invoice}}",
+    "body": "We were expecting the payment for {{invoice}} on {{date}}. As of {{checked_at}}, we have not matched it to the account.\n\nIf the transfer has been made, please send its reference. Otherwise, what date should we record for the next payment?",
+    "subjectAr": "تحديث موعد سداد الفاتورة {{invoice}}",
+    "bodyAr": "كان موعد السداد المتفق عليه للفاتورة {{invoice}} هو {{date}}. وحتى {{checked_at}} لم نتمكن من مطابقة دفعة مع الحساب.\n\nإذا تم التحويل، نرجو إرسال مرجعه. وإذا كان السداد قيد الإجراء، فما التاريخ الذي يمكننا تسجيله للدفعة القادمة؟",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-17"
+      },
+      {
+        "key": "date",
+        "label": "Relevant date",
+        "example": "8 March"
+      },
+      {
+        "key": "checked_at",
+        "label": "Date records were checked",
+        "example": "11 March"
+      }
+    ]
+  },
+  {
+    "id": "etx-undisputed-items",
+    "pack": "Finance and billing",
+    "topic": "Invoice disputes",
+    "title": "Separate disputed lines from the undisputed balance",
+    "model": "Request and action",
+    "subject": "Open and disputed lines on {{invoice}}",
+    "body": "We recorded your query about {{lines}} on invoice {{invoice}}. The amount under review is {{disputed}}, and our records show {{undisputed}} against the other lines.\n\nPlease check that split and confirm the payment status of the other lines while we review your query.",
+    "subjectAr": "فصل البنود محل الاعتراض في الفاتورة {{invoice}}",
+    "bodyAr": "سجّلنا استفساركم عن {{lines}} في الفاتورة {{invoice}}. المبلغ قيد المراجعة هو {{disputed}}، ويظهر في سجلاتنا مبلغ {{undisputed}} مقابل البنود الأخرى.\n\nنرجو مراجعة توزيع المبلغين وتأكيد حالة سداد البنود الأخرى لحين انتهاء المراجعة.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Invoice number",
+        "example": "INV-17"
+      },
+      {
+        "key": "lines",
+        "label": "Disputed line references",
+        "example": "Lines 3 and 4"
+      },
+      {
+        "key": "disputed",
+        "label": "Disputed amount",
+        "example": "SAR 250"
+      },
+      {
+        "key": "undisputed",
+        "label": "Undisputed amount",
+        "example": "SAR 750"
+      }
+    ]
+  },
+  {
+    "id": "etx-credit-limit-review",
+    "pack": "Finance and billing",
+    "topic": "Credit review",
+    "title": "Request an internal decision on a temporary credit limit",
+    "model": "Options and decision",
+    "subject": "Temporary credit limit review for {{account}}",
+    "body": "The current limit for {{account}} is {{limit}}. Fulfilling {{order}} would bring the projected exposure to {{exposure}}. The requested exception would run until {{date}}.\n\nPlease confirm whether you approve a temporary limit, need more information or want a revised payment arrangement. We will record your decision against the order.",
+    "subjectAr": "مراجعة مؤقتة للحد الائتماني لحساب {{account}}",
+    "bodyAr": "الحد الائتماني الحالي لحساب {{account}} هو {{limit}}. سيرتفع إجمالي التعرض الائتماني المتوقع إلى {{exposure}} عند تنفيذ الطلب {{order}}. وينتهي الاستثناء المطلوب بتاريخ {{date}}.\n\nنرجو تحديد قراركم بشأن رفع الحد مؤقتاً، أو طلب معلومات إضافية، أو تعديل ترتيب السداد. سنوثّق القرار في سجل الطلب.",
+    "fields": [
+      {
+        "key": "account",
+        "label": "Account name or reference",
+        "example": "AC-21"
+      },
+      {
+        "key": "limit",
+        "label": "Current credit limit",
+        "example": "SAR 10,000"
+      },
+      {
+        "key": "order",
+        "label": "Order reference",
+        "example": "PO-212"
+      },
+      {
+        "key": "exposure",
+        "label": "Projected balance at risk",
+        "example": "SAR 12,500"
+      },
+      {
+        "key": "date",
+        "label": "Requested exception end date",
+        "example": "8 March"
+      }
+    ]
+  },
+  {
+    "id": "etx-trade-show-demo",
+    "pack": "Sales and accounts",
+    "topic": "Exhibitions",
+    "title": "Book a model demonstration at an exhibition stand",
+    "model": "Options and decision",
+    "subject": "Choose a demo time for {{product}} at {{event}}",
+    "body": "We can demonstrate {{product}} at stand {{stand}} during {{event}}. The available appointments are {{slots}}.\n\nWhich slot works for you, and what would you like us to demonstrate on the unit?",
+    "subjectAr": "اختيار موعد لعرض {{product}} في {{event}}",
+    "bodyAr": "يمكننا تقديم عرض عملي لـ{{product}} في جناح {{stand}} خلال {{event}}. المواعيد المتاحة هي {{slots}}.\n\nأي موعد يناسبكم؟ وما الوظيفة التي تودون تجربتها على الجهاز؟",
+    "fields": [
+      {
+        "key": "product",
+        "label": "Product or model",
+        "example": "Two-group display machine"
+      },
+      {
+        "key": "event",
+        "label": "Exhibition name",
+        "example": "Regional equipment showcase"
+      },
+      {
+        "key": "stand",
+        "label": "Stand number",
+        "example": "B12"
+      },
+      {
+        "key": "slots",
+        "label": "Available times with time zone",
+        "example": "10:00 or 14:00 Riyadh time on 8 March"
+      }
+    ]
+  },
+  {
+    "id": "etx-trade-show-follow-through",
+    "pack": "Sales and accounts",
+    "topic": "Exhibitions",
+    "title": "Send the item promised during a stand visit",
+    "model": "Follow-up",
+    "subject": "Following up on {{topic}} at {{event}}",
+    "body": "At {{event}}, you asked about {{topic}}. Here is the material we discussed: {{resource}}.\n\nTo work out whether it fits your application, could you confirm {{question}}?",
+    "subjectAr": "متابعة استفساركم عن {{topic}} في {{event}}",
+    "bodyAr": "استفسرتم خلال {{event}} عن {{topic}}. تجدون هنا المادة التي تحدثنا عنها: {{resource}}.\n\nحتى نتحقق من ملاءمة الحل لاستخدامكم، نرجو توضيح النقطة التالية: {{question}}",
+    "fields": [
+      {
+        "key": "topic",
+        "label": "Topic discussed",
+        "example": "Service access beneath the counter"
+      },
+      {
+        "key": "event",
+        "label": "Exhibition name",
+        "example": "Regional equipment showcase"
+      },
+      {
+        "key": "resource",
+        "label": "Material title and access details",
+        "example": "Service-clearance drawing, revision 2"
+      },
+      {
+        "key": "question",
+        "label": "Specific point to clarify",
+        "example": "the clear width of the access panel"
+      }
+    ]
+  },
+  {
+    "id": "etx-event-equipment-loan",
+    "pack": "Sales and accounts",
+    "topic": "Exhibitions",
+    "title": "Arrange return of a loaned display unit",
+    "model": "Handover and acknowledgment",
+    "subject": "Return arrangements for display unit {{asset}}",
+    "body": "The display loan for {{asset}} at {{event}} ends on {{date}}. The agreed return point is {{return_point}}.\n\nPlease confirm the handover time and the name of the person returning the unit, and flag any damage or missing accessories before collection.",
+    "subjectAr": "تنسيق إعادة وحدة العرض {{asset}}",
+    "bodyAr": "تنتهي إعارة وحدة العرض {{asset}} لمعرض {{event}} بتاريخ {{date}}. ونقطة الإعادة المتفق عليها هي {{return_point}}.\n\nنرجو تأكيد موعد التسليم واسم الشخص الذي سيسلّم الوحدة، وإبلاغنا قبل الاستلام بأي تلف أو نقص في الملحقات.",
+    "fields": [
+      {
+        "key": "asset",
+        "label": "Item and asset tag",
+        "example": "Demo unit, asset D-04"
+      },
+      {
+        "key": "event",
+        "label": "Exhibition name",
+        "example": "Regional equipment showcase"
+      },
+      {
+        "key": "date",
+        "label": "Loan end date",
+        "example": "8 March"
+      },
+      {
+        "key": "return_point",
+        "label": "Agreed return point",
+        "example": "Service desk, hall B"
+      }
+    ]
+  },
+  {
+    "id": "etx-quote-permission",
+    "pack": "Sales and accounts",
+    "topic": "Testimonials",
+    "title": "Ask permission to publish a specific customer quote",
+    "model": "Request and action",
+    "subject": "Permission to use your feedback about {{project}}",
+    "body": "May we publish the following comment about {{project}}: “{{excerpt}}”? We would credit {{attribution}} and use the comment on {{channels}}.\n\nPlease confirm that wording, attribution and intended use, or tell us what you would change. We will wait for your written approval before publishing.",
+    "subjectAr": "طلب إذن بنشر تعليقكم حول {{project}}",
+    "bodyAr": "نود نشر التعليق التالي حول {{project}}: «{{excerpt}}»، على أن يُنسب إلى {{attribution}} ويُنشر عبر {{channels}}.\n\nنرجو تأكيد موافقتكم على النص ونسبته وقنوات نشره، أو إرسال تعديلاتكم. سننتظر موافقتكم الخطية قبل النشر.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name or reference",
+        "example": "Design package P-18"
+      },
+      {
+        "key": "excerpt",
+        "label": "Exact quotation for permission",
+        "example": "The revised layout reduced our pickup queue."
+      },
+      {
+        "key": "attribution",
+        "label": "Approved name or role for the credit",
+        "example": "Operations manager, pilot branch"
+      },
+      {
+        "key": "channels",
+        "label": "Intended publication channels",
+        "example": "Project case study on our website"
+      }
+    ]
+  },
+  {
+    "id": "etx-case-fact-check",
+    "pack": "Sales and accounts",
+    "topic": "Case studies",
+    "title": "Verify a project result before preparing a case study",
+    "model": "Request and action",
+    "subject": "Fact check for the {{project}} case study",
+    "body": "We are checking a draft account of {{project}}. It currently describes the outcome as follows: {{result}}. The period covered is {{period}}.\n\nCould you confirm the figure, the period and how the result was measured, or send a correction? We will send the final text separately for publication approval.",
+    "subjectAr": "التحقق من نتيجة مشروع {{project}} لدراسة الحالة",
+    "bodyAr": "نراجع مسودة دراسة حالة لمشروع {{project}}. وتعرض المسودة النتيجة التالية: {{result}}، عن الفترة {{period}}.\n\nهل يمكنكم تأكيد الرقم والفترة وطريقة القياس أو إرسال التصحيح المناسب؟ سنرسل النص النهائي بشكل منفصل لاعتماده قبل النشر.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name or reference",
+        "example": "Design package P-18"
+      },
+      {
+        "key": "result",
+        "label": "Result and units to verify",
+        "example": "A 12% reduction in median collection time"
+      },
+      {
+        "key": "period",
+        "label": "Period covered",
+        "example": "1–31 March"
+      }
+    ]
+  },
+  {
+    "id": "etx-stand-load-in",
+    "pack": "Procurement and logistics",
+    "topic": "Exhibitions",
+    "title": "Confirm access and handling for an exhibition delivery",
+    "model": "Request and action",
+    "subject": "Exhibitor loading access for {{stand}}",
+    "body": "We plan to deliver {{asset}} to stand {{stand}} for {{event}}. The packed dimensions and weight are {{load}}.\n\nPlease confirm our unloading slot, access gate and onsite contact, and advise whether a handling contractor must be booked in advance.",
+    "subjectAr": "تنسيق دخول الشحنة إلى جناح {{stand}}",
+    "bodyAr": "نخطط لتوصيل {{asset}} إلى جناح {{stand}} في {{event}}. أبعاد الشحنة بعد التغليف ووزنها هي {{load}}.\n\nنرجو تأكيد وقت التفريغ وبوابة الدخول وبيانات منسق الموقع، وإفادتنا إن كان يلزم حجز متعهد مناولة مسبقاً.",
+    "fields": [
+      {
+        "key": "stand",
+        "label": "Stand number",
+        "example": "B12"
+      },
+      {
+        "key": "asset",
+        "label": "Item and asset tag",
+        "example": "Demo unit, asset D-04"
+      },
+      {
+        "key": "event",
+        "label": "Exhibition name",
+        "example": "Regional equipment showcase"
+      },
+      {
+        "key": "load",
+        "label": "Packed dimensions and gross weight",
+        "example": "900 × 750 × 850 mm, 110 kg"
+      }
+    ]
+  },
+  {
+    "id": "etx-away-routing",
+    "pack": "People and administration",
+    "topic": "Availability",
+    "title": "Set an out-of-office reply with an urgent contact",
+    "model": "Status update",
+    "subject": "Out of office until {{return_date}}",
+    "body": "I am away from the office and will resume replies on {{return_date}}.\n\nFor urgent matters concerning {{coverage}}, please contact {{delegate}} and include your project or order reference. I will follow up on other messages after I return.",
+    "subjectAr": "خارج المكتب حتى {{return_date}}",
+    "bodyAr": "أنا خارج المكتب حالياً، وسأستأنف الرد على الرسائل اعتباراً من {{return_date}}.\n\nللمواضيع العاجلة المتعلقة بـ{{coverage}}، يرجى التواصل مع {{delegate}} وذكر مرجع المشروع أو الطلب. سأتابع الرسائل الأخرى بعد عودتي.",
+    "fields": [
+      {
+        "key": "return_date",
+        "label": "Date replies resume",
+        "example": "14 March"
+      },
+      {
+        "key": "coverage",
+        "label": "Urgent topics covered",
+        "example": "Dispatch and site deliveries"
+      },
+      {
+        "key": "delegate",
+        "label": "Urgent contact name and contact details",
+        "example": "Duty coordinator, dispatch@example.com"
+      }
+    ]
+  },
+  {
+    "id": "etx-progress-digest",
+    "pack": "Service and operations",
+    "topic": "Project status",
+    "title": "Send a multi-item progress digest with one decision",
+    "model": "Status update",
+    "subject": "{{project}} progress through {{date}}",
+    "body": "As of {{date}}, we have completed {{completed}} for {{project}}. The next scheduled work is {{next_work}}.\n\nOne item needs your decision: {{decision}}. Please reply by {{reply_by}} so we can update the schedule.",
+    "subjectAr": "ملخص تقدم مشروع {{project}} حتى {{date}}",
+    "bodyAr": "أنجزنا حتى {{date}} الأعمال التالية لمشروع {{project}}: {{completed}}. والأعمال المقررة تالياً هي {{next_work}}.\n\nنحتاج إلى قراركم بشأن {{decision}}. نرجو الرد بحلول {{reply_by}} حتى نتمكن من تحديث الجدول.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name or reference",
+        "example": "Design package P-18"
+      },
+      {
+        "key": "date",
+        "label": "Relevant date",
+        "example": "8 March"
+      },
+      {
+        "key": "completed",
+        "label": "Work completed",
+        "example": "Survey and base drawing review"
+      },
+      {
+        "key": "next_work",
+        "label": "Next scheduled work",
+        "example": "Equipment layout coordination"
+      },
+      {
+        "key": "decision",
+        "label": "Decision requested",
+        "example": "Choice of access-panel location"
+      },
+      {
+        "key": "reply_by",
+        "label": "Reply deadline with time zone",
+        "example": "11 March, 15:00 Riyadh time"
+      }
+    ]
+  },
+  {
+    "id": "etx-leave-handover-external",
+    "pack": "People and administration",
+    "topic": "Availability",
+    "title": "Introduce a temporary account contact",
+    "model": "Handover and acknowledgment",
+    "subject": "Contact for {{project}} during {{period}}",
+    "body": "During {{period}}, {{delegate}} will cover {{project}} and can be reached at {{contact}}. The current open item is {{open_item}}.\n\nPlease include the project reference in any updates so my colleague can follow the same thread.",
+    "subjectAr": "جهة التواصل لمشروع {{project}} خلال {{period}}",
+    "bodyAr": "سيتابع {{delegate}} مشروع {{project}} خلال {{period}}. ويمكن التواصل معه عبر {{contact}}. البند المفتوح حالياً هو {{open_item}}.\n\nنرجو تضمين مرجع المشروع في أي مستجدات لتسهيل المتابعة ضمن المراسلات نفسها.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name or reference",
+        "example": "Design package P-18"
+      },
+      {
+        "key": "period",
+        "label": "Period covered",
+        "example": "1–31 March"
+      },
+      {
+        "key": "delegate",
+        "label": "Covering contact",
+        "example": "Project duty coordinator"
+      },
+      {
+        "key": "contact",
+        "label": "Contact channel",
+        "example": "projectdesk@example.com"
+      },
+      {
+        "key": "open_item",
+        "label": "Current outstanding item",
+        "example": "Approval of the revised parts list"
+      }
+    ]
+  },
+  {
+    "id": "etx-investigation-checkpoint",
+    "pack": "Service and operations",
+    "topic": "Incident updates",
+    "title": "Give a timed update while a cause is unconfirmed",
+    "model": "Status update",
+    "subject": "Investigation update for {{ticket}}",
+    "body": "The latest confirmed observation on {{ticket}} is {{observation}}. We are now checking {{check}}. The cause is still under investigation.\n\nWe will update you by {{next_update}}, even if the investigation is still open. Please add any change you observe to this thread.",
+    "subjectAr": "تحديث أعمال التحقق للبلاغ {{ticket}}",
+    "bodyAr": "آخر ملاحظة مؤكدة في البلاغ {{ticket}} هي {{observation}}. نتحقق الآن من {{check}}، ولا يزال السبب قيد البحث.\n\nسنوافيكم بتحديث بحلول {{next_update}} حتى لو استمر التحقق. نرجو إضافة أي تغيّر تلاحظونه إلى هذه المراسلة.",
+    "fields": [
+      {
+        "key": "ticket",
+        "label": "Ticket reference",
+        "example": "SR-42"
+      },
+      {
+        "key": "observation",
+        "label": "Confirmed observation",
+        "example": "Temperature changed during the logged period"
+      },
+      {
+        "key": "check",
+        "label": "Check in progress",
+        "example": "The readings from the secondary sensor"
+      },
+      {
+        "key": "next_update",
+        "label": "Next update date, time and zone",
+        "example": "9 March, 13:00 Riyadh time"
+      }
+    ]
+  },
+  {
+    "id": "etx-closures-dispatch",
+    "pack": "Procurement and logistics",
+    "topic": "Dispatch planning",
+    "title": "Announce a temporary warehouse collection closure",
+    "model": "Status update",
+    "subject": "Collection window at {{site}} before {{closure}}",
+    "body": "The collection desk at {{site}} will be closed during {{closure}}. The last available collection slot beforehand is {{last_slot}}, and collections resume {{resume}}.\n\nIf you have a vehicle booked during the closure, please send the booking reference and your preferred alternative slot.",
+    "subjectAr": "مواعيد الاستلام في {{site}} قبل الإغلاق {{closure}}",
+    "bodyAr": "سيغلق مكتب الاستلام في {{site}} خلال {{closure}}. آخر موعد متاح قبل الإغلاق هو {{last_slot}}، ويُستأنف الاستلام في {{resume}}.\n\nإذا كانت لديكم مركبة محجوزة خلال فترة الإغلاق، نرجو إرسال مرجع الحجز والموعد البديل المناسب لكم.",
+    "fields": [
+      {
+        "key": "site",
+        "label": "Site or warehouse",
+        "example": "Main dispatch warehouse"
+      },
+      {
+        "key": "closure",
+        "label": "Closure dates or window",
+        "example": "12–13 March"
+      },
+      {
+        "key": "last_slot",
+        "label": "Final available slot",
+        "example": "11 March at 14:00 local time"
+      },
+      {
+        "key": "resume",
+        "label": "First available slot after closure",
+        "example": "14 March at 09:00 local time"
+      }
+    ]
+  },
+  {
+    "id": "etx-issue-closed",
+    "pack": "Service and operations",
+    "topic": "Incident updates",
+    "title": "Confirm closure after the customer verifies a fix",
+    "model": "Recap and agreement",
+    "subject": "Closure record for {{ticket}}",
+    "body": "You confirmed on {{date}} that {{outcome}}. We have recorded {{action}} as the action taken and closed {{ticket}}.\n\nIf the issue returns, please quote this ticket reference and note when it recurred so the service team can connect the records.",
+    "subjectAr": "توثيق إغلاق البلاغ {{ticket}}",
+    "bodyAr": "أكدتم بتاريخ {{date}} النتيجة التالية: {{outcome}}. سجّلنا الإجراء المتخذ، وهو {{action}}، وأغلقنا البلاغ {{ticket}}.\n\nإذا تكررت المشكلة، يرجى ذكر مرجع البلاغ ووقت تكرارها حتى يتمكن فريق الخدمة من ربط السجلات.",
+    "fields": [
+      {
+        "key": "ticket",
+        "label": "Ticket reference",
+        "example": "SR-42"
+      },
+      {
+        "key": "date",
+        "label": "Relevant date",
+        "example": "8 March"
+      },
+      {
+        "key": "outcome",
+        "label": "Outcome verified by the customer",
+        "example": "The replacement operates at the agreed setting"
+      },
+      {
+        "key": "action",
+        "label": "Corrective action taken",
+        "example": "Replaced the damaged connector"
+      }
+    ]
+  },
+  {
+    "id": "etx-floor-trough-rfi",
+    "pack": "Stainless fabrication",
+    "topic": "Technical clarification",
+    "title": "Confirm a floor trough specification before quoting",
+    "model": "Request and action",
+    "subject": "Floor trough details for {{project}}",
+    "body": "To quote the floor trough for {{project}} at {{location}}, please confirm the stainless steel grade, overall length, clear width and depth, and the frame and grating type.\n\nPlease mark the drain outlet and strainer position on {{drawing}}, dimensioned from a fixed edge. Also confirm the outlet diameter and any floor-finish detail affecting the frame height.",
+    "subjectAr": "تأكيد مواصفات مجرى التصريف الأرضي لمشروع {{project}}",
+    "bodyAr": "لتسعير مجرى التصريف الأرضي لمشروع {{project}} في {{location}}، نرجو تأكيد درجة الستانلس ستيل والطول الكلي والعرض والعمق الصافيين ونوع الإطار وشبك التغطية.\n\nيرجى تحديد موقع فتحة الصرف والمصفاة على {{drawing}}، مع بيان المسافة من حافة ثابتة، وتأكيد قطر المخرج وتفاصيل تشطيب الأرضية التي تؤثر في ارتفاع الإطار.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name or reference",
+        "example": "Design package P-18"
+      },
+      {
+        "key": "location",
+        "label": "Installation area",
+        "example": "Kitchen wash-up area"
+      },
+      {
+        "key": "drawing",
+        "label": "Drawing number and revision",
+        "example": "GA-03, revision B"
+      }
+    ]
+  },
+  {
+    "id": "etx-project-decision-reminder",
+    "pack": "Service and operations",
+    "topic": "Decision tracking",
+    "title": "Request a decision before an option expires",
+    "model": "Options and decision",
+    "subject": "Decision needed on {{option}} for {{project}}",
+    "body": "The following option for {{project}} is available until {{expiry}}: {{option}}. The alternative currently under consideration is {{alternative}}.\n\nPlease confirm your preferred option or let us know if you need revised availability. We will record your instruction before issuing a booking request.",
+    "subjectAr": "قرار مطلوب بشأن {{option}} لمشروع {{project}}",
+    "bodyAr": "يتاح الخيار {{option}} لمشروع {{project}} حتى {{expiry}}. والبديل المطروح حالياً هو {{alternative}}.\n\nنرجو تحديد الخيار المفضل أو إبلاغنا بالحاجة إلى التحقق من توفر مواعيد بديلة. سنوثّق توجيهكم قبل تقديم طلب الحجز.",
+    "fields": [
+      {
+        "key": "option",
+        "label": "Option needing a decision",
+        "example": "Morning site inspection"
+      },
+      {
+        "key": "project",
+        "label": "Project name or reference",
+        "example": "Design package P-18"
+      },
+      {
+        "key": "expiry",
+        "label": "Expiry date and time zone",
+        "example": "10 March at 15:00 local time"
+      },
+      {
+        "key": "alternative",
+        "label": "Available alternative",
+        "example": "Afternoon appointment the following week"
+      }
+    ]
+  },
+  {
+    "id": "etx-nda-routing",
+    "pack": "People and administration",
+    "topic": "Agreement review",
+    "model": "Request and action",
+    "title": "Route a draft confidentiality agreement for review",
+    "subject": "Draft confidentiality agreement for {{project}}",
+    "body": "Before we exchange the material for {{project}}, please review the draft confidentiality agreement, {{revision}}. The information we expect to share is {{scope}}.\n\nPlease return your comments or confirm who should review the draft. We will coordinate any signature separately once the wording is agreed.",
+    "subjectAr": "مراجعة مسودة اتفاقية السرية لمشروع {{project}}",
+    "bodyAr": "قبل تبادل المواد المتعلقة بمشروع {{project}}، نرجو مراجعة مسودة اتفاقية السرية {{revision}}. والمعلومات المزمع مشاركتها هي {{scope}}.\n\nنرجو تزويدنا بملاحظاتكم أو تحديد الشخص المعني بمراجعة المسودة. سننسّق التوقيع بشكل منفصل بعد الاتفاق على الصياغة.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project name or reference",
+        "example": "Equipment concept P-18"
+      },
+      {
+        "key": "revision",
+        "label": "Document reference and revision",
+        "example": "NDA-07, revision A"
+      },
+      {
+        "key": "scope",
+        "label": "Scope of proposed information exchange",
+        "example": "Design drawings and preliminary equipment specifications"
+      }
+    ]
+  },
+  {
+    "id": "etx-minutes-correction",
+    "pack": "Service and operations",
+    "topic": "Meeting records",
+    "model": "Recap and agreement",
+    "title": "Circulate meeting actions for owner verification",
+    "subject": "Please verify the actions recorded for {{meeting}}",
+    "body": "Following {{meeting}} on {{date}}, I recorded the following actions with a responsible person and a due date for each:\n\n{{actions}}\n\nPlease check the entries against your understanding and reply by {{reply_by}} with any correction to an action, owner or date. I will circulate the updated record.",
+    "subjectAr": "مراجعة الإجراءات المسجلة في {{meeting}}",
+    "bodyAr": "عقب {{meeting}} بتاريخ {{date}}، سجّلت الإجراءات التالية وحددت المسؤول والموعد المستهدف لكل إجراء:\n\n{{actions}}\n\nنرجو مراجعة البنود وإرسال أي تصحيح للإجراء أو المسؤول أو الموعد بحلول {{reply_by}}. وسأشارك السجل المحدّث بعد المراجعة.",
+    "fields": [
+      {
+        "key": "meeting",
+        "label": "Meeting name or reference",
+        "example": "Site coordination meeting"
+      },
+      {
+        "key": "date",
+        "label": "Meeting date",
+        "example": "8 March"
+      },
+      {
+        "key": "actions",
+        "label": "Action, owner and due date for each item",
+        "example": "Check opening size | Site coordinator | 12 March"
+      },
+      {
+        "key": "reply_by",
+        "label": "Deadline for corrections",
+        "example": "10 March at 15:00 Riyadh time"
+      }
+    ]
+  },
+  {
+    "id": "etx-access-needs",
+    "pack": "People and administration",
+    "topic": "Event accessibility",
+    "model": "Request and action",
+    "title": "Invite participants to share event access requirements",
+    "subject": "Access arrangements for {{event}}",
+    "body": "We are preparing {{event}} at {{venue}} on {{date}}. If an arrangement such as step-free access, reserved seating or captions would help you take part, please contact {{contact}} privately by {{reply_by}}.\n\nYou only need to describe the arrangement you would like. The coordinator will confirm what can be arranged before the event.",
+    "subjectAr": "ترتيبات إتاحة المشاركة في {{event}}",
+    "bodyAr": "نستعد لإقامة {{event}} في {{venue}} بتاريخ {{date}}. إذا كنتم بحاجة إلى ترتيبات تيسّر مشاركتكم، مثل مسار دخول خالٍ من الدرج أو مقعد مخصص أو نص مكتوب يرافق العرض، فيرجى التواصل بشكل خاص مع {{contact}} بحلول {{reply_by}}.\n\nيكفي توضيح الترتيب المطلوب. وسيؤكد المنسق ما يمكن توفيره قبل الفعالية.",
+    "fields": [
+      {
+        "key": "event",
+        "label": "Event name",
+        "example": "Equipment orientation"
+      },
+      {
+        "key": "venue",
+        "label": "Venue or online platform",
+        "example": "Training centre, hall B"
+      },
+      {
+        "key": "date",
+        "label": "Event date",
+        "example": "18 March"
+      },
+      {
+        "key": "contact",
+        "label": "Private response contact",
+        "example": "events@example.com"
+      },
+      {
+        "key": "reply_by",
+        "label": "Requested response date",
+        "example": "12 March"
+      }
+    ]
+  }
+]
