@@ -105,6 +105,28 @@ dialog::backdrop{background:#17261e65}
 @media(max-width:670px){.shell{padding-inline:14px}.hero{padding:26px 0 18px;align-items:flex-start;flex-direction:column}.hero-actions{display:none}.layout{display:flex;flex-direction:column}.card{width:100%}.bar{min-height:60px;gap:5px}.identity-rule,.product{display:none}.topnav{gap:2px}.navbtn{padding:7px;font-size:13px}.topnav .icon{display:none}.wordmark{font-size:21px}.mark{width:26px;height:26px}.library-grid{grid-template-columns:1fr}.foot{margin-top:22px}.body-input{min-height:250px}}
 @media(max-width:400px){.pair,.library-tools{grid-template-columns:1fr}.panel{padding:14px}.template-card{padding:13px}.card-head h2{font-size:23px}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .12s,border-color .12s}}
+/* The drafting path keeps one editable task in view at a time. */
+.compose-workspace{display:grid;grid-template-columns:minmax(180px,245px) minmax(0,1fr);align-items:start;gap:clamp(18px,3vw,48px);max-width:1230px;margin-inline:auto}
+#compose>.hero{max-width:1230px;margin-inline:auto}.step-rail{position:sticky;top:16px}
+.compose-steps{display:grid;gap:5px}
+.compose-steps button{display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;border-color:transparent;background:transparent;text-align:left;padding:14px 12px;border-radius:8px}
+.compose-steps button[aria-current="step"]{border-color:#bbc7b7;background:var(--sage)}
+.compose-steps button:hover{background:#eaf0e4}
+.compose-steps strong,.compose-steps small{display:block}.compose-steps strong{font-size:15px}
+.compose-steps small{color:var(--soft);font-weight:400;font-size:12px;margin-top:4px;line-height:1.35;overflow-wrap:anywhere}
+.step-num{display:grid;place-items:center;border:1px solid #a6b4a2;border-radius:50%;font-size:12px;color:var(--green);width:25px;height:25px;flex:0 0 25px}
+.compose-steps button[aria-current="step"] .step-num{background:var(--green);border-color:var(--green);color:white}
+.stage-area{min-width:0}
+.quick-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick-choice{align-items:flex-start;flex-flow:column;justify-content:center;gap:4px;padding:12px 14px;min-height:68px;text-align:start}
+.quick-choice .smalltext{font-size:12px;font-weight:400}
+.own-row,.picker-end,.stage-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.own-row p{margin-top:3px}.picker-end{margin-top:12px}
+#choose-custom{background:#f0f5f3}
+#facts-stage .card-head p,#review-stage .card-head p{margin-top:4px}
+#choose-stage h2:focus,#facts-stage h2:focus,#review-stage h2:focus{outline:none}
+@media(max-width:730px){.compose-workspace{grid-template-columns:minmax(0,1fr);gap:14px}.step-rail{position:static}.compose-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.compose-steps button{padding:9px 6px;gap:6px;align-items:center}.compose-steps strong{font-size:12px}.compose-steps .step-num{width:20px;height:20px;flex-basis:20px}.compose-steps small{display:none}.bar{flex-wrap:wrap;row-gap:0;padding-block:8px}.topnav{flex-wrap:wrap}.foot{align-items:flex-start}}
+@media(max-width:420px){.compose-steps button{flex-direction:column;align-items:flex-start;font-size:11px}.quick-choices{grid-template-columns:minmax(0,1fr)}.quick-choice{padding:8px 12px;min-height:45px}.quick-choice .smalltext{display:none}}
 </style>
 </head>
 <body>
@@ -119,14 +141,33 @@ dialog::backdrop{background:#17261e65}
 </defs></svg>
 <header class="topbar"><div class="shell bar">
 <div class="identity" aria-label="NASAQ Email studio"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true" fill="none"><path d="M2 28V8l14 11V5m4 26V17l14 11V8" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg><span class="wordmark">NASAQ</span><span class="identity-rule"></span><span class="product">Email studio</span></div>
-<nav class="topnav" aria-label="Workspace"><button class="navbtn" id="nav-compose" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#sym-compose"/></svg>Compose</button><button class="navbtn" id="nav-library"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>Template library</button></nav></div></header>
+<nav class="topnav" aria-label="Workspace"><button class="navbtn" id="nav-compose" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#sym-compose"/></svg>Compose</button><button class="navbtn" id="nav-library"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>Template library</button><button class="navbtn" id="nav-runs">Build runs</button></nav></div></header>
 <main class="shell">
-<section id="compose">
-<div class="hero"><div><h1>Compose an email.</h1><p>Start with your own topic or choose a scenario from the library.</p></div><div class="hero-actions"><button id="browse"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg><span id="browse-text">Browse templates</span></button></div></div>
-<div class="layout">
-<section class="card" aria-labelledby="brief-title">
-<div class="card-head briefhead"><div class="headtitle"><span class="headicon"><svg class="icon" aria-hidden="true"><use href="#sym-compose"/></svg></span><h2 id="brief-title">Email brief</h2></div></div>
-<div class="panel" style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="start-own"><svg class="icon" aria-hidden="true"><use href="#sym-compose"/></svg>Start with my own topic</button><button id="switch-library" hidden><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>Use a library template</button></div>
+<section id="compose" aria-labelledby="compose-title">
+<div class="hero"><div><h1 id="compose-title">Compose an email</h1><p>Draft in English or Arabic from a template or your own topic.</p></div><div class="hero-actions"><button id="browse"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg><span id="browse-text">Browse templates</span></button></div></div>
+<div class="compose-workspace">
+<aside class="step-rail">
+<nav class="compose-steps" aria-label="Email drafting steps">
+<button type="button" data-step="1" aria-controls="choose-stage" aria-current="step"><span class="step-num" aria-hidden="true">1</span><span><strong>Choose a scenario</strong><small id="choice-status">Choose your starting point</small></span></button>
+<button type="button" data-step="2" aria-controls="facts-stage"><span class="step-num" aria-hidden="true">2</span><span><strong>Add your facts</strong><small id="facts-status">Fill in the details</small></span></button>
+<button type="button" data-step="3" aria-controls="review-stage"><span class="step-num" aria-hidden="true">3</span><span><strong>Review and copy</strong><small id="review-status">Edit the finished draft</small></span></button>
+</nav>
+</aside>
+<div class="stage-area">
+<section class="card" id="choose-stage" aria-labelledby="choose-title">
+<div class="card-head briefhead"><h2 id="choose-title" tabindex="-1">Choose a scenario</h2></div>
+<div class="panel" id="choose-custom"><div class="own-row"><div><h3>Write about another topic</h3><p class="smalltext">Describe the outcome you want in your own words.</p></div><button id="start-own">Start with my own topic</button></div></div>
+<div class="panel"><div class="section-head"><h3>Start with a common task</h3></div><div class="quick-choices" id="quick-choices"></div></div>
+<div class="panel" id="template-picker">
+<div class="section-head"><h3>Find a different scenario</h3></div><div class="pair"><label class="form-label">Business pack<select id="pack"></select></label><label class="form-label">Message model<select id="model"></select></label></div>
+<div style="margin-top:12px"><label class="form-label">Scenario<select id="scenario"></select></label></div>
+<div class="picker-end"><span class="smalltext" id="topic-chip"></span><button id="use-selected" class="primary">Use this scenario</button></div>
+</div>
+
+<div class="panel" id="pick-library" hidden><button id="switch-library">Choose from the library</button></div>
+</section>
+<section class="card" id="facts-stage" aria-labelledby="facts-title" hidden>
+<div class="card-head briefhead"><div><h2 id="facts-title" tabindex="-1">Add your facts</h2><p class="smalltext" id="facts-scenario"></p></div><button class="tiny" type="button" data-goto="1">Change scenario</button></div>
 <div id="free-panel" class="panel" hidden><div class="section-head"><h3>Your own topic</h3></div>
 <div class="fields">
 <label class="form-label">What is your email about?<input id="free-topic" dir="auto" maxlength="150" placeholder="Example: A tasting session for a new menu"></label>
@@ -136,18 +177,16 @@ dialog::backdrop{background:#17261e65}
 <label class="form-label">What should the reader do? (optional)<textarea id="free-action" dir="auto" rows="2" placeholder="Example: Please share your preferred time."></textarea></label>
 <label class="form-label">Requested response date (optional)<input id="free-date" dir="auto" placeholder="Enter only if you want to request a date"></label>
 <p class="smalltext" id="free-language-note">Write your details in the language you want the recipient to read. Your text is used as entered.</p></div></div>
-<div class="panel" id="template-picker">
-<div class="pair"><label class="form-label">Business pack<select id="pack"></select></label><label class="form-label">Message model<select id="model"></select></label></div>
-<div style="margin-top:12px"><label class="form-label">Scenario<select id="scenario"></select></label></div>
-<div class="brief-meta"><span class="chip" id="topic-chip"></span></div>
-</div>
 <div class="panel" id="scenario-panel"><div class="section-head"><h3>Scenario details</h3><button class="tiny" id="sample">Use examples</button></div><p class="hint" id="field-hint">Enter the details to use in your email.</p><div class="fields" id="details"></div></div>
 <div class="panel"><div class="section-head"><h3>Message settings</h3></div>
 <div class="pair"><label class="form-label">Language<select id="language"><option value="en">English</option><option value="ar">العربية</option></select></label><label class="form-label">Greeting and closing<select id="tone"><option value="professional">Professional</option><option value="warm">Warm</option><option value="direct">Direct</option></select></label></div>
 <details style="margin-top:15px"><summary>Recipient, signature and reference</summary>
 <div class="fields"><label class="form-label">Recipient name<input dir="auto" id="recipient" autocomplete="off" placeholder="Person or team"></label><label class="form-label">Sender signature<textarea rows="2" dir="auto" id="signature" placeholder="Your name, role or company"></textarea></label><label class="form-label">Subject reference<input dir="auto" id="reference" placeholder="PO, project or equipment model"></label></div></details>
-</div></section>
-<section class="card" aria-labelledby="draft-title"><div class="card-head drafthead"><div class="headtitle"><span class="headicon"><svg class="icon" aria-hidden="true"><use href="#sym-mail"/></svg></span><h2 id="draft-title">Email draft</h2></div><span class="draft-state" id="draft-state">Live draft</span></div>
+</div>
+<div class="panel stage-actions"><button type="button" data-goto="1">Back</button><button id="review-draft" class="primary" type="button" data-goto="3">Review draft</button></div>
+</section>
+<section class="card" id="review-stage" aria-labelledby="draft-title" hidden>
+<div class="card-head drafthead"><div><h2 id="draft-title" tabindex="-1">Review and copy</h2><p class="smalltext" id="review-scenario"></p></div><span class="draft-state" id="draft-state">Live draft</span></div>
 <div class="panel draft-list">
 <label class="form-label">Subject<input dir="auto" id="subject" class="subject-input" autocomplete="off"></label>
 <label class="form-label">Email body<textarea dir="auto" id="body" class="body-input" rows="11"></textarea></label>
@@ -155,13 +194,16 @@ dialog::backdrop{background:#17261e65}
 <div class="draft-actions"><button class="primary" id="copy"><svg class="icon" aria-hidden="true"><use href="#sym-copy"/></svg>Copy email</button><button id="download"><svg class="icon" aria-hidden="true"><use href="#sym-down"/></svg>Download .txt</button><button id="save-own" hidden>Save as reusable template</button><span class="smalltext" id="words"></span></div>
 <div id="rebuild-wrap" hidden><button class="tiny" id="rebuild">Rebuild from brief</button></div></div>
 <div class="panel" id="ai-wrap"><div id="et-ai"></div></div>
-</section></div>
+
+<div class="panel stage-actions"><button type="button" data-goto="2">Back to facts</button></div>
 </section>
+</div></div></section>
 <section id="library" hidden>
-<div class="hero"><div><h1>Template library.</h1><p>Find an email by topic, model, or business pack. Save your own reusable wording.</p></div></div>
+<div class="hero"><div><h1>Template library</h1><p>Find an email by topic, model, or business pack. Save your own reusable wording.</p></div></div>
 <div class="card panel"><div class="library-tools"><label class="form-label">Search templates<input type="search" dir="auto" id="search" placeholder="Example: quotation, approval, service"></label><label class="form-label">Business pack<select id="lib-pack"></select></label><label class="form-label">Topic<select id="lib-topic"></select></label><label class="form-label">Message model<select id="lib-model"></select></label></div></div>
 <div class="lib-toolbar"><span id="matchcount" role="status"></span><div class="draft-actions"><button class="tiny" id="reset-filter">Clear filters</button><button id="new-template" class="primary"><svg class="icon" aria-hidden="true"><use href="#sym-plus"/></svg>New template</button></div></div>
 <div class="library-grid" id="cards"></div><div id="more-wrap"><button id="more" hidden>Show more templates</button></div></section>
+<section id="runs" hidden><div id="run-workspace"></div></section>
 <footer class="foot"><span class="foot-brand">NASAQ</span><span>Custom templates are saved in this browser. Drafts clear on reload.</span></footer>
 </main>
 <dialog id="editor" aria-labelledby="editor-title"><form id="template-form"><div class="dialoghead"><h2 id="editor-title">New template</h2><button class="tiny" type="button" id="close-editor" aria-label="Close template editor">Close</button></div>
@@ -182,6 +224,9 @@ dialog::backdrop{background:#17261e65}
 /*__AI__*/
 </script>
 <script>
+/*__RUN_WORKSPACE__*/
+</script>
+<script>
 'use strict';
 (()=>{
 const byId=(id)=>document.getElementById(id);
@@ -195,7 +240,8 @@ try{
  if(Array.isArray(data)) customs=data.filter(t=>typeof t?.id==='string'&&t.id.startsWith('custom-')&&['title','pack','model','topic','subject','body'].every(k=>typeof t[k]==='string')&&Array.isArray(t.fields)&&t.fields.every(f=>typeof f?.key==='string'&&typeof f.label==='string'));
 }catch{}
 const all=()=>[...base,...customs];
-let freeMode=false;
+let freeMode=false,started=false;
+const stepPanels=['choose-stage','facts-stage','review-stage'];
 const freeIds=['topic','audience','context','facts','action','date'];
 const freeKeys={topic:'email_topic',context:'main_point',facts:'confirmed_facts',action:'requested_action',date:'reply_date'};
 const freeModels={
@@ -223,7 +269,8 @@ function ownParts(ar,reusable=false){
 }
 function setFreeMode(on){
  freeMode=on;
- byId('start-own').hidden=on;byId('switch-library').hidden=!on;byId('free-panel').hidden=!on;
+ byId('start-own').textContent=on?'Continue with my topic':'Start with my own topic';
+ byId('pick-library').hidden=!on;byId('free-panel').hidden=!on;
  byId('template-picker').hidden=on;byId('scenario-panel').hidden=on;byId('save-own').hidden=!on;
 }
 function startOwn(seed=''){
@@ -233,7 +280,7 @@ function startOwn(seed=''){
   byId('free-topic').value=seed;byId('free-model').value='general';manual=false;stale=false;sampleKeys=new Set();values=Object.create(null);
   setFreeMode(true);language.options[1].disabled=false;generate();
  }
- showPage('compose');byId('free-topic').focus();
+ showPage('compose');showStep(2,false);byId('free-topic').focus();
 }
 function templateFromOwn(){
  const currentIsAr=body.lang==='ar',data=freeData();if(!data.topic)return;
@@ -257,12 +304,52 @@ function options(el,items,any='',prefer=el.value){
  if(Array.from(el.options).some(o=>o.value===prefer)) el.value=prefer;
 }
 function announce(msg){const s=byId('status');s.textContent=msg;clearTimeout(statusTimer);statusTimer=setTimeout(()=>{s.textContent=''},4000)}
-function showPage(target,focus=false){
- const compose=target==='compose';byId('compose').hidden=!compose;byId('library').hidden=compose;
- for(const [id,on] of [['nav-compose',compose],['nav-library',!compose]]) {if(on)byId(id).setAttribute('aria-current','page');else byId(id).removeAttribute('aria-current')}
- if(!compose){library();if(focus)byId('search').focus({preventScroll:true})}
+function showStep(number,focus=true){
+ const selected=stepPanels[number-1];
+ if(!selected)return;
+ if(number>1&&!started){
+  started=true;
+  if(!freeMode&&scenario.value&&scenario.value!==template?.id){
+   const first=all().find(item=>item.id===scenario.value);
+   if(first)chosenTemplate(first);
+  }
+  updateState();
+ }
+ for(const id of stepPanels)byId(id).hidden=id!==selected;
+ for(const button of document.querySelectorAll('[data-step]')){
+  if(Number(button.dataset.step)===number)button.setAttribute('aria-current','step');
+  else button.removeAttribute('aria-current');
+ }
+ if(focus){
+  const heading=byId(selected).querySelector('h2');
+  heading.focus({preventScroll:true});
+  byId(selected).scrollIntoView({block:'start'});
+ }
+}
+function displayPage(target,focus=false){
+ for(const name of ['compose','library','runs']){
+  const active=name===target;
+  byId(name).hidden=!active;
+  if(active)byId('nav-'+name).setAttribute('aria-current','page');
+  else byId('nav-'+name).removeAttribute('aria-current');
+ }
+ if(target==='library'){
+  library();
+  if(focus)byId('search').focus({preventScroll:true});
+ }else if(focus){
+  const heading=byId(target).querySelector('h1');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+ }
  window.scrollTo(0,0);
 }
+function pageFromHash(){return ['runs','library'].includes(location.hash.slice(1))?location.hash.slice(1):'compose'}
+function showPage(target,focus=false){
+ if(target!==pageFromHash()){
+  try{history.pushState(null,'','#'+target)}catch{location.hash=target}
+ }
+ displayPage(target,focus);
+}
+window.addEventListener('hashchange',()=>displayPage(pageFromHash(),true));
 function showLibrary(){showPage('library',true)}
 function fillLibraryFilters(){
  const list=all();options(byId('lib-pack'),unique(list,'pack'),'All packs');
@@ -279,13 +366,14 @@ function chosenTemplate(t){
 function chooseScenarioList(preferred){
  const matches=all().filter(t=>(!pack.value||t.pack===pack.value)&&(!model.value||t.model===model.value));
  scenario.replaceChildren(...matches.map(t=>option(t.id,t.title)));if(matches.some(t=>t.id===preferred))scenario.value=preferred;
- return matches.find(t=>t.id===scenario.value);
+ const selected=matches.find(t=>t.id===scenario.value);
+ byId('topic-chip').textContent=selected?.topic||'';byId('use-selected').disabled=!selected;
+ return selected;
 }
 function confirmChange(){const hasInput=freeMode?Object.values(freeData()).some(Boolean):sampleKeys.size||Object.values(values).some(v=>v.trim());return !(manual||hasInput)||window.confirm('Replace the current draft and its brief?')}
 function setTemplate(t){
  setFreeMode(false);template=t;values=Object.create(null);manual=false;stale=false;sampleKeys=new Set();
- byId('topic-chip').textContent=[t.topic,t.model].filter(Boolean).join(' · ');
- const ar=Boolean(t.subjectAr&&t.bodyAr);language.options[1].disabled=!ar;if(!ar)language.value='en';
+  const ar=Boolean(t.subjectAr&&t.bodyAr);language.options[1].disabled=!ar;if(!ar)language.value='en';
  const details=byId('details');details.replaceChildren();
  for(const f of t.fields){
   const label=document.createElement('label');label.className='form-label';label.append(document.createTextNode(f.label));
@@ -297,13 +385,35 @@ function setTemplate(t){
  generate();
 }
 function settingsChanged(control){
- if(!confirmChange()){if(template)chosenSelectors();return}
  if(control===pack)options(model,unique(all().filter(t=>!pack.value||pack.value===t.pack),'model'),'All models','');
- const next=chooseScenarioList(control===scenario?scenario.value:null);if(next)setTemplate(next);
+ chooseScenarioList(control===scenario?scenario.value:null);
 }
-function chosenSelectors(){
- if(!template)return;
- options(pack,unique(all(),'pack'),'All packs',template.pack);options(model,unique(all().filter(t=>t.pack===template.pack),'model'),'All models','');chooseScenarioList(template.id);
+function useScenario(t){
+ if(!t)return;
+ if(freeMode||template?.id!==t.id){
+  if(!confirmChange())return;
+  chosenTemplate(t);
+ }
+ showPage('compose');showStep(2);
+}
+function fillQuickChoices(){
+ const choices=[
+  ['ss-drawing','Get a shop drawing signed'],
+  ['br-v2-stock-transfer','Reallocate stock between orders'],
+  ['fi-payment','Follow up on a payment'],
+  ['ar-qualify','Qualify a distributor'],
+  ['nq-discovery','Request a project brief'],
+  ['op-v2-part-visit','Arrange a service visit']
+ ];
+ for(const [id,label] of choices){
+  const entry=all().find(item=>item.id===id);
+  if(!entry)continue;
+  const button=makeEl('button',null,'quick-choice');
+  button.type='button';button.dataset.scenario=entry.id;
+  button.append(makeEl('span',label),makeEl('span',entry.pack,'smalltext'));
+  button.onclick=()=>useScenario(entry);
+  byId('quick-choices').append(button);
+ }
 }
 function briefChanged(){if(manual){stale=true;updateState()}else generate()}
 function replaceTokens(str){
@@ -327,6 +437,17 @@ function generate(){
 }
 function updateState(){
  const matches=(subject.value+' '+body.value).match(/⟦[^⟧]*⟧|\{\{[^}]*\}\}/g)||[];const missing=new Set(matches).size;
+ const factName=freeMode?(byId('free-topic').value.trim()||'Your own topic'):(template?.title||'Choose a scenario');
+ byId('choice-status').textContent=started?factName:'Select a starting point';
+ byId('facts-scenario').textContent=freeMode?'':factName;
+ byId('review-scenario').textContent=factName;
+ if(freeMode){
+  byId('facts-status').textContent=byId('free-topic').value.trim()?'Topic entered':'Enter a topic';
+ }else{
+  const total=template?.fields.length||0;
+  const count=Object.values(values).filter(value=>value.trim()).length;
+  byId('facts-status').textContent=total?count+' of '+total+' details filled':'No required details';
+ }
  const label=byId('draft-state');label.textContent=sampleKeys.size?'Example details':manual?'Edited draft':'Live draft';
  byId('words').textContent=(body.value.trim()?body.value.trim().split(/\s+/).length:0)+' words';
  const note=byId('draft-note');const messages=[];
@@ -340,6 +461,8 @@ function updateState(){
  if(sampleKeys.size)messages.push('This draft contains example details. Replace them with the actual facts before sending.');
  note.textContent=messages.join(' ');note.hidden=!messages.length;byId('rebuild-wrap').hidden=!manual;
  const disable=!subject.value.trim()||!body.value.trim()||missing>0;byId('copy').disabled=disable;byId('download').disabled=disable;
+ if(!started)byId('facts-status').textContent='Add message details';
+ byId('review-status').textContent=!started?'Check the wording':stale?'Brief changed':sampleKeys.size?'Review example details':missing?missing+' open '+(missing===1?'detail':'details'):disable?'Waiting for a topic':'Ready to review';
 }
 function draftText(){return (body.lang==='ar'?'الموضوع: ':'Subject: ')+subject.value.trim()+'\n\n'+body.value.trim()}
 async function copy(){
@@ -360,7 +483,7 @@ function library(){
   const card=makeEl('article',null,'template-card');card.append(makeEl('p',t.pack,'pack'),makeEl('h3',t.title),makeEl('p',t.topic+' · '+t.model,'smalltext'));
   const actions=makeEl('div',null,'lib-action'),group=makeEl('div',null,'group');
   const edit=makeEl('button',t.id.startsWith('custom-')?'Edit':'Customize','tiny');edit.addEventListener('click',()=>openEditor(t));group.append(edit);
-  const use=makeEl('button','Use template','tiny');use.addEventListener('click',()=>{if(freeMode||template?.id!==t.id){if(!confirmChange())return;chosenTemplate(t)}showPage('compose')});group.append(use);
+  const use=makeEl('button','Use template','tiny');use.addEventListener('click',()=>useScenario(t));group.append(use);
   actions.append(makeEl('span',t.subjectAr&&t.bodyAr?'EN / AR':'EN','smalltext'),group);card.append(actions);grid.append(card);
  }
  if(!results.length){
@@ -402,7 +525,10 @@ function saveCustom(event){
  byId('search').value=t.title;byId('lib-pack').value='';byId('lib-model').value='';byId('lib-topic').value='';library();announce('Template saved in this browser');
 }
 function clearFilters(){byId('search').value='';for(const id of ['lib-pack','lib-topic','lib-model'])byId(id).value='';pageSize=24;library()}
-byId('nav-compose').onclick=()=>showPage('compose');byId('nav-library').onclick=showLibrary;byId('browse').onclick=showLibrary;
+byId('nav-compose').onclick=()=>showPage('compose',true);byId('nav-runs').onclick=()=>showPage('runs',true);
+for(const button of document.querySelectorAll('[data-step], [data-goto]'))button.onclick=()=>showStep(Number(button.dataset.step||button.dataset.goto));
+byId('use-selected').onclick=()=>useScenario(all().find(t=>t.id===scenario.value));
+byId('nav-library').onclick=showLibrary;byId('browse').onclick=showLibrary;
 for(const el of [pack,model,scenario])el.onchange=()=>settingsChanged(el);
 for(const el of [language,tone])el.onchange=briefChanged;
 for(const el of [recipient,signature,reference])el.oninput=briefChanged;
@@ -419,6 +545,8 @@ byId('new-template').onclick=()=>openEditor();byId('close-editor').onclick=()=>b
 byId('delete-template').onclick=()=>{if(!editingId||!window.confirm('Delete this saved template from this browser?'))return;const next=customs.filter(t=>t.id!==editingId);try{localStorage.setItem(storeKey,JSON.stringify(next))}catch{return formError('Could not update local storage.')}customs=next;fillLibraryFilters();if(!freeMode&&template?.id===editingId&&all().length)chosenTemplate(all()[0]);byId('editor').close();clearFilters();announce('Template deleted')};
 fillLibraryFilters();
 const initial=all().find(t=>/nasaq/i.test(t.pack))||all()[0];if(initial)chosenTemplate(initial);else startOwn();
+fillQuickChoices();
+displayPage(pageFromHash());
 if(window.ET_AI?.mount){window.ET_AI.mount(byId('et-ai'),{getDraft:()=>({subject:subject.value,body:body.value,language:body.lang||language.value}),setDraft:revision=>{subject.value=revision.subject;body.value=revision.body;manual=true;updateState();announce('Revision applied to your draft')}})}else{byId('ai-wrap').hidden=true}
 })();
 </script>
