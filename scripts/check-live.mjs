@@ -4,6 +4,20 @@ const origin = process.argv[2];
 if (origin !== 'https://nasaqfb.com') throw new Error('This release check targets the official NASAQ domain.');
 const routes = ['/ar', '/en', '/ar/services', '/en/services', '/ar/concepts', '/en/concepts', '/ar/engagements', '/en/deliverables'];
 const assets = new Set();
+const etBuild = await readFile(new URL('../public/ET/index.html', import.meta.url), 'utf8');
+const etVersion = etBuild.match(/<meta name="nasaq-et-release" content="([a-f0-9]{64})">/)?.[1];
+assert.ok(etVersion, 'Email Studio build marker missing');
+for (const path of ['/ET', '/ET/']) {
+  const response = await fetch(new URL(path, origin), {
+    redirect: 'manual', headers: {'Cache-Control': 'no-cache'}, signal: AbortSignal.timeout(30000),
+  });
+  assert.equal(response.status, 200, path);
+  assert.match(response.headers.get('content-type') || '', /text\/html/i, path);
+  const html = await response.text();
+  assert.ok(html.includes(etVersion), 'Unexpected Email Studio release on ' + path);
+  for (const id of ['free-topic', 'nav-library', 'body']) assert.ok(html.includes('id="' + id + '"'), path + ' lacks ' + id);
+  console.log('Email Studio release and composer verified on ' + origin + path);
+}
 // The campaign has independent English and Arabic routes, outside the catalogue.
 for (const [path, lang, dir] of [['/GA-MEP', 'en', 'ltr'], ['/ar/GA-MEP', 'ar', 'rtl']]) {
   const response = await fetch(new URL(path, origin), {

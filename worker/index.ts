@@ -1,6 +1,7 @@
 /** Cloudflare Worker entry point for the NASAQ website. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { handleRefine } from "./et-refine.js";
 import { authenticatedRemoteFoh, relayFohLogin, fohForwardHeaders, isFohRequest, privateFohResponse, requireFohLogin } from "./foh-auth";
 
 interface Env {
@@ -28,6 +29,15 @@ interface ExecutionContext {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/ET/api/refine") return handleRefine(request, env);
+    if (url.pathname === "/ET" || url.pathname === "/ET/") {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response("Method not allowed", {status: 405, headers: {Allow: "GET, HEAD"}});
+      }
+      // Cloudflare serves public/ET/index.html at /ET/. Keep the requested public URL.
+      const assetURL = new URL("/ET/", request.url);
+      return env.ASSETS.fetch(new Request(assetURL, {method: request.method, headers: request.headers}));
+    }
     if (url.pathname === "/FOH/access") return request.method === "POST" ? relayFohLogin(request) : requireFohLogin(request);
     const protectedRequest = isFohRequest(request);
     if (protectedRequest && !(await authenticatedRemoteFoh(request))) return requireFohLogin(request);
