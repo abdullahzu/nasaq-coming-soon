@@ -5642,5 +5642,1188 @@
       "الأجهزة المركّبة",
       "نطاق الأرقام التسلسلية"
     ]
+  },
+  {
+    "id": "pl-b04-po-amendment",
+    "pack": "Procurement and logistics",
+    "topic": "Purchase order amendments",
+    "title": "Reconcile a revised PO with the order already acknowledged",
+    "subject": "Which lines does {{new_rev}} replace on {{order}}?",
+    "body": "We acknowledged {{order}} at {{old_rev}} and have since received {{new_rev}}. We read the changes as follows: {{line_change}}. The delivery dates shown are {{date_record}}.\n\nBefore we release the affected work, please confirm which earlier lines are superseded, which revision now applies to each, and whether any requested dates have changed. If our reading differs from yours, please send the corrected line instructions.",
+    "subjectAr": "ما البنود التي يحلّ فيها الإصدار {{new_rev}} محلّ سابقه في الطلب {{order}}؟",
+    "bodyAr": "سبق أن أكّدنا استلام أمر الشراء {{order}} بالإصدار {{old_rev}}، ثم تلقّينا الإصدار {{new_rev}}. وفهمنا التعديل على النحو التالي: {{line_change}}. أما مواعيد التسليم الواردة في المستندات فهي: {{date_record}}.\n\nقبل السماح ببدء العمل على البنود المتأثرة، يرجى تأكيد البنود السابقة التي حلّ محلها التعديل، والإصدار الساري لكل منها، وأي تغيير في المواعيد المطلوبة. وإذا اختلف فهمنا عن تعليماتكم، نرجو إرسال التصحيح بحسب رقم البند.",
+    "fields": [
+      {
+        "key": "order",
+        "label": "Purchase order number",
+        "example": "PO-L42"
+      },
+      {
+        "key": "old_rev",
+        "label": "Previously acknowledged revision",
+        "example": "R01"
+      },
+      {
+        "key": "new_rev",
+        "label": "Revised order reference",
+        "example": "R02"
+      },
+      {
+        "key": "line_change",
+        "label": "Affected line numbers, original and revised instructions",
+        "example": "Line 4 shows six shelves in R01 and eight in R02",
+        "exampleAr": "ينص البند 4 على ستة رفوف في R01 وثمانية في R02"
+      },
+      {
+        "key": "date_record",
+        "label": "Dates as shown, including any missing or conflicting dates",
+        "example": "14 April in R01, with no date entered for line 4 in R02",
+        "exampleAr": "14 أبريل في R01، وخانة تاريخ البند 4 فارغة في R02"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "revised PO",
+      "purchase order amendment",
+      "superseded line",
+      "تعديل أمر شراء",
+      "إصدار أمر الشراء",
+      "استبدال بند",
+      "amended purchase order",
+      "تعديل أمر الشراء"
+    ]
+  },
+  {
+    "id": "ss-b04-inspection-disposition",
+    "pack": "Stainless fabrication",
+    "topic": "Fabrication inspection disposition",
+    "title": "Decide how to handle a failed dimensional inspection",
+    "subject": "Disposition needed for {{item}} under {{inspection}}",
+    "body": "Inspection {{inspection}} records a dimensional mismatch on {{item}}.\n\nSpecified dimension: {{requirement}}.\nMeasured dimension: {{observed}}.\n\nPlease identify who is authorized to decide the disposition and record their instruction: rework to the drawing, submit the deviation for formal concession review, or keep the item on hold. We need written authorization before the item can be released as measured.",
+    "subjectAr": "طلب قرار بشأن عدم مطابقة أبعاد {{item}} وفق سجل الفحص {{inspection}}",
+    "bodyAr": "سجّل الفحص {{inspection}} عدم مطابقة في أبعاد {{item}}.\n\nالبُعد المطلوب: {{requirement}}.\nنتيجة القياس: {{observed}}.\n\nيرجى تحديد صاحب صلاحية البتّ وتسجيل توجيهه: إعادة العمل لمطابقة المخطط، أو عرض الانحراف للمراجعة وطلب قبوله استثنائيًا، أو إبقاء الصنف معلّقًا. يلزم اعتماد خطّي قبل الإفراج عن الصنف بأبعاده الحالية.",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Fabricated item and identifier",
+        "example": "Trim panel TP-L4",
+        "exampleAr": "لوح التشطيب TP-L4"
+      },
+      {
+        "key": "inspection",
+        "label": "Inspection or nonconformance record",
+        "example": "NCR-L28"
+      },
+      {
+        "key": "requirement",
+        "label": "Specified dimension, tolerance and drawing revision",
+        "example": "a flange length of 250 ± 1 mm on drawing F2",
+        "exampleAr": "طول حافة قدره 250 ± 1 مم وفق المخطط F2"
+      },
+      {
+        "key": "observed",
+        "label": "Measured dimension with unit",
+        "example": "253 mm",
+        "exampleAr": "253 مم"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "dimensional inspection",
+      "nonconformance disposition",
+      "concession review",
+      "فحص الأبعاد",
+      "حالة عدم مطابقة",
+      "قبول استثنائي",
+      "failed dimensional inspection",
+      "عدم مطابقة الأبعاد"
+    ]
+  },
+  {
+    "id": "pl-b04-missing-freight-remedy",
+    "pack": "Procurement and logistics",
+    "topic": "Missing consignment after tracing",
+    "title": "Choose a remedy while a carrier is still tracing freight",
+    "subject": "Replacement or continued search for {{shipment}}?",
+    "body": "The carrier has yet to locate {{shipment}}.\n\nLatest carrier update: {{trace_update}}.\nAvailable replacement stock: {{replacement_stock}}.\nCost approval and liability: {{cost_status}}.\n\nPlease authorize one course of action: send the replacement, continue the search, or pursue another remedy you specify. If the decision incurs costs, identify the budget or approver before we act.",
+    "subjectAr": "طلب قرار بشأن تعويض الشحنة {{shipment}} أو مواصلة البحث عنها",
+    "bodyAr": "لم يعثر الناقل حتى الآن على الشحنة {{shipment}}.\n\nآخر تحديث من الناقل: {{trace_update}}.\nالمخزون المتاح للتعويض: {{replacement_stock}}.\nاعتماد التكلفة ومسؤولية تحمّلها: {{cost_status}}.\n\nيرجى اعتماد الإجراء المطلوب: إرسال البديل، أو مواصلة البحث، أو تحديد إجراء آخر. وإذا ترتّبت على القرار تكاليف، فنرجو تحديد الميزانية التي ستُحمّل عليها أو صاحب صلاحية اعتمادها قبل التنفيذ.",
+    "fields": [
+      {
+        "key": "shipment",
+        "label": "Missing consignment reference",
+        "example": "CN-L21"
+      },
+      {
+        "key": "trace_update",
+        "label": "Latest verified carrier search update",
+        "example": "Trace T-L2 remains open at the north depot",
+        "exampleAr": "طلب البحث T-L2 ما زال مفتوحًا في المستودع الشمالي"
+      },
+      {
+        "key": "replacement_stock",
+        "label": "Verified replacement item and available quantity",
+        "example": "one service panel SP-L1",
+        "exampleAr": "لوح صيانة واحد SP-L1"
+      },
+      {
+        "key": "cost_status",
+        "label": "Current cost approval or liability status",
+        "example": "replacement freight has no approved budget yet",
+        "exampleAr": "لم تُعتمد بعد ميزانية شحن البديل"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "missing freight",
+      "carrier trace",
+      "replacement shipment",
+      "شحنة مفقودة",
+      "تتبّع الناقل",
+      "شحن بديل",
+      "missing freight replacement"
+    ]
+  },
+  {
+    "id": "fi-b04-hold-lift",
+    "pack": "Finance and billing",
+    "topic": "Partial release of a finance hold",
+    "title": "Tell dispatch which order lines Finance has released",
+    "subject": "Finance release for selected lines of {{order}}",
+    "body": "Finance recorded a partial release for {{order}} under {{release_record}}. The finance hold has been lifted for {{released_lines}}. It remains in force for {{held_lines}}.\n\nPlease acknowledge both lists in your dispatch plan. Schedule only the released quantities that also meet the other dispatch requirements. Keep the quantities on the second list blocked until Finance issues a further release.",
+    "subjectAr": "رفع التعليق المالي عن بنود محددة من الطلب {{order}}",
+    "bodyAr": "سجّلت الإدارة المالية رفعًا جزئيًا للتعليق على الطلب {{order}} بالمرجع {{release_record}}. رُفع التعليق المالي عن {{released_lines}}، ولا يزال ساريًا على {{held_lines}}.\n\nيرجى تأكيد تسجيل القائمتين في خطة الشحن. أدرجوا في الجدول الكميات التي رُفع عنها التعليق واستوفت بقية متطلبات الشحن فقط. وأبقوا كميات القائمة الثانية معلّقة إلى أن يصدر إذن آخر من الإدارة المالية.",
+    "fields": [
+      {
+        "key": "order",
+        "label": "Order identifier",
+        "example": "SO-L57"
+      },
+      {
+        "key": "release_record",
+        "label": "Posted Finance authorization reference",
+        "example": "FR-L09"
+      },
+      {
+        "key": "released_lines",
+        "label": "Lines and exact quantities released by Finance",
+        "example": "line 1, three panels",
+        "exampleAr": "البند 1، ثلاثة ألواح"
+      },
+      {
+        "key": "held_lines",
+        "label": "Lines and exact quantities still on finance hold",
+        "example": "line 2, two counters",
+        "exampleAr": "البند 2، كاونتران"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "partial credit release",
+      "dispatch hold lifted",
+      "held lines",
+      "رفع تعليق مالي",
+      "إفراج جزئي",
+      "بنود معلّقة",
+      "partial credit hold release",
+      "رفع الحجز الائتماني جزئيا"
+    ]
+  },
+  {
+    "id": "sa-b04-quote-supersession",
+    "pack": "Sales and accounts",
+    "topic": "Superseded quotation",
+    "title": "Identify the current quotation when a buyer holds two versions",
+    "subject": "Please use {{current_quote}} in place of {{old_quote}}",
+    "body": "Quotation {{current_quote}} supersedes {{old_quote}}. The change to scope is {{scope_change}}. The approved validity period for the current quotation is {{validity}}.\n\nPlease confirm that your evaluation now uses {{current_quote}} with this scope and validity period, and mark {{old_quote}} as superseded in your records.",
+    "subjectAr": "اعتماد {{current_quote}} مرجعًا للتقييم بدلًا من {{old_quote}}",
+    "bodyAr": "يحلّ عرض السعر {{current_quote}} محلّ {{old_quote}}. والتعديل على النطاق هو {{scope_change}}. ومدة صلاحية عرض السعر الحالي المعتمدة هي {{validity}}.\n\nيرجى تأكيد استخدام {{current_quote}} بهذا النطاق ومدة الصلاحية في التقييم، وتحديث سجلاتكم للإشارة إلى أن {{old_quote}} قد استُبدل.",
+    "fields": [
+      {
+        "key": "current_quote",
+        "label": "Current quotation and revision",
+        "example": "Q-L74 R3"
+      },
+      {
+        "key": "old_quote",
+        "label": "Superseded quotation and revision",
+        "example": "Q-L74 R2"
+      },
+      {
+        "key": "scope_change",
+        "label": "Approved change from previous to current scope",
+        "example": "the addition of two wall brackets on line 3",
+        "exampleAr": "إضافة حاملين جداريين إلى البند 3"
+      },
+      {
+        "key": "validity",
+        "label": "Approved validity dates including any stated expiry time",
+        "example": "1–15 June 2027 inclusive",
+        "exampleAr": "من 1 إلى 15 يونيو 2027 شاملًا"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "superseded quotation",
+      "revised offer",
+      "quote validity",
+      "استبدال عرض سعر",
+      "عرض سعر معدّل",
+      "صلاحية العرض",
+      "revised quotation validity",
+      "صلاحية العرض المعدل"
+    ]
+  },
+  {
+    "id": "pl-b04-oral-order",
+    "pack": "Procurement and logistics",
+    "topic": "Written confirmation of a verbal order",
+    "title": "Confirm the actual order lines after a verbal request",
+    "subject": "Written order details requested for {{discussion}}",
+    "body": "Following {{discussion}}, our notes list {{recorded_lines}}. We still need written confirmation of {{open_details}} before the affected work can be released.\n\nPlease reply with the item, scope, quantity and unit for each line you authorize, correcting our notes where necessary. If you have issued a purchase order, please include its reference so we can reconcile it with your instructions.",
+    "subjectAr": "طلب تأكيد بنود الطلب خطيًا بعد {{discussion}}",
+    "bodyAr": "إثر {{discussion}}، سجّلنا البنود التالية: {{recorded_lines}}. وقبل السماح بتنفيذها، نحتاج إلى تأكيد خطّي بشأن {{open_details}}.\n\nيرجى تحديد الصنف والنطاق والكمية ووحدة القياس لكل بند تأذنون به، وتصحيح ما يلزم في ملاحظاتنا. وإذا صدر أمر شراء، نرجو ذكر مرجعه لمطابقته مع تعليماتكم.",
+    "fields": [
+      {
+        "key": "discussion",
+        "label": "Conversation reference or description",
+        "example": "the 7 April purchasing call",
+        "exampleAr": "مكالمة المشتريات في 7 أبريل"
+      },
+      {
+        "key": "recorded_lines",
+        "label": "Item and scope as understood, with quantities only if stated",
+        "example": "three tray stands and one packing bench, supply only",
+        "exampleAr": "ثلاثة حوامل للصواني وطاولة تغليف واحدة، للتوريد فقط"
+      },
+      {
+        "key": "open_details",
+        "label": "Details still needing written confirmation",
+        "example": "whether the bench needs a lower shelf",
+        "exampleAr": "ما إذا كانت الطاولة تحتاج إلى رف سفلي"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "verbal order",
+      "oral order confirmation",
+      "quantity in writing",
+      "طلب شراء شفهي",
+      "تأكيد الكمية خطيًا",
+      "بنود الطلب",
+      "confirm verbal order",
+      "تأكيد طلب شفهي"
+    ]
+  },
+  {
+    "id": "fi-b04-approved-refund",
+    "pack": "Finance and billing",
+    "topic": "Settlement of an approved refund",
+    "title": "Verify payment of an approved merchandise refund",
+    "subject": "Has the refund for return {{return_ref}} posted?",
+    "body": "Approval {{approval}} covers a refund of {{amount}} for return {{return_ref}} via {{method}}. Our reconciliation record still shows the refund as pending.\n\nPlease check the payment record and confirm its status. If the refund has posted, provide the posting date and transfer or card refund reference. If it is still pending, please identify the outstanding step.",
+    "subjectAr": "هل قُيّد مبلغ الاسترداد للمرتجع {{return_ref}}؟",
+    "bodyAr": "صدرت الموافقة {{approval}} على ردّ مبلغ {{amount}} عن المرتجع {{return_ref}} عبر {{method}}. وما زال المبلغ ظاهرًا في سجل المطابقة لدينا بوصفه معلّقًا.\n\nيرجى مراجعة سجل المدفوعات وتأكيد الحالة. إذا قُيّدت العملية، فنرجو ذكر تاريخ القيد ومرجع التحويل أو مرجع الاسترداد على البطاقة. وإذا بقيت معلّقة، فما الخطوة التي لم تُستكمل بعد؟",
+    "fields": [
+      {
+        "key": "return_ref",
+        "label": "Merchandise return reference",
+        "example": "RET-L82"
+      },
+      {
+        "key": "approval",
+        "label": "Recorded refund approval reference",
+        "example": "RA-L34"
+      },
+      {
+        "key": "amount",
+        "label": "Approved refund amount and currency",
+        "example": "EUR 215.00",
+        "exampleAr": "215.00 يورو"
+      },
+      {
+        "key": "method",
+        "label": "Recorded payment channel",
+        "example": "bank transfer",
+        "exampleAr": "تحويل مصرفي"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "approved refund",
+      "refund settlement",
+      "refund trace",
+      "موافقة رد مبلغ",
+      "تتبّع الاسترداد",
+      "مرجع رد المبلغ",
+      "approved refund transfer",
+      "تحويل مبلغ مسترد"
+    ]
+  },
+  {
+    "id": "op-b04-missed-service-visit",
+    "pack": "Service and operations",
+    "topic": "Return visit following failed site access",
+    "title": "Arrange site access after a technician could not enter",
+    "subject": "Site access for a return visit under {{case_ref}}",
+    "body": "The technician attended {{site}} during {{visit_time}} for case {{case_ref}} and could not gain access. Access details from the visit record: {{access_note}}.\n\nPlease name the person who will meet the technician, confirm the entry arrangements, and authorize a return window when access will be available. Once we have those details, we can check technician availability and confirm the appointment.",
+    "subjectAr": "تنسيق الدخول في الزيارة التالية للبلاغ {{case_ref}}",
+    "bodyAr": "حضر الفني إلى {{site}} خلال {{visit_time}} لمتابعة البلاغ {{case_ref}}، وتعذّر عليه الدخول. تفاصيل الدخول بحسب سجل الزيارة: {{access_note}}.\n\nيرجى تحديد من سيستقبل الفني، وتأكيد ترتيبات الدخول، واعتماد فترة زمنية يمكن فيها إتاحة الموقع للزيارة التالية. بعد استلام هذه التفاصيل، يمكننا التحقق من توفر الفني وتأكيد الموعد.",
+    "fields": [
+      {
+        "key": "case_ref",
+        "label": "Service case or work order",
+        "example": "SV-L85"
+      },
+      {
+        "key": "site",
+        "label": "Visited site or branch",
+        "example": "Fieldstone Arcade",
+        "exampleAr": "مجمع فيلدستون"
+      },
+      {
+        "key": "visit_time",
+        "label": "Recorded date and time of the missed visit",
+        "example": "the 6 April slot, 09:00–09:30",
+        "exampleAr": "الفترة من 09:00 إلى 09:30 يوم 6 أبريل"
+      },
+      {
+        "key": "access_note",
+        "label": "Access obstacle as recorded, without assigning fault",
+        "example": "the service entrance was locked",
+        "exampleAr": "كان مدخل الصيانة مغلقًا"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "missed service visit",
+      "failed access",
+      "return appointment",
+      "تعذّر دخول الفني",
+      "إعادة جدولة زيارة صيانة",
+      "تنسيق الدخول",
+      "تعذر تنفيذ زيارة الصيانة"
+    ]
+  },
+  {
+    "id": "br-b04-load-trial",
+    "pack": "Brodan refrigeration",
+    "topic": "Product-load trial",
+    "title": "Agree how a refrigeration load trial will be judged",
+    "subject": "Proposed load trial for {{unit}} under {{plan}}",
+    "body": "Before testing {{unit}}, please review trial plan {{plan}}. We propose the following load and operating conditions: {{conditions}}. Proposed pass criterion: {{pass_criterion}}. We would record the readings in {{record}}.\n\nCan we use these conditions, criterion and record for the trial? If you need a change, please identify the part of the plan to revise before we take readings.",
+    "subjectAr": "طلب اعتماد خطة اختبار {{unit}} تحت الحمل وفق {{plan}}",
+    "bodyAr": "قبل اختبار {{unit}}، نرجو مراجعة الخطة {{plan}}. نقترح إجراء الاختبار وفق شروط التحميل والتشغيل التالية: {{conditions}}. ومعيار النجاح المقترح: {{pass_criterion}}. ونقترح تدوين القراءات في {{record}}.\n\nهل توافقون على شروط الاختبار ومعيار النجاح وسجل القراءات؟ إذا لزم تعديل الخطة، نرجو تحديد البند المطلوب تعديله قبل أخذ أي قراءة.",
+    "fields": [
+      {
+        "key": "unit",
+        "label": "Unit or trial configuration",
+        "example": "case CT-EX09",
+        "exampleAr": "واجهة العرض CT-EX09"
+      },
+      {
+        "key": "plan",
+        "label": "Proposed trial plan and revision",
+        "example": "LT-EX09 R1"
+      },
+      {
+        "key": "conditions",
+        "label": "Product load and proposed operating conditions",
+        "example": "12 sealed water packs, doors closed",
+        "exampleAr": "12 عبوة ماء محكمة الإغلاق، مع إبقاء الأبواب مغلقة"
+      },
+      {
+        "key": "pass_criterion",
+        "label": "Proposed pass criterion from the trial brief",
+        "example": "all probes within the band listed in table 2 for the final 15 minutes",
+        "exampleAr": "بقاء قراءات جميع المجسات ضمن النطاق الوارد في الجدول 2 خلال آخر 15 دقيقة"
+      },
+      {
+        "key": "record",
+        "label": "Proposed data sheet or test record",
+        "example": "LOG-EX09"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "product-load trial",
+      "temperature acceptance",
+      "test plan",
+      "اختبار تحت الحمل",
+      "معيار النجاح",
+      "خطة الاختبار",
+      "refrigerated load trial",
+      "اختبار التبريد تحت الحمل"
+    ]
+  },
+  {
+    "id": "fi-b04-cod-choice",
+    "pack": "Finance and billing",
+    "topic": "Payment terms for a proposed order",
+    "title": "Ask the buyer to accept pay-on-delivery terms",
+    "subject": "Payment on delivery for proposal {{proposal}}",
+    "body": "The authorized payment terms for {{proposal}} have changed from {{previous}} to payment on delivery. The proposed collection arrangements are {{arrangements}}.\n\nPlease confirm whether you accept these terms for the proposed order. If they do not work for you, please specify the change you would like us to consider in a revised proposal.",
+    "subjectAr": "الدفع عند التسليم للعرض {{proposal}}",
+    "bodyAr": "تغيّرت شروط الدفع المعتمدة للعرض {{proposal}} من {{previous}} إلى الدفع عند التسليم. وترتيبات التحصيل المقترحة هي {{arrangements}}.\n\nنرجو تأكيد موافقتكم على هذه الشروط للطلب المقترح. وإذا لم تناسبكم، فيرجى تحديد التعديل الذي تودّون أن ندرسه عند مراجعة العرض.",
+    "fields": [
+      {
+        "key": "proposal",
+        "label": "Proposed order or quotation reference",
+        "example": "Q-EX10 R2"
+      },
+      {
+        "key": "previous",
+        "label": "Previously proposed payment terms",
+        "example": "payment within 20 days of invoice",
+        "exampleAr": "السداد خلال 20 يومًا من تاريخ الفاتورة"
+      },
+      {
+        "key": "arrangements",
+        "label": "Authorized amount or basis, collection method and place",
+        "example": "payment of the quoted total by card at the receiving desk",
+        "exampleAr": "سداد إجمالي العرض بالبطاقة عند مكتب الاستلام"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "payment on delivery",
+      "COD terms",
+      "buyer acceptance",
+      "الدفع عند التسليم",
+      "الدفع عند الاستلام",
+      "شروط السداد",
+      "cash on delivery terms",
+      "شروط الدفع عند التسليم"
+    ]
+  },
+  {
+    "id": "nq-b04-snag-closeout",
+    "pack": "NASAQ advisory",
+    "topic": "Snag list closeout",
+    "title": "Decide which site inspection items can be closed",
+    "subject": "Items awaiting your review on {{register}}",
+    "body": "After the handover inspection for {{project}}, the following items on {{register}} still await your decision: {{items}}. The evidence available for each item is listed here: {{evidence}}.\n\nFor each item number, please confirm whether the evidence supports closure. For any item that must stay open, please identify the outstanding work or evidence that prevents closure.",
+    "subjectAr": "ملاحظات تنتظر قراركم في سجل {{register}}",
+    "bodyAr": "بعد معاينة التسليم لمشروع {{project}}، لا تزال الملاحظات التالية في سجل {{register}} بانتظار قراركم: {{items}}. وفيما يلي ما يتوفر من مستندات أو صور لكل ملاحظة: {{evidence}}.\n\nنرجو الرد على كل ملاحظة برقمها وبيان ما إذا كانت المستندات أو الصور كافية لإغلاقها. وإذا كان يجب إبقاؤها مفتوحة، يرجى تحديد العمل المتبقي أو ما يلزم تقديمه لإغلاقها.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Project or handover area",
+        "example": "Market Walk café",
+        "exampleAr": "مقهى ممر السوق"
+      },
+      {
+        "key": "register",
+        "label": "Snag list reference and revision",
+        "example": "SN-EX11 R2"
+      },
+      {
+        "key": "items",
+        "label": "Open item numbers and observations",
+        "example": "S-04 shelf alignment, S-09 panel finish",
+        "exampleAr": "S-04 محاذاة الرف، S-09 تشطيب اللوح"
+      },
+      {
+        "key": "evidence",
+        "label": "Available evidence or missing proof against each item number",
+        "example": "S-04 photo P-41, S-09 sample record pending",
+        "exampleAr": "S-04 الصورة P-41، S-09 سجل العينة قيد الانتظار"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "snag list",
+      "punch list closeout",
+      "site handover",
+      "قائمة الملاحظات",
+      "إغلاق الملاحظات",
+      "معاينة التسليم",
+      "snag list closeout",
+      "إقفال قائمة الملاحظات"
+    ]
+  },
+  {
+    "id": "pl-b04-overdelivery",
+    "pack": "Procurement and logistics",
+    "topic": "Surplus goods at receipt",
+    "title": "Request instructions for units received above the PO quantity",
+    "subject": "Surplus units on {{po}} for {{item}}",
+    "body": "Purchase order {{po}} authorizes {{ordered}} of {{item}}. The count at receipt was {{received}}, leaving {{surplus}} above the order quantity.\n\nHow should Receiving handle the surplus? Please authorize a return, provide an approved purchase reference for the extra units, or instruct us to hold them separately pending a decision.",
+    "subjectAr": "زيادة في كمية {{item}} المستلمة بموجب {{po}}",
+    "bodyAr": "الكمية المعتمدة من {{item}} في أمر الشراء {{po}} هي {{ordered}}. وعند الاستلام بلغ العدد الفعلي {{received}}، أي بزيادة قدرها {{surplus}} على الكمية المطلوبة.\n\nكيف نتصرف بالزيادة؟ نرجو التصريح بإرجاعها، أو تزويدنا بمرجع شراء معتمد يغطيها، أو توجيه فريق الاستلام بإبقائها منفصلة إلى حين البت في أمرها.",
+    "fields": [
+      {
+        "key": "po",
+        "label": "Purchase order reference and line",
+        "example": "PO-EX12 line 3",
+        "exampleAr": "PO-EX12 البند 3"
+      },
+      {
+        "key": "item",
+        "label": "Item or part reference",
+        "example": "insert tray IT-42",
+        "exampleAr": "صينية IT-42"
+      },
+      {
+        "key": "ordered",
+        "label": "Authorized order quantity and unit",
+        "example": "12 pieces",
+        "exampleAr": "12 قطعة"
+      },
+      {
+        "key": "received",
+        "label": "Actual count on receipt and unit",
+        "example": "15 pieces",
+        "exampleAr": "15 قطعة"
+      },
+      {
+        "key": "surplus",
+        "label": "Count above the authorized quantity and unit",
+        "example": "3 pieces",
+        "exampleAr": "3 قطع"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "overdelivery",
+      "surplus stock",
+      "excess receipt",
+      "توريد زائد",
+      "كمية زائدة",
+      "فائض الاستلام",
+      "surplus delivery",
+      "توريد كمية زائدة"
+    ]
+  },
+  {
+    "id": "ed-b04-cohort-threshold",
+    "pack": "Education and training providers",
+    "topic": "Minimum cohort size",
+    "title": "Choose how to handle an undersubscribed course",
+    "subject": "Enrollment below the minimum for {{course}} on {{date}}",
+    "body": "For {{course}} on {{date}}, we have {{enrolled}} confirmed places against an agreed minimum of {{minimum}}. The authorized options and the conditions for each are as follows: {{options}}.\n\nWhich option should we use for this group? Please identify your choice and confirm that its stated conditions are acceptable before we update the participants.",
+    "subjectAr": "عدد المسجّلين دون الحد الأدنى لدورة {{course}} بتاريخ {{date}}",
+    "bodyAr": "لدورة {{course}} المقررة بتاريخ {{date}}، عدد المسجّلين المؤكدين هو {{enrolled}}، والحد الأدنى المتفق عليه هو {{minimum}}. والخيارات المعتمدة وشروط كل منها هي: {{options}}.\n\nأيّ خيار تفضّلون لهذه المجموعة؟ نرجو تحديد اختياركم وتأكيد قبول شروطه قبل إبلاغ المشاركين.",
+    "fields": [
+      {
+        "key": "course",
+        "label": "Course or session name",
+        "example": "Workshop facilitation",
+        "exampleAr": "تيسير ورش العمل"
+      },
+      {
+        "key": "date",
+        "label": "Current session date",
+        "example": "5 April 2027",
+        "exampleAr": "5 أبريل 2027"
+      },
+      {
+        "key": "enrolled",
+        "label": "Confirmed participant count",
+        "example": "6"
+      },
+      {
+        "key": "minimum",
+        "label": "Agreed minimum participant count",
+        "example": "10"
+      },
+      {
+        "key": "options",
+        "label": "Authorized choices to run, defer or combine, including actual dates and conditions",
+        "example": "run with six under the approved small-group fee, defer to 19 April, or join the 12 April group subject to available seats",
+        "exampleAr": "عقد الدورة لستة مشاركين بالرسوم المعتمدة للمجموعة الصغيرة، أو تأجيلها إلى 19 أبريل، أو الانضمام إلى مجموعة 12 أبريل بحسب المقاعد المتاحة"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "minimum enrollment",
+      "cohort threshold",
+      "combine cohorts",
+      "الحد الأدنى للتسجيل",
+      "دمج المجموعات",
+      "تأجيل الدورة",
+      "minimum cohort enrollment",
+      "الحد الأدنى للمشاركين"
+    ]
+  },
+  {
+    "id": "ec-b04-duplicate-order",
+    "pack": "Retail and e-commerce",
+    "topic": "Possible duplicate order",
+    "title": "Check whether the buyer intended to place two matching orders",
+    "subject": "Please check orders {{first}} and {{second}}",
+    "body": "Orders {{first}} and {{second}} each list {{basket}}. Both are at the following fulfillment stage: {{status}}. The matching items may be intentional, so we need your instructions before taking action.\n\nPlease confirm whether you want both orders. If you intended only one, please identify the order reference to keep and the one you authorize us to cancel.",
+    "subjectAr": "مراجعة الطلبين {{first}} و{{second}}",
+    "bodyAr": "يتضمن كلٌّ من الطلبين {{first}} و{{second}} الأصناف التالية: {{basket}}. وحالة التجهيز لكليهما هي: {{status}}. قد تكونون طلبتم الأصناف نفسها مرتين عن قصد، لذا نحتاج إلى توجيهكم قبل اتخاذ أي إجراء.\n\nهل ترغبون في الإبقاء على الطلبين؟ إذا كنتم تقصدون طلبًا واحدًا فقط، فيرجى تحديد رقم الطلب الذي تريدون الإبقاء عليه ورقم الطلب الذي تفوّضوننا بإلغائه.",
+    "fields": [
+      {
+        "key": "first",
+        "label": "First order reference",
+        "example": "SO-EX41"
+      },
+      {
+        "key": "second",
+        "label": "Second order reference",
+        "example": "SO-EX42"
+      },
+      {
+        "key": "basket",
+        "label": "Matching items and quantities per order",
+        "example": "two grey shelf bins",
+        "exampleAr": "حاويتان رماديتان للرفوف"
+      },
+      {
+        "key": "status",
+        "label": "Verified reversible fulfillment status for both orders",
+        "example": "awaiting picking",
+        "exampleAr": "بانتظار جمع الأصناف"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "duplicate basket",
+      "duplicate order",
+      "order intent",
+      "تكرار الطلب",
+      "طلبان متطابقان",
+      "إلغاء طلب مكرر",
+      "duplicate order confirmation",
+      "طلبان مكرران"
+    ]
+  },
+  {
+    "id": "sw-b04-pilot-gate",
+    "pack": "Software and professional services",
+    "topic": "Pilot exit decision",
+    "title": "Decide whether to expand, extend or close a completed pilot",
+    "subject": "Rollout decision for {{pilot}}",
+    "body": "The trial period for {{pilot}} has ended. Here is how the observed results compare with the agreed exit criteria: {{results}}. Evidence still to verify: {{gap}}. The rollout scope under consideration is {{scope}}.\n\nPlease record your decision: authorize the proposed rollout, extend the pilot to gather specific evidence, or close it. If you choose an extension, please identify the evidence that would allow you to make the next decision.",
+    "subjectAr": "قرار التعميم بعد انتهاء تجربة «{{pilot}}»",
+    "bodyAr": "انتهت فترة تجربة «{{pilot}}». وفيما يلي مقارنة النتائج المرصودة بمعايير إنهاء التجربة المتفق عليها: {{results}}. وبشأن ما يلزم التحقق منه: {{gap}}. والنطاق المقترح للتعميم هو {{scope}}.\n\nنرجو تسجيل قراركم: اعتماد التعميم بالنطاق المقترح، أو تمديد التجربة لاستكمال أدلة محددة، أو إنهاؤها. وفي حال التمديد، يرجى تحديد الدليل اللازم لاتخاذ القرار التالي.",
+    "fields": [
+      {
+        "key": "pilot",
+        "label": "Pilot name or reference",
+        "example": "Queue pilot Q-15",
+        "exampleAr": "قوائم الانتظار Q-15"
+      },
+      {
+        "key": "results",
+        "label": "Measured results against each agreed criterion",
+        "example": "target 90% matched, observed 92% on weekday records",
+        "exampleAr": "المستهدف مطابقة 90%، والنتيجة المرصودة 92% في سجلات أيام العمل"
+      },
+      {
+        "key": "gap",
+        "label": "Missing evidence or explicitly verified evidence status",
+        "example": "no weekend records were available",
+        "exampleAr": "لم تتوفر سجلات لعطلة نهاية الأسبوع"
+      },
+      {
+        "key": "scope",
+        "label": "Proposed rollout boundaries",
+        "example": "two support desks in the east district",
+        "exampleAr": "مكتبا دعم في المنطقة الشرقية"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "pilot exit",
+      "go or no-go",
+      "rollout decision",
+      "قرار التعميم",
+      "تمديد التجربة",
+      "تقييم نتائج التجربة",
+      "software pilot rollout",
+      "تعميم البرنامج التجريبي"
+    ]
+  },
+  {
+    "id": "ed-b04-learner-substitute",
+    "pack": "Education and training providers",
+    "topic": "Learner substitution",
+    "title": "Check whether a substitute learner can take an allocated place",
+    "subject": "Substitution request for place {{booking}} on {{course}}",
+    "body": "{{current}} cannot attend {{course}} under booking {{booking}}. We would like {{substitute}} to take that place. Here is the information available for the eligibility check: {{eligibility}}.\n\nCould you verify whether the proposed learner qualifies under the course rules? Please transfer the place only if the change is authorized. Otherwise, please tell us which requirement or approval is outstanding.",
+    "subjectAr": "طلب استبدال مشارك في دورة {{course}} للحجز {{booking}}",
+    "bodyAr": "يتعذّر على {{current}} حضور دورة {{course}} ضمن الحجز {{booking}}. ونقترح نقل المقعد إلى {{substitute}}. والمعلومات المتاحة للتحقق من الأهلية هي {{eligibility}}.\n\nنرجو التحقق من أهلية المشارك البديل وفق شروط الدورة، ونقل المقعد إليه إذا كان الاستبدال معتمدًا. وإذا تعذّر ذلك، يرجى تحديد الشرط الذي لم يُستوفَ أو الموافقة التي لا تزال مطلوبة.",
+    "fields": [
+      {
+        "key": "booking",
+        "label": "Reference for the allocated seat",
+        "example": "ED-EX16"
+      },
+      {
+        "key": "course",
+        "label": "Course name or session reference",
+        "example": "Service planning workshop",
+        "exampleAr": "تخطيط الخدمة"
+      },
+      {
+        "key": "current",
+        "label": "Currently nominated learner name or registration identifier",
+        "example": "A. Vale",
+        "exampleAr": "أ. فال"
+      },
+      {
+        "key": "substitute",
+        "label": "Proposed substitute name or registration identifier",
+        "example": "M. Rowan",
+        "exampleAr": "م. روان"
+      },
+      {
+        "key": "eligibility",
+        "label": "Known prerequisite evidence or outstanding item",
+        "example": "introductory module completed, staff nomination pending",
+        "exampleAr": "اكتمال الوحدة التمهيدية وبقاء ترشيح جهة العمل قيد الانتظار"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "learner substitution",
+      "transfer training seat",
+      "replacement attendee",
+      "استبدال مشارك",
+      "نقل مقعد تدريبي",
+      "أهلية المشارك البديل",
+      "substitute learner",
+      "استبدال متدرب"
+    ]
+  },
+  {
+    "id": "op-b04-repaired-unit-release",
+    "pack": "Service and operations",
+    "topic": "Return of repaired equipment",
+    "title": "Arrange the handback of a repaired customer unit",
+    "subject": "Collection of your repaired {{asset}}",
+    "body": "The repair on your {{asset}}, serial {{serial}}, is complete under service record {{record}}. The unit is ready for collection at {{collection_point}}.\n\nWho is authorized to collect it on your behalf? At handover, please have that person match the serial number to the unit and acknowledge receipt on the service record.",
+    "subjectAr": "استلام {{asset}} بعد الإصلاح",
+    "bodyAr": "اكتمل إصلاح الوحدة ذات الرقم التسلسلي {{serial}} ({{asset}})، وسُجّلت أعمال الإصلاح في سجل الصيانة {{record}}. الجهاز جاهز للاستلام من {{collection_point}}.\n\nمن تفوّضون باستلام الجهاز نيابةً عنكم؟ نرجو أن يطابق المفوّض الرقم التسلسلي مع الرقم المدوّن على الجهاز عند التسليم، ثم يؤكد استلامه في سجل الصيانة.",
+    "fields": [
+      {
+        "key": "asset",
+        "label": "Customer-owned unit or model",
+        "example": "Mixer EX-M4",
+        "exampleAr": "الخلاط EX-M4"
+      },
+      {
+        "key": "serial",
+        "label": "Serial number on the repaired unit",
+        "example": "MX-0482",
+        "exampleAr": "MX-0482"
+      },
+      {
+        "key": "record",
+        "label": "Repair and handback record reference",
+        "example": "SR-318",
+        "exampleAr": "SR-318"
+      },
+      {
+        "key": "collection_point",
+        "label": "Confirmed collection point",
+        "example": "East workshop, desk 2",
+        "exampleAr": "الورشة الشرقية، المكتب 2"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "repaired equipment pickup",
+      "repair handback",
+      "serial match",
+      "استلام جهاز بعد الإصلاح",
+      "تفويض المستلم",
+      "الرقم التسلسلي",
+      "repaired unit collection"
+    ]
+  },
+  {
+    "id": "sa-b04-pricelist-cutover",
+    "pack": "Sales and accounts",
+    "topic": "Price list transition",
+    "title": "Classify open quotations when a new price list takes effect",
+    "subject": "Open quotations when {{new_list}} takes effect",
+    "body": "{{new_list}} takes effect on {{effective_date}} and replaces {{old_list}}. Please apply the following transition rule: {{transition_rule}}. The following quotations await review: {{quotes}}.\n\nPlease identify by quotation reference which qualify under the previous schedule and which move to the new list. For any exception or unclear case, name the approval owner before communicating a revised price.",
+    "subjectAr": "مراجعة عروض الأسعار المفتوحة عند بدء سريان {{new_list}}",
+    "bodyAr": "تسري {{new_list}} اعتبارًا من {{effective_date}} وتحلّ محل {{old_list}}. قاعدة الانتقال بين القائمتين هي: {{transition_rule}}. والعروض المطلوب مراجعتها هي: {{quotes}}.\n\nنرجو تحديد القائمة التي تنطبق على كل عرض، مع ذكر مرجعه. وإذا تطلّب أي عرض استثناءً أو تعذّر تحديد القائمة التي تنطبق عليه، فيرجى تحديد صاحب صلاحية البت فيه قبل إبلاغ العميل بسعر معدّل.",
+    "fields": [
+      {
+        "key": "new_list",
+        "label": "Approved new price list and revision",
+        "example": "List S3",
+        "exampleAr": "القائمة S3"
+      },
+      {
+        "key": "effective_date",
+        "label": "Effective date of the new list",
+        "example": "1 April 2027",
+        "exampleAr": "1 أبريل 2027"
+      },
+      {
+        "key": "old_list",
+        "label": "Previous price list and revision",
+        "example": "List S2",
+        "exampleAr": "القائمة S2"
+      },
+      {
+        "key": "transition_rule",
+        "label": "Approved transition condition, or status if unresolved",
+        "example": "Offers accepted in writing before 1 April retain S2",
+        "exampleAr": "تبقى القائمة S2 سارية للعروض المقبولة خطيًا قبل 1 أبريل"
+      },
+      {
+        "key": "quotes",
+        "label": "Open quote references and known eligibility evidence or gaps",
+        "example": "Q-18 and Q-24, acceptance dates under review",
+        "exampleAr": "Q-18 وQ-24، وتواريخ القبول قيد المراجعة"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "price list cutover",
+      "open quotations",
+      "old price list",
+      "قائمة الأسعار السابقة",
+      "العروض المفتوحة",
+      "تغيير قائمة الأسعار",
+      "تطبيق قائمة الأسعار الجديدة"
+    ]
+  },
+  {
+    "id": "ev-b04-release-venue-hold",
+    "pack": "Events and hospitality",
+    "topic": "Provisional venue booking",
+    "title": "Decide whether to retain a provisional venue hold",
+    "subject": "Decision on the provisional hold for {{event}}",
+    "body": "{{venue}} has placed a provisional hold for {{event}}. Slot: {{slot}}. The hold expires on {{deadline}}. The deposit required to retain the slot is {{deposit}}.\n\nBy that deadline, please authorize the deposit or instruct us to release the hold so the venue can offer the slot to another organizer.",
+    "subjectAr": "قرار الإبقاء على الحجز المبدئي لفعالية {{event}}",
+    "bodyAr": "لدى {{venue}} حجز مبدئي لفعالية {{event}}. الموعد المحجوز: {{slot}}. وتنتهي مهلة الحجز في {{deadline}}. والدفعة المقدّمة المطلوبة للإبقاء على الحجز هي {{deposit}}.\n\nنرجو قبل انقضاء المهلة الموافقة على سداد الدفعة أو توجيهنا بإلغاء الحجز المبدئي ليتسنّى للمكان إتاحة الموعد لمنظّم آخر.",
+    "fields": [
+      {
+        "key": "event",
+        "label": "Event name",
+        "example": "Design Forum",
+        "exampleAr": "ملتقى التصميم"
+      },
+      {
+        "key": "venue",
+        "label": "Venue holding the space",
+        "example": "Aster Hall",
+        "exampleAr": "مركز أستر"
+      },
+      {
+        "key": "slot",
+        "label": "Date and session held",
+        "example": "18 May 2027, morning",
+        "exampleAr": "صباح 18 مايو 2027"
+      },
+      {
+        "key": "deadline",
+        "label": "Release deadline with time zone",
+        "example": "15 April 2027 at 12:00 UTC",
+        "exampleAr": "15 أبريل 2027، الساعة 12:00 بالتوقيت العالمي"
+      },
+      {
+        "key": "deposit",
+        "label": "Deposit amount and currency required by the venue",
+        "example": "SAR 1,250",
+        "exampleAr": "1,250 ريالًا سعوديًا"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "venue hold",
+      "deposit authorization",
+      "tentative booking",
+      "حجز مبدئي",
+      "عربون القاعة",
+      "مهلة تأكيد الحجز",
+      "venue hold deposit",
+      "عربون حجز القاعة"
+    ]
+  },
+  {
+    "id": "sw-b04-customer-data-handoff",
+    "pack": "Software and professional services",
+    "topic": "Customer data return",
+    "title": "Confirm who may receive a customer data export at service closure",
+    "subject": "Recipient for the {{engagement}} data export",
+    "body": "As {{engagement}} closes, the export approved for return covers {{scope}}. Its reference is {{export_ref}}. The agreed transfer method is {{channel}}.\n\nPlease name the person authorized to receive this export. Once it reaches them through the agreed channel, please have them confirm receipt against {{export_ref}} and identify anything missing from the agreed scope.",
+    "subjectAr": "تحديد المستلم المفوّض لملف بيانات {{engagement}}",
+    "bodyAr": "مع انتهاء {{engagement}}، تشمل البيانات المعتمدة للتسليم {{scope}}. مرجع ملف التصدير هو {{export_ref}}، وطريقة التسليم المتفق عليها هي {{channel}}.\n\nنرجو تسمية الشخص المفوّض باستلام الملف. وبعد وصوله إليه عبر القناة المتفق عليها، نرجو أن يؤكّد الاستلام مع ذكر المرجع {{export_ref}}، وأن يحدّد أي بيانات لم يتسلّمها ضمن النطاق المتفق عليه.",
+    "fields": [
+      {
+        "key": "engagement",
+        "label": "Service or engagement closing",
+        "example": "Pilot support agreement ES-2",
+        "exampleAr": "اتفاقية دعم التشغيل التجريبي ES-2"
+      },
+      {
+        "key": "scope",
+        "label": "Agreed export contents and period",
+        "example": "Closed tickets for March 2027",
+        "exampleAr": "تذاكر الدعم المغلقة لشهر مارس 2027"
+      },
+      {
+        "key": "export_ref",
+        "label": "Export package identifier or manifest reference",
+        "example": "EX-041 R1",
+        "exampleAr": "EX-041 R1"
+      },
+      {
+        "key": "channel",
+        "label": "Previously agreed transfer channel",
+        "example": "Client transfer portal",
+        "exampleAr": "بوابة العميل لنقل الملفات"
+      }
+    ],
+    "model": "Handover and acknowledgment",
+    "keywords": [
+      "customer data export",
+      "service closure",
+      "data handback",
+      "تسليم بيانات العميل",
+      "ملف تصدير البيانات",
+      "إقرار استلام البيانات",
+      "customer data handoff"
+    ]
+  },
+  {
+    "id": "pe-b04-final-handover-date",
+    "pack": "People and administration",
+    "topic": "Final working day and handover",
+    "title": "Confirm a departing employee’s last working day and handover recipient",
+    "subject": "Final working day and handover for {{employee}}",
+    "body": "We received the resignation from {{employee}} on {{received}}. The final working day is recorded as {{date_status}}. The handover covers {{scope}}.\n\nPlease confirm the agreed last working day and name the person who will accept the completed handover. If the date still needs approval, please identify who can confirm it so we can plan the handover.",
+    "subjectAr": "تأكيد آخر يوم عمل وتحديد مستلم مهام {{employee}}",
+    "bodyAr": "تسلّمنا استقالة {{employee}} في {{received}}. والوضع المسجّل لآخر يوم عمل هو: {{date_status}}. ويشمل التسليم {{scope}}.\n\nيرجى تأكيد آخر يوم عمل متفق عليه وتسمية من سيتسلّم المهام عند اكتمال التسليم. وإذا كان التاريخ لا يزال بانتظار الاعتماد، فيرجى تحديد صاحب الصلاحية لتنسيق موعد التسليم معه.",
+    "fields": [
+      {
+        "key": "employee",
+        "label": "Departing employee or internal reference",
+        "example": "Employee EMP-14",
+        "exampleAr": "الموظف EMP-14"
+      },
+      {
+        "key": "received",
+        "label": "Date the resignation was received",
+        "example": "5 April 2027",
+        "exampleAr": "5 أبريل 2027"
+      },
+      {
+        "key": "date_status",
+        "label": "Proposed final date and its status, or explicitly undecided",
+        "example": "30 April proposed, pending agreement",
+        "exampleAr": "30 أبريل مقترح وبانتظار الاتفاق"
+      },
+      {
+        "key": "scope",
+        "label": "Responsibilities or records to hand over",
+        "example": "Supplier renewals and open requests",
+        "exampleAr": "تجديد عقود المورّدين والطلبات المفتوحة"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "last working day",
+      "resignation handover",
+      "handover acceptance",
+      "آخر يوم عمل",
+      "تسليم المهام",
+      "مستلم العهدة",
+      "final handover date",
+      "تاريخ التسليم الوظيفي"
+    ]
+  },
+  {
+    "id": "ed-b04-assessment-makeup",
+    "pack": "Education and training providers",
+    "topic": "Missed assessment",
+    "title": "Request a makeup assessment decision for an enrolled participant",
+    "subject": "Makeup assessment for {{participant}} in {{course}}",
+    "body": "{{participant}} is enrolled in {{course}} and missed {{assessment}}. The eligibility information on record is {{eligibility}}.\n\nPlease confirm whether a makeup assessment is authorized. If so, name the session the participant may attend. If a decision is pending, please identify any evidence you need to decide.",
+    "subjectAr": "طلب البت في إجراء تقييم تعويضي للمشارك {{participant}} في {{course}}",
+    "bodyAr": "المشارك {{participant}} مسجّل في {{course}} ولم يحضر {{assessment}}. والمعلومات المسجّلة بشأن أهليته لإجراء تقييم تعويضي هي: {{eligibility}}.\n\nيرجى تأكيد ما إذا كان مسموحًا له بإجراء التقييم التعويضي، وتحديد الجلسة التي يمكنه حضورها في حال الموافقة. وإذا لم يُتخذ القرار بعد، فما المستندات أو المعلومات اللازمة للبت فيه؟",
+    "fields": [
+      {
+        "key": "participant",
+        "label": "Participant reference",
+        "example": "L-174",
+        "exampleAr": "L-174"
+      },
+      {
+        "key": "course",
+        "label": "Course and cohort",
+        "example": "Planning Skills, cohort P2",
+        "exampleAr": "دورة مهارات التخطيط، المجموعة P2"
+      },
+      {
+        "key": "assessment",
+        "label": "Missed assessed session and date",
+        "example": "Practical assessment on 8 April 2027",
+        "exampleAr": "التقييم العملي في 8 أبريل 2027"
+      },
+      {
+        "key": "eligibility",
+        "label": "Applicable eligibility rule or known pending requirement",
+        "example": "Coordinator review required under section 3",
+        "exampleAr": "يلزم الرجوع إلى المنسّق وفق البند 3"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "missed assessment",
+      "makeup session",
+      "training eligibility",
+      "تقييم تعويضي",
+      "غياب عن التقييم",
+      "جلسة بديلة",
+      "makeup assessment",
+      "اختبار تعويضي"
+    ]
+  },
+  {
+    "id": "ev-b04-speaker-recording",
+    "pack": "Events and hospitality",
+    "topic": "Speaker recording permissions",
+    "title": "Confirm permitted recording and replay uses for a session",
+    "subject": "Recording permissions for {{session}} at {{event}}",
+    "body": "Thank you for confirming {{session}} at {{event}}. We have no recording permission on file. We propose the following recording: {{capture}}. We are seeking permission for these uses: {{uses}}.\n\nPlease say whether we may make the recording and which of the proposed uses, if any, you authorize. Please specify any slides, segments or channels to exclude. We will only record or share the session within the permissions you confirm.",
+    "subjectAr": "طلب الإذن بتسجيل جلسة {{session}} في {{event}}",
+    "bodyAr": "شكرًا لتأكيد مشاركتكم في جلسة {{session}} ضمن {{event}}. لم نتلقَّ إذنًا بالتسجيل بعد. نقترح التسجيل التالي: {{capture}}. ونطلب إذنكم للاستخدامات التالية: {{uses}}.\n\nيرجى تحديد ما إذا كنتم توافقون على التسجيل، وأيٍّ من الاستخدامات المقترحة تأذنون به، إن وُجد. ونرجو بيان أي شرائح أو فقرات أو قنوات نشر ترغبون في استثنائها. سنقتصر في تسجيل الجلسة ومشاركتها على ما تأذنون به صراحةً.",
+    "fields": [
+      {
+        "key": "session",
+        "label": "Confirmed session title",
+        "example": "Designing a training kitchen",
+        "exampleAr": "تصميم مطبخ تدريبي"
+      },
+      {
+        "key": "event",
+        "label": "Event name or edition",
+        "example": "Learning Summit 2027",
+        "exampleAr": "قمة التعلّم 2027"
+      },
+      {
+        "key": "capture",
+        "label": "Proposed recording scope and format",
+        "example": "Audio of the presentation only",
+        "exampleAr": "صوت العرض التقديمي فقط"
+      },
+      {
+        "key": "uses",
+        "label": "Proposed uses, audiences, channels and duration where known",
+        "example": "Private replay for ticket holders for 14 days",
+        "exampleAr": "إعادة عرض خاصة لحاملي التذاكر لمدة 14 يومًا"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "speaker recording consent",
+      "session replay",
+      "redistribution permission",
+      "إذن تسجيل الجلسة",
+      "حقوق إعادة العرض",
+      "موافقة المتحدث",
+      "موافقة المتحدث على التسجيل"
+    ]
+  },
+  {
+    "id": "sa-b04-account-reactivation",
+    "pack": "Sales and accounts",
+    "topic": "Lapsed repeat account",
+    "title": "Ask a former repeat buyer what changed",
+    "subject": "A question about your orders for {{product}}",
+    "body": "Our last recorded order for {{product}} from {{account}} was {{last_order}}. You previously ordered {{pattern}}. Has anything changed in what you need or how you buy?\n\nIf there is a particular product, service or commercial issue, please tell me which one matters most and whether you would like someone to follow up. If you would prefer to leave it here, a short note is enough.",
+    "subjectAr": "استفسار عن طلبات {{account}} من {{product}}",
+    "bodyAr": "آخر طلب مسجّل لدينا من {{account}} لشراء {{product}} هو {{last_order}}. وكنتم تطلبون هذا الصنف سابقًا {{pattern}}. هل تغيّرت احتياجاتكم أو طريقة الشراء لديكم؟\n\nإذا كانت لديكم ملاحظة تتعلق بالمنتج أو الخدمة أو الشروط التجارية، فما أهم نقطة بالنسبة إليكم، وهل ترغبون في أن يتواصل معكم أحد بشأنها؟ وإذا فضّلتم ألّا نعاود التواصل بشأن هذه الطلبات، فيكفينا إبلاغنا بذلك.",
+    "fields": [
+      {
+        "key": "product",
+        "label": "Product or category previously reordered",
+        "example": "barista tool kits",
+        "exampleAr": "أطقم أدوات تحضير القهوة"
+      },
+      {
+        "key": "account",
+        "label": "Former repeat buying account",
+        "example": "Silver Gate Café",
+        "exampleAr": "مقهى البوابة الفضية"
+      },
+      {
+        "key": "last_order",
+        "label": "Last order reference and date on record",
+        "example": "SO-214 on 3 February 2027",
+        "exampleAr": "SO-214 بتاريخ 3 فبراير 2027"
+      },
+      {
+        "key": "pattern",
+        "label": "Observed ordering frequency or pattern",
+        "example": "monthly",
+        "exampleAr": "كل شهر"
+      }
+    ],
+    "model": "Follow-up",
+    "keywords": [
+      "lapsed customer",
+      "repeat orders stopped",
+      "account reactivation",
+      "عميل سابق",
+      "توقف الطلبات المتكررة",
+      "استعادة عميل",
+      "dormant account reactivation",
+      "إعادة تنشيط حساب عميل"
+    ]
+  },
+  {
+    "id": "ev-b04-programme-change",
+    "pack": "Events and hospitality",
+    "topic": "Event programme substitution",
+    "title": "Approve a replacement session before updating attendees",
+    "subject": "Programme decision for {{slot}} at {{event}}",
+    "body": "The speaker for {{original}} at {{event}} cannot attend their scheduled slot. The affected time slot is {{slot}}. The available replacement is {{replacement}}. We could also change the schedule as follows: {{alternative}}.\n\nMay we book the replacement for that slot, or should we make the alternative schedule change? Once you confirm the programme, please name who will notify attendees of the approved change.",
+    "subjectAr": "قرار بشأن فقرة {{slot}} في برنامج {{event}}",
+    "bodyAr": "يتعذّر على المتحدث المكلّف بتقديم {{original}} في {{event}} حضور الموعد المحدّد، وهو {{slot}}. والجلسة البديلة المتاحة هي {{replacement}}. أما التعديل الآخر المقترح على البرنامج فهو {{alternative}}.\n\nهل توافقون على حجز الجلسة البديلة في الموعد نفسه، أم نعتمد التعديل الآخر على البرنامج؟ وبعد اعتماد الخيار المناسب، يرجى تحديد من سيُبلغ الحضور بالتغيير.",
+    "fields": [
+      {
+        "key": "slot",
+        "label": "Affected programme date and time",
+        "example": "8 June 2027 at 14:00 local time",
+        "exampleAr": "8 يونيو 2027، الساعة 14:00 بالتوقيت المحلي"
+      },
+      {
+        "key": "event",
+        "label": "Event name",
+        "example": "Customer Experience Day",
+        "exampleAr": "يوم تجربة العميل"
+      },
+      {
+        "key": "original",
+        "label": "Booked session or presenter and session",
+        "example": "Tool selection, session D3",
+        "exampleAr": "جلسة اختيار الأدوات D3"
+      },
+      {
+        "key": "replacement",
+        "label": "Available replacement session and presenter if known",
+        "example": "Workshop planning with Dana Reed",
+        "exampleAr": "تخطيط ورش العمل مع دانا ريد"
+      },
+      {
+        "key": "alternative",
+        "label": "Schedule change proposed if the substitute is declined",
+        "example": "Bring the existing panel forward to this slot",
+        "exampleAr": "تقديم موعد الجلسة الحوارية القائمة إلى هذا الموعد"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "speaker cancellation",
+      "replacement session",
+      "programme change",
+      "اعتذار متحدث",
+      "جلسة بديلة",
+      "تعديل برنامج الفعالية",
+      "event programme change"
+    ]
   }
 ]

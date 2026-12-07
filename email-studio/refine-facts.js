@@ -10,7 +10,8 @@ window.ET_REFINE_FACTS = (() => {
   function digits(s) {
     return s.normalize('NFKC').replace(/[٠-٩۰-۹]/g, c => String(c.charCodeAt(0) - (c <= '٩' ? 0x660 : 0x6f0)))
       .replace(/[\u061c\u200e\u200f\u2066-\u2069]/g,'').replace(/٫/g,'.').replace(/٬/g,'')
-      .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'').replace(/٪/g,'%').replace(/[−–](?=\d)/g,'-');
+      .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'').replace(/٪/g,'%').replace(/[−–](?=\d)/g,'-')
+      .replace(/\+\s*\/\s*[-−]|\bplus or minus\b/gi,'±');
   }
   function fold(s) {
     return digits(s).toLowerCase().replace(/[\u064b-\u065f\u0670ـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')
@@ -66,17 +67,20 @@ window.ET_REFINE_FACTS = (() => {
     ['nine|تسع[ةه]?','9'],['ten|عشر[ةه]?','10'],['eleven|احد عشر','11'],['twelve|اثنا عشر','12']
   ];
   function countText(text) {
+    // An editorial instruction to choose one course of action is not an inventory quantity.
+    text=text.replace(/\b(choose|select|authorize|authorise|pick) one (?:course of action|of the following (?:options|actions))\b/g,'$1 a course of action');
     for (const [word,amount] of countWords) {
-      text=text.replace(new RegExp('(?<![\\p{L}\\p{N}])(?:'+word+')(?![\\p{L}\\p{N}])','gu'),amount);
+      text=text.replace(new RegExp('(?<![\\p{L}\\p{N}])(?:و(?=[ء-ي]))?(?:'+word+')(?![\\p{L}\\p{N}])','gu'),' '+amount);
     }
     return text;
   }
   const statuses={
-    ordered:/\bordered\b|\bon order\b|\border (?:of|for)\b|\bof (?:the )?\d+|طلبتم|طلبنا|المطلوب|اصل \d|في الطلب|تم طلب/,
+    ordered:/\bordered\b|\bon order\b|\border (?:of|for)\b|\bof (?:the )?\d+ (?:units?|items?|pieces?)\b|طلبتم|طلبنا|الكمية المطلوبة|العدد المطلوب|^المطلوب\s*[:：]?\s*\d|اصل \d|في الطلب|تم طلب/,
     collected:/\bcollected\b|\bpicked up\b|\btook delivery\b|استلم|تسلم|المستلم|جر[يى] استلام|تم استلام|تم تحصيل|تم جمع/,
     received:/\breceived\b|\breceipt of\b/,
     pending:/\bpending\b|\bremain(?:ing|s|ed)?\b|\boutstanding\b|\bawaiting\b|\bleft\b|متبقي|بانتظار|في انتظار|تبق|بقي|معلق/,
     ready:/\bready\b|\bavailable for (?:pickup|collection)\b|جاهز|الجاهز/,
+    stock:/\b(?:replacement stock|in (?:stock|inventory)|on hand|available as replacements?)\b|المخزون المتاح|متوفر(?:ة)? كبديل|تتوفر|لدينا\s+\d+\s+(?:وحدات|قطع|بطانات)/,
     delivered:/\bdelivered\b|تم تسليم|سلمنا/,shipped:/\bshipped\b|\bdispatched\b|تم شحن|شحنا/,
     approved:/\bapproved\b|\bauthori[sz]ed\b|اعتمدنا|وافقنا|تم اعتماد|معتمد/,
     rejected:/\brejected\b|\bdeclined\b|رفضنا|مرفوض|رفضت/,
@@ -101,8 +105,8 @@ window.ET_REFINE_FACTS = (() => {
   }
   function quantityRoles(text) {
     const result=[];
-    for (const c of clauses(text)) {
-      const numeric=[...countText(c).matchAll(number)];
+    for (const c of clauses(countText(text))) {
+      const numeric=[...c.matchAll(number)];
       for (const key of matches(c,statuses)) {
         if (!numeric.length) continue;
         const position=c.search(statuses[key]);
@@ -111,6 +115,51 @@ window.ET_REFINE_FACTS = (() => {
       }
     }
     return values(result);
+  }
+  const dimensionUnits='(?:mm|cm|millimet(?:er|re)s?|centimet(?:er|re)s?|مم|ملم|سم)';
+  const measurement=new RegExp('([+-]?\\d+(?:\\.\\d+)?)\\s*(?:±\\s*(\\d+(?:\\.\\d+)?)\\s*)?('+dimensionUnits+')(?![\\p{L}])','gu');
+  function drawingDimensions(text) {
+    const tolerances=[],roles={specified:[],measured:[]};
+    // In paired dimensions, the two readings correspond to the order of the two labels.
+    text=text.replace(/\b(measured|specified) and (specified|measured)\b[^.;\n]{0,100}\brespectively\b/g,(phrase,first,second)=>{
+      const readings=[...phrase.matchAll(measurement)];
+      if(first===second||readings.length!==2||readings.some(r=>r[2]))return phrase;
+      roles[first].push(readings[0][1]);roles[second].push(readings[1][1]);return ' ';
+    });
+    for(const c of clauses(text)){
+      const readings=[...c.matchAll(measurement)];
+      for(const [,nominal,tolerance] of readings) if(tolerance) tolerances.push(nominal+' ± '+tolerance);
+      // Multiple readings without separate labels are ambiguous; do not guess their roles.
+      if(readings.length!==1)continue;
+      const role=/\b(?:specifies|specified|required|nominal|target|calls for)\b|المطلوب|الاسمي|ينص المخطط|يحدد المخطط/.test(c)?'specified':
+        /\b(?:measured|measurement|observed|actual|inspection .{0,50}found)\b|نتيجة القياس|سجل الفحص|المقاس الفعلي/.test(c)?'measured':'';
+      if(role)roles[role].push(readings[0][1]);
+    }
+    return {tolerance:values(tolerances),specified:values(roles.specified),measured:values(roles.measured)};
+  }
+  function shipmentDecisions(text){
+    const states={trace:[],liability:[],freight:[],release:[]};
+    for(const c of clauses(text)){
+      if(/\b(?:trace|tracing|search|investigation)\b|طلب البحث|عملية البحث|التحقيق/.test(c)&&!/\b(?:if|when|whether|once|until)\b|(?:^|\s)(?:اذا|عندما|حين|متي)\s/.test(c)){
+        if(/\bnot (?:yet )?(?:been )?closed\b|لم (?:يتم اغلاق|يغلق)|غير مغلق/.test(c))states.trace.push('open');
+        else if(/\bnot (?:yet )?open\b|غير مفتوح/.test(c))states.trace.push('not open');
+        else if(/\b(?:is|remains|still|stays) open\b|\bongoing\b|مفتوح|لا يزال جاريا|ما زال جاريا/.test(c))states.trace.push('open');
+        else if(/\b(?:closed|concluded)\b|اغلق|مغلق|اقفل/.test(c))states.trace.push('closed');
+      }
+      if(/\b(?:liability|liable|responsibility)\b|مسؤولية|مسؤول عن/.test(c)){
+        if(/\b(?:undecided|unresolved|undetermined|unconfirmed|under review|not (?:yet )?(?:been )?(?:determined|decided|settled|confirmed))\b|لم تحسم|لم تتحدد|لم تثبت|لم يصدر قرار|غير محسومة|قيد (?:البحث|المراجعة)/.test(c))states.liability.push('unresolved');
+        else if(/\b(?:not liable|denied liability)\b|غير مسؤول|انتفت مسؤولية/.test(c))states.liability.push('denied');
+        else if(/\b(?:is|was|held) liable\b|\b(?:accepts?|accepted|assumes?|assumed) (?:full )?(?:liability|responsibility)\b|\bliability (?:is |was |has been )?(?:settled|confirmed)\b|ثبتت مسؤولية|حسمت مسؤولية|الناقل مسؤول عن|يتحمل الناقل مسؤولية/.test(c))states.liability.push('assigned');
+      }
+      if(/\bfreight\b|(?:تكلفة|رسوم|اجرة) (?:ال)?شحن/.test(c)){
+        if(/\b(?:lacks? approval|awaiting approval|waiting for approval|pending approval|not (?:yet )?(?:been )?approved|unapproved)\b|بانتظار الاعتماد|ب(?:انتظار|حاجة الي) الموافقة|لم تعتمد|لم توافق|غير معتمدة/.test(c))states.freight.push('not approved');
+        else if(/\b(?:approved|authorized|authorised)\b|(?:^|\s)و?اعتمدت تكلفة|تكلفة الشحن معتمدة|تم اعتماد/.test(c))states.freight.push('approved');
+      }
+      if(/\b(?:is|was|remains|still) (?:on hold|held)\b|\b(?:we are|we're) holding (?:the|this) (?:item|bracket|shipment|order|part)\b|^(?:(?:لا يزال|ما زال) )?(?:الصنف|الحامل|البند|الطلب|الشحنة) معلق|ابقينا .{1,32} قيد التعليق/.test(c))states.release.push('held');
+      if(/\b(?:is|was|has been) (?:cleared for release|released)\b|(?:^|\s)و?افرج عن|تم الافراج عن/.test(c))states.release.push('released');
+      if(/\bconcession (?:was |is |has been |already )*approved\b|(?:^|\s)و?اعتمد الاستثناء|الاستثناء (?:الذي )?(?:اعتمد|معتمد)/.test(c))states.release.push('concession approved');
+    }
+    return Object.fromEntries(Object.entries(states).map(([label,list])=>[label,values(list)]));
   }
   const charges = {
     freight:/\b(?:freight|carriage|shipping (?:fee|charge|cost))\b|اجرة الشحن|تكلفة الشحن|رسوم الشحن/,
@@ -133,7 +182,7 @@ window.ET_REFINE_FACTS = (() => {
     collected:/\bcollected\b|\bpicked up\b|\breceived\b|استلم|جر[يى] استلام|تم استلام|تسلم/,
 
     paid:/\b(?:unpaid|paid)\b|\b(?:payment (?:has been |was |is )?received|received payment)\b|سداد الفاتورة|تسديد الفاتورة|مدفوعة?|مسددة?|سددنا/,
-    shipped:/\bshipped\b|\bdispatched\b|(?:تم|يتم) شحن|الطلب مشحون|شحنا/,
+    shipped:/\bshipped\b|\bdispatched\b|\b(?:sent|sent out) (?:the |a )?replacement\b|\breplacement (?:has |had )?(?:already )?(?:been |was )?sent\b|(?:تم|يتم) شحن|الطلب مشحون|شحنا|ارسلنا البديل|ارسل البديل بالفعل|(?:جر[ىي]|تم) ارسال البديل/,
     delivered:/\bdelivered\b|(?:تم|يتم) تسليم|سلمنا الطلب/,
     approved:/\bapproved\b|(?:تم|تتم|تمت) (?:الموافقة|اعتماد)|غير معتمد|اعتمدنا/,
     signed:/\bsigned\b|(?:تم|يتم) توقيع|موقع من/
@@ -169,8 +218,10 @@ window.ET_REFINE_FACTS = (() => {
   };
   function conditionalFacts(text) {
     const result=[];
-    for (const c of clauses(text)) {
-      const rel=/\b(before|prior to|until|after|upon|once|subject to|only if|provided (?:that)?|conditional on|if)\b|قبل|بعد|بمجرد|عند|بشرط|رهنا|شريطة|اذا/u.exec(c);
+    for (let c of clauses(text)) {
+      // "ما إذا" introduces an indirect question. "لم تُحسم بعد" describes a pending decision.
+      c=c.replace(/ما اذا|(?<=لم (?:تحسم|يتقرر|تتحدد|تثبت|تعتمد)) بعد(?=\s|$)|(?<=لم توافق [\p{L}]{1,20}) بعد(?= علي)/gu,'');
+      const rel=/\b(before|prior to|until|after|upon|once|subject to|only if|provided (?:that)?|conditional on|if)\b|(?<![\p{L}\p{N}])(?:و|ف)?(?:قبل|بعد|بمجرد|عند|بشرط|رهنا|شريطة|اذا)(?![\p{L}\p{N}])/u.exec(c);
       if (rel) {
         const rest=c.slice(rel.index+rel[0].length).trim();
         if (rel[0]==='بعد' && !rest) continue; // Arabic sentence-final بعد means “yet”.
@@ -218,6 +269,11 @@ window.ET_REFINE_FACTS = (() => {
     'An amount, currency, percentage or measurement changed.':'تغيّر مبلغ أو عملة أو نسبة أو وحدة قياس.',
     'Check which amount belongs to each charge.':'تحقق من المبلغ المنسوب إلى كل بند من الرسوم.',
     'Check which quantity belongs to each status.':'تحقق من الكمية المرتبطة بكل حالة.',
+    'Check the specified and measured dimensions and the tolerance.':'راجع البُعد المطلوب ونتيجة القياس وحدود التفاوت المسموح.',
+    'The shipment search status changed.':'تغيّرت حالة البحث عن الشحنة.',
+    'The stated liability changed.':'تغيّرت حالة تحديد المسؤولية.',
+    'The approval status of the freight cost changed.':'تغيّرت حالة اعتماد تكلفة الشحن.',
+    'The hold, release or concession status changed.':'تغيّرت حالة التعليق أو الإفراج أو قبول الاستثناء.',
     'A payment, dispatch, delivery, approval or signature status changed.':'تغيّرت حالة السداد أو الشحن أو التسليم أو الموافقة أو التوقيع.',
     'Check which document is attached, missing or due later.':'تحقق من حالة كل مستند، وهل هو مرفق أو غير مرفق أو سيُرسل لاحقًا.',
     'Check the level of certainty, approval or commitment.':'راجع ما إذا كانت الصياغة تعبّر عن احتمال أو موافقة أو التزام.',
@@ -240,6 +296,13 @@ window.ET_REFINE_FACTS = (() => {
     compare(measures(t1),measures(t2),'An amount, currency, percentage or measurement changed.');
     compare(chargeAmounts(t1),chargeAmounts(t2),'Check which amount belongs to each charge.');
     compare(quantityRoles(n1),quantityRoles(n2),'Check which quantity belongs to each status.');
+    const d1=drawingDimensions(n1),d2=drawingDimensions(n2);
+    if(d1.tolerance!==d2.tolerance||['specified','measured'].some(role=>d1[role]&&d2[role]&&d1[role]!==d2[role]))reasons.push('Check the specified and measured dimensions and the tolerance.');
+    const s1=shipmentDecisions(t1),s2=shipmentDecisions(t2);
+    compare(s1.trace,s2.trace,'The shipment search status changed.');
+    compare(s1.liability,s2.liability,'The stated liability changed.');
+    compare(s1.freight,s2.freight,'The approval status of the freight cost changed.');
+    compare(s1.release,s2.release,'The hold, release or concession status changed.');
     compare(operationalState(t1),operationalState(t2),'A payment, dispatch, delivery, approval or signature status changed.');
     compare(attachmentFacts(t1),attachmentFacts(t2),'Check which document is attached, missing or due later.');
     compare(decisionState(t1),decisionState(t2),'Check the level of certainty, approval or commitment.');
