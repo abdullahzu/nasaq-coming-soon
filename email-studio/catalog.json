@@ -12,12 +12,14 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "use",
         "label": "Operating purpose",
-        "example": "Bakery production and collection"
+        "example": "Bakery production and collection",
+        "exampleAr": "إنتاج المخبوزات واستلام الطلبات"
       }
     ],
     "model": "Request and action",
@@ -41,17 +43,20 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "area",
         "label": "Area or room",
-        "example": "Wash-up room"
+        "example": "Wash-up room",
+        "exampleAr": "غرفة غسل الأواني"
       },
       {
         "key": "site_data",
         "label": "Available site information",
-        "example": "An updated survey and services plan"
+        "example": "An updated survey and services plan",
+        "exampleAr": "رفع مساحي محدّث ومخطط محدّث للخدمات"
       }
     ],
     "model": "Request and action",
@@ -74,22 +79,26 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "file",
         "label": "Document or drawing reference",
-        "example": "GA-02 revision B"
+        "example": "GA-02 revision B",
+        "exampleAr": "GA-02، المراجعة B"
       },
       {
         "key": "use",
         "label": "Operating purpose",
-        "example": "Bakery production and collection"
+        "example": "Bakery production and collection",
+        "exampleAr": "إنتاج المخبوزات واستلام الطلبات"
       },
       {
         "key": "options",
         "label": "Options under consideration",
-        "example": "A single delivery or two collections"
+        "example": "A single delivery or two collections",
+        "exampleAr": "عملية تسليم واحدة أو عمليتا استلام"
       }
     ],
     "model": "Options and decision",
@@ -112,22 +121,26 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       },
       {
         "key": "detail",
         "label": "Specific detail",
-        "example": "Clear opening at the goods entrance"
+        "example": "Clear opening at the goods entrance",
+        "exampleAr": "الأبعاد الصافية لفتحة مدخل البضائع"
       },
       {
         "key": "file",
         "label": "Document or drawing reference",
-        "example": "GA-02 revision B"
+        "example": "GA-02 revision B",
+        "exampleAr": "GA-02، المراجعة B"
       }
     ],
     "model": "Request and action",
@@ -150,22 +163,26 @@
       {
         "key": "file",
         "label": "Document or drawing reference",
-        "example": "GA-02 revision B"
+        "example": "GA-02 revision B",
+        "exampleAr": "GA-02، المراجعة B"
       },
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "area",
         "label": "Area or room",
-        "example": "Wash-up room"
+        "example": "Wash-up room",
+        "exampleAr": "غرفة غسل الأواني"
       },
       {
         "key": "date",
         "label": "Date or deadline",
-        "example": "15 May"
+        "example": "15 May",
+        "exampleAr": "15 مايو"
       }
     ],
     "model": "Request and action",
@@ -188,22 +205,26 @@
       {
         "key": "change",
         "label": "Requested change",
-        "example": "Move the sink to the left-hand end"
+        "example": "Move the sink to the left-hand end",
+        "exampleAr": "نقل الحوض إلى الطرف الأيسر"
       },
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "impact",
         "label": "Known effect to review",
-        "example": "One additional site measurement"
+        "example": "One additional site measurement",
+        "exampleAr": "قياس إضافي واحد في الموقع"
       },
       {
         "key": "file",
         "label": "Document or drawing reference",
-        "example": "GA-02 revision B"
+        "example": "GA-02 revision B",
+        "exampleAr": "GA-02، المراجعة B"
       }
     ],
     "model": "Options and decision",
@@ -226,12 +247,14 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "document",
         "label": "Document name or reference",
-        "example": "Packing list PL-104"
+        "example": "Packing list PL-104",
+        "exampleAr": "قائمة التعبئة PL-104"
       }
     ],
     "model": "Handover and acknowledgment",
@@ -254,17 +277,20 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "quantity",
         "label": "Quantity and unit",
-        "example": "Two counter sections"
+        "example": "Two counter sections",
+        "exampleAr": "قسمان من الكاونتر"
       },
       {
         "key": "spec",
         "label": "Specification to check",
-        "example": "Finished counter height and depth"
+        "example": "Finished counter height and depth",
+        "exampleAr": "ارتفاع الكاونتر وعمقه بعد التشطيب"
       }
     ],
     "model": "Request and action",
@@ -287,12 +313,14 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "finish",
         "label": "Finish or material",
-        "example": "Brushed stainless steel"
+        "example": "Brushed stainless steel",
+        "exampleAr": "فولاذ مقاوم للصدأ بتشطيب مصقول بالفرشاة"
       }
     ],
     "model": "Request and action",
@@ -320,12 +348,14 @@
       {
         "key": "file",
         "label": "Document or drawing reference",
-        "example": "GA-02 revision B"
+        "example": "GA-02 revision B",
+        "exampleAr": "GA-02، المراجعة B"
       },
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       }
     ],
     "model": "Request and action",
@@ -348,12 +378,14 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "detail",
         "label": "Specific detail",
-        "example": "Clear opening at the goods entrance"
+        "example": "Clear opening at the goods entrance",
+        "exampleAr": "الأبعاد الصافية لفتحة مدخل البضائع"
       }
     ],
     "model": "Options and decision",
@@ -376,17 +408,20 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       },
       {
         "key": "detail",
         "label": "Specific detail",
-        "example": "Clear opening at the goods entrance"
+        "example": "Clear opening at the goods entrance",
+        "exampleAr": "الأبعاد الصافية لفتحة مدخل البضائع"
       }
     ],
     "model": "Request and action",
@@ -409,17 +444,20 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "file",
         "label": "Document or drawing reference",
-        "example": "GA-02 revision B"
+        "example": "GA-02 revision B",
+        "exampleAr": "GA-02، المراجعة B"
       },
       {
         "key": "change",
         "label": "Requested change",
-        "example": "Move the sink to the left-hand end"
+        "example": "Move the sink to the left-hand end",
+        "exampleAr": "نقل الحوض إلى الطرف الأيسر"
       }
     ],
     "model": "Issue and resolution",
@@ -442,12 +480,14 @@
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       },
       {
         "key": "model",
         "label": "Product model",
-        "example": "Model selected in the quotation"
+        "example": "Model selected in the quotation",
+        "exampleAr": "الطراز المختار في عرض السعر"
       }
     ],
     "model": "Request and action",
@@ -475,17 +515,20 @@
       {
         "key": "quantity",
         "label": "Quantity and unit",
-        "example": "Two counter sections"
+        "example": "Two counter sections",
+        "exampleAr": "قسمان من الكاونتر"
       },
       {
         "key": "model",
         "label": "Product model",
-        "example": "Model selected in the quotation"
+        "example": "Model selected in the quotation",
+        "exampleAr": "الطراز المختار في عرض السعر"
       },
       {
         "key": "delivery",
         "label": "Delivery or collection location",
-        "example": "Customer consolidation warehouse"
+        "example": "Customer consolidation warehouse",
+        "exampleAr": "مستودع تجميع شحنات العميل"
       }
     ],
     "model": "Options and decision",
@@ -508,17 +551,20 @@
       {
         "key": "model",
         "label": "Product model",
-        "example": "Model selected in the quotation"
+        "example": "Model selected in the quotation",
+        "exampleAr": "الطراز المختار في عرض السعر"
       },
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       },
       {
         "key": "file",
         "label": "Document or drawing reference",
-        "example": "GA-02 revision B"
+        "example": "GA-02 revision B",
+        "exampleAr": "GA-02، المراجعة B"
       }
     ],
     "model": "Request and action",
@@ -541,17 +587,20 @@
       {
         "key": "unit",
         "label": "Equipment identifier",
-        "example": "Display case DC-02"
+        "example": "Display case DC-02",
+        "exampleAr": "واجهة العرض DC-02"
       },
       {
         "key": "condition",
         "label": "Observed condition",
-        "example": "Display reading differs from the recorded product temperature"
+        "example": "Display reading differs from the recorded product temperature",
+        "exampleAr": "تختلف قراءة الشاشة عن درجة حرارة المنتج المسجّلة"
       },
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       }
     ],
     "model": "Issue and resolution",
@@ -574,12 +623,14 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "area",
         "label": "Area or room",
-        "example": "Wash-up room"
+        "example": "Wash-up room",
+        "exampleAr": "غرفة غسل الأواني"
       }
     ],
     "model": "Request and action",
@@ -602,12 +653,14 @@
       {
         "key": "unit",
         "label": "Equipment identifier",
-        "example": "Display case DC-02"
+        "example": "Display case DC-02",
+        "exampleAr": "واجهة العرض DC-02"
       },
       {
         "key": "condition",
         "label": "Observed condition",
-        "example": "Display reading differs from the recorded product temperature"
+        "example": "Display reading differs from the recorded product temperature",
+        "exampleAr": "تختلف قراءة الشاشة عن درجة حرارة المنتج المسجّلة"
       }
     ],
     "model": "Request and action",
@@ -630,12 +683,14 @@
       {
         "key": "market",
         "label": "Sales territory",
-        "example": "Proposed distribution territory"
+        "example": "Proposed distribution territory",
+        "exampleAr": "منطقة التوزيع المقترحة"
       },
       {
         "key": "product",
         "label": "Product or product range",
-        "example": "Commercial espresso machines"
+        "example": "Commercial espresso machines",
+        "exampleAr": "ماكينات إسبريسو تجارية"
       }
     ],
     "model": "Request and action",
@@ -658,17 +713,20 @@
       {
         "key": "model",
         "label": "Product model",
-        "example": "Model selected in the quotation"
+        "example": "Model selected in the quotation",
+        "exampleAr": "الطراز المختار في عرض السعر"
       },
       {
         "key": "spec",
         "label": "Specification to check",
-        "example": "Finished counter height and depth"
+        "example": "Finished counter height and depth",
+        "exampleAr": "ارتفاع الكاونتر وعمقه بعد التشطيب"
       },
       {
         "key": "market",
         "label": "Sales territory",
-        "example": "Proposed distribution territory"
+        "example": "Proposed distribution territory",
+        "exampleAr": "منطقة التوزيع المقترحة"
       }
     ],
     "model": "Options and decision",
@@ -692,17 +750,20 @@
       {
         "key": "model",
         "label": "Product model",
-        "example": "Model selected in the quotation"
+        "example": "Model selected in the quotation",
+        "exampleAr": "الطراز المختار في عرض السعر"
       },
       {
         "key": "business",
         "label": "Company or team",
-        "example": "Local equipment partner"
+        "example": "Local equipment partner",
+        "exampleAr": "شريك محلي في مجال المعدات"
       },
       {
         "key": "segment",
         "label": "Customer segment",
-        "example": "Specialty cafés with multiple branches"
+        "example": "Specialty cafés with multiple branches",
+        "exampleAr": "مقاهي قهوة مختصة لها عدة فروع"
       }
     ],
     "model": "Proposal",
@@ -730,7 +791,8 @@
       {
         "key": "market",
         "label": "Sales territory",
-        "example": "Proposed distribution territory"
+        "example": "Proposed distribution territory",
+        "exampleAr": "منطقة التوزيع المقترحة"
       }
     ],
     "model": "Follow-up",
@@ -753,12 +815,14 @@
       {
         "key": "model",
         "label": "Product model",
-        "example": "Model selected in the quotation"
+        "example": "Model selected in the quotation",
+        "exampleAr": "الطراز المختار في عرض السعر"
       },
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       }
     ],
     "model": "Request and action",
@@ -781,17 +845,20 @@
       {
         "key": "market",
         "label": "Sales territory",
-        "example": "Proposed distribution territory"
+        "example": "Proposed distribution territory",
+        "exampleAr": "منطقة التوزيع المقترحة"
       },
       {
         "key": "product",
         "label": "Product or product range",
-        "example": "Commercial espresso machines"
+        "example": "Commercial espresso machines",
+        "exampleAr": "ماكينات إسبريسو تجارية"
       },
       {
         "key": "business",
         "label": "Company or team",
-        "example": "Local equipment partner"
+        "example": "Local equipment partner",
+        "exampleAr": "شريك محلي في مجال المعدات"
       }
     ],
     "model": "Options and decision",
@@ -814,12 +881,14 @@
       {
         "key": "team",
         "label": "Team or department",
-        "example": "Customer operations"
+        "example": "Customer operations",
+        "exampleAr": "فريق العمليات لدى العميل"
       },
       {
         "key": "model",
         "label": "Product model",
-        "example": "Model selected in the quotation"
+        "example": "Model selected in the quotation",
+        "exampleAr": "الطراز المختار في عرض السعر"
       }
     ],
     "model": "Request and action",
@@ -842,22 +911,26 @@
       {
         "key": "service",
         "label": "Service or support package",
-        "example": "On-site installation and training"
+        "example": "On-site installation and training",
+        "exampleAr": "التركيب والتدريب في الموقع"
       },
       {
         "key": "business",
         "label": "Company or team",
-        "example": "Local equipment partner"
+        "example": "Local equipment partner",
+        "exampleAr": "شريك محلي في مجال المعدات"
       },
       {
         "key": "process",
         "label": "Process or workflow",
-        "example": "Incoming inspection"
+        "example": "Incoming inspection",
+        "exampleAr": "فحص الواردات عند الاستلام"
       },
       {
         "key": "slot",
         "label": "Proposed time and time zone",
-        "example": "Tuesday, 10:00–10:30, Riyadh time"
+        "example": "Tuesday, 10:00–10:30, Riyadh time",
+        "exampleAr": "الثلاثاء من 10:00 إلى 10:30 بتوقيت الرياض"
       }
     ],
     "model": "Proposal",
@@ -885,7 +958,8 @@
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       }
     ],
     "model": "Proposal",
@@ -908,17 +982,20 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "action",
         "label": "Requested next action",
-        "example": "Confirm the nominated receiving contact"
+        "example": "Confirm the nominated receiving contact",
+        "exampleAr": "تأكيد اسم جهة الاتصال المعيّنة للاستلام"
       },
       {
         "key": "owner",
         "label": "Named contact or role",
-        "example": "Project coordinator"
+        "example": "Project coordinator",
+        "exampleAr": "منسق المشروع"
       }
     ],
     "model": "Recap and agreement",
@@ -941,12 +1018,14 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       }
     ],
     "model": "Follow-up",
@@ -974,12 +1053,14 @@
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       },
       {
         "key": "business",
         "label": "Company or team",
-        "example": "Local equipment partner"
+        "example": "Local equipment partner",
+        "exampleAr": "شريك محلي في مجال المعدات"
       }
     ],
     "model": "Options and decision",
@@ -1002,12 +1083,14 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       }
     ],
     "model": "Request and action",
@@ -1030,22 +1113,26 @@
       {
         "key": "quantity",
         "label": "Quantity and unit",
-        "example": "Two counter sections"
+        "example": "Two counter sections",
+        "exampleAr": "قسمان من الكاونتر"
       },
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "delivery",
         "label": "Delivery or collection location",
-        "example": "Customer consolidation warehouse"
+        "example": "Customer consolidation warehouse",
+        "exampleAr": "مستودع تجميع شحنات العميل"
       },
       {
         "key": "spec",
         "label": "Specification to check",
-        "example": "Finished counter height and depth"
+        "example": "Finished counter height and depth",
+        "exampleAr": "ارتفاع الكاونتر وعمقه بعد التشطيب"
       }
     ],
     "model": "Request and action",
@@ -1073,12 +1160,14 @@
       {
         "key": "quantity",
         "label": "Quantity and unit",
-        "example": "Two counter sections"
+        "example": "Two counter sections",
+        "exampleAr": "قسمان من الكاونتر"
       },
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       }
     ],
     "model": "Request and action",
@@ -1095,7 +1184,7 @@
     "title": "Arrange a collection slot",
     "subject": "Collection arrangements for {{reference}}",
     "body": "To coordinate collection of {{reference}} from {{location}}, please nominate the carrier and share the preferred pickup time. The shipment documents are referenced under {{document}}.\n\nPlease confirm who will supply vehicle and driver details so the dispatch team can coordinate site access.",
-    "subjectAr": "ترتيبات استلام الطلب {{reference}}",
+    "subjectAr": "ترتيبات الاستلام للمرجع {{reference}}",
     "bodyAr": "لتنسيق استلام {{reference}} من {{location}}، نرجو تحديد شركة النقل وموعد الاستلام المفضل. مرجع مستندات الشحنة هو {{document}}.\n\nيرجى تحديد الجهة التي ستقدم بيانات المركبة والسائق ليتسنى لفريق الشحن تنسيق دخول الموقع.",
     "fields": [
       {
@@ -1106,12 +1195,14 @@
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       },
       {
         "key": "document",
         "label": "Document name or reference",
-        "example": "Packing list PL-104"
+        "example": "Packing list PL-104",
+        "exampleAr": "قائمة التعبئة PL-104"
       }
     ],
     "model": "Request and action",
@@ -1139,12 +1230,14 @@
       {
         "key": "issue",
         "label": "Issue to address",
-        "example": "Supplier confirmation is outstanding"
+        "example": "Supplier confirmation is outstanding",
+        "exampleAr": "ننتظر تأكيد المورّد"
       },
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       }
     ],
     "model": "Issue and resolution",
@@ -1172,12 +1265,14 @@
       {
         "key": "delivery",
         "label": "Delivery or collection location",
-        "example": "Customer consolidation warehouse"
+        "example": "Customer consolidation warehouse",
+        "exampleAr": "مستودع تجميع شحنات العميل"
       },
       {
         "key": "document",
         "label": "Document name or reference",
-        "example": "Packing list PL-104"
+        "example": "Packing list PL-104",
+        "exampleAr": "قائمة التعبئة PL-104"
       }
     ],
     "model": "Request and action",
@@ -1200,7 +1295,8 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "reference",
@@ -1210,7 +1306,8 @@
       {
         "key": "quantity",
         "label": "Quantity and unit",
-        "example": "Two counter sections"
+        "example": "Two counter sections",
+        "exampleAr": "قسمان من الكاونتر"
       }
     ],
     "model": "Request and action",
@@ -1299,7 +1396,8 @@
       {
         "key": "period",
         "label": "Period or window",
-        "example": "Second week of May"
+        "example": "Second week of May",
+        "exampleAr": "الأسبوع الثاني من مايو"
       }
     ],
     "model": "Issue and resolution",
@@ -1327,7 +1425,8 @@
       {
         "key": "terms",
         "label": "Terms to confirm",
-        "example": "Payment milestone in the signed order"
+        "example": "Payment milestone in the signed order",
+        "exampleAr": "مرحلة استحقاق الدفعة المحددة في الطلب الموقّع"
       },
       {
         "key": "invoice",
@@ -1365,7 +1464,8 @@
       {
         "key": "reason",
         "label": "Reason or dependency",
-        "example": "To coordinate the site installation"
+        "example": "To coordinate the site installation",
+        "exampleAr": "لتنسيق التركيب في الموقع"
       }
     ],
     "model": "Request and action",
@@ -1393,12 +1493,14 @@
       {
         "key": "issue",
         "label": "Issue to address",
-        "example": "Supplier confirmation is outstanding"
+        "example": "Supplier confirmation is outstanding",
+        "exampleAr": "ننتظر تأكيد المورّد"
       },
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       }
     ],
     "model": "Handover and acknowledgment",
@@ -1421,17 +1523,20 @@
       {
         "key": "milestone",
         "label": "Milestone",
-        "example": "Shop drawing approval"
+        "example": "Shop drawing approval",
+        "exampleAr": "اعتماد المخطط التنفيذي"
       },
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "issue",
         "label": "Issue to address",
-        "example": "Supplier confirmation is outstanding"
+        "example": "Supplier confirmation is outstanding",
+        "exampleAr": "ننتظر تأكيد المورّد"
       }
     ],
     "model": "Status update",
@@ -1454,17 +1559,20 @@
       {
         "key": "process",
         "label": "Process or workflow",
-        "example": "Incoming inspection"
+        "example": "Incoming inspection",
+        "exampleAr": "فحص الواردات عند الاستلام"
       },
       {
         "key": "issue",
         "label": "Issue to address",
-        "example": "Supplier confirmation is outstanding"
+        "example": "Supplier confirmation is outstanding",
+        "exampleAr": "ننتظر تأكيد المورّد"
       },
       {
         "key": "owner",
         "label": "Named contact or role",
-        "example": "Project coordinator"
+        "example": "Project coordinator",
+        "exampleAr": "منسق المشروع"
       }
     ],
     "model": "Handover and acknowledgment",
@@ -1492,7 +1600,8 @@
       {
         "key": "issue",
         "label": "Issue to address",
-        "example": "Supplier confirmation is outstanding"
+        "example": "Supplier confirmation is outstanding",
+        "exampleAr": "ننتظر تأكيد المورّد"
       }
     ],
     "model": "Follow-up",
@@ -1520,12 +1629,14 @@
       {
         "key": "result",
         "label": "Observed result",
-        "example": "The test booking appears in the weekly report"
+        "example": "The test booking appears in the weekly report",
+        "exampleAr": "يظهر الحجز التجريبي في التقرير الأسبوعي"
       },
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       }
     ],
     "model": "Request and action",
@@ -1548,17 +1659,20 @@
       {
         "key": "role",
         "label": "Role or position",
-        "example": "Service coordinator"
+        "example": "Service coordinator",
+        "exampleAr": "منسق الخدمة"
       },
       {
         "key": "team",
         "label": "Team or department",
-        "example": "Customer operations"
+        "example": "Customer operations",
+        "exampleAr": "فريق العمليات لدى العميل"
       },
       {
         "key": "slot",
         "label": "Proposed time and time zone",
-        "example": "Tuesday, 10:00–10:30, Riyadh time"
+        "example": "Tuesday, 10:00–10:30, Riyadh time",
+        "exampleAr": "الثلاثاء من 10:00 إلى 10:30 بتوقيت الرياض"
       }
     ],
     "model": "Request and action",
@@ -1581,17 +1695,20 @@
       {
         "key": "role",
         "label": "Role or position",
-        "example": "Service coordinator"
+        "example": "Service coordinator",
+        "exampleAr": "منسق الخدمة"
       },
       {
         "key": "team",
         "label": "Team or department",
-        "example": "Customer operations"
+        "example": "Customer operations",
+        "exampleAr": "فريق العمليات لدى العميل"
       },
       {
         "key": "date",
         "label": "Date or deadline",
-        "example": "15 May"
+        "example": "15 May",
+        "exampleAr": "15 مايو"
       }
     ],
     "model": "Handover and acknowledgment",
@@ -1614,17 +1731,20 @@
       {
         "key": "process",
         "label": "Process or workflow",
-        "example": "Incoming inspection"
+        "example": "Incoming inspection",
+        "exampleAr": "فحص الواردات عند الاستلام"
       },
       {
         "key": "period",
         "label": "Period or window",
-        "example": "Second week of May"
+        "example": "Second week of May",
+        "exampleAr": "الأسبوع الثاني من مايو"
       },
       {
         "key": "owner",
         "label": "Named contact or role",
-        "example": "Project coordinator"
+        "example": "Project coordinator",
+        "exampleAr": "منسق المشروع"
       }
     ],
     "model": "Request and action",
@@ -1647,17 +1767,20 @@
       {
         "key": "session",
         "label": "Meeting or session",
-        "example": "Equipment handover training"
+        "example": "Equipment handover training",
+        "exampleAr": "التدريب عند تسليم المعدات"
       },
       {
         "key": "audience",
         "label": "Intended users or attendees",
-        "example": "Shift supervisors"
+        "example": "Shift supervisors",
+        "exampleAr": "مشرفو الورديات"
       },
       {
         "key": "slot",
         "label": "Proposed time and time zone",
-        "example": "Tuesday, 10:00–10:30, Riyadh time"
+        "example": "Tuesday, 10:00–10:30, Riyadh time",
+        "exampleAr": "الثلاثاء من 10:00 إلى 10:30 بتوقيت الرياض"
       }
     ],
     "model": "Request and action",
@@ -1680,17 +1803,20 @@
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       },
       {
         "key": "owner",
         "label": "Named contact or role",
-        "example": "Project coordinator"
+        "example": "Project coordinator",
+        "exampleAr": "منسق المشروع"
       },
       {
         "key": "date",
         "label": "Date or deadline",
-        "example": "15 May"
+        "example": "15 May",
+        "exampleAr": "15 مايو"
       }
     ],
     "model": "Request and action",
@@ -1713,17 +1839,20 @@
       {
         "key": "feature",
         "label": "Feature or system",
-        "example": "Order status dashboard"
+        "example": "Order status dashboard",
+        "exampleAr": "لوحة متابعة حالة الطلبات"
       },
       {
         "key": "team",
         "label": "Team or department",
-        "example": "Customer operations"
+        "example": "Customer operations",
+        "exampleAr": "فريق العمليات لدى العميل"
       },
       {
         "key": "metric",
         "label": "Measure or target",
-        "example": "Response time for service enquiries"
+        "example": "Response time for service enquiries",
+        "exampleAr": "مدة الاستجابة لاستفسارات الخدمة"
       }
     ],
     "model": "Options and decision",
@@ -1746,17 +1875,20 @@
       {
         "key": "feature",
         "label": "Feature or system",
-        "example": "Order status dashboard"
+        "example": "Order status dashboard",
+        "exampleAr": "لوحة متابعة حالة الطلبات"
       },
       {
         "key": "team",
         "label": "Team or department",
-        "example": "Customer operations"
+        "example": "Customer operations",
+        "exampleAr": "فريق العمليات لدى العميل"
       },
       {
         "key": "process",
         "label": "Process or workflow",
-        "example": "Incoming inspection"
+        "example": "Incoming inspection",
+        "exampleAr": "فحص الواردات عند الاستلام"
       }
     ],
     "model": "Request and action",
@@ -1779,17 +1911,20 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "process",
         "label": "Process or workflow",
-        "example": "Incoming inspection"
+        "example": "Incoming inspection",
+        "exampleAr": "فحص الواردات عند الاستلام"
       },
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       }
     ],
     "model": "Request and action",
@@ -1812,12 +1947,14 @@
       {
         "key": "feature",
         "label": "Feature or system",
-        "example": "Order status dashboard"
+        "example": "Order status dashboard",
+        "exampleAr": "لوحة متابعة حالة الطلبات"
       },
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       }
     ],
     "model": "Request and action",
@@ -1840,12 +1977,14 @@
       {
         "key": "event",
         "label": "Event or booking",
-        "example": "Private coffee tasting"
+        "example": "Private coffee tasting",
+        "exampleAr": "جلسة خاصة لتذوق القهوة"
       },
       {
         "key": "location",
         "label": "Site or market",
-        "example": "North branch"
+        "example": "North branch",
+        "exampleAr": "الفرع الشمالي"
       }
     ],
     "model": "Request and action",
@@ -1868,17 +2007,20 @@
       {
         "key": "event",
         "label": "Event or booking",
-        "example": "Private coffee tasting"
+        "example": "Private coffee tasting",
+        "exampleAr": "جلسة خاصة لتذوق القهوة"
       },
       {
         "key": "options",
         "label": "Options under consideration",
-        "example": "A single delivery or two collections"
+        "example": "A single delivery or two collections",
+        "exampleAr": "عملية تسليم واحدة أو عمليتا استلام"
       },
       {
         "key": "area",
         "label": "Area or room",
-        "example": "Wash-up room"
+        "example": "Wash-up room",
+        "exampleAr": "غرفة غسل الأواني"
       }
     ],
     "model": "Options and decision",
@@ -1901,17 +2043,20 @@
       {
         "key": "event",
         "label": "Event or booking",
-        "example": "Private coffee tasting"
+        "example": "Private coffee tasting",
+        "exampleAr": "جلسة خاصة لتذوق القهوة"
       },
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       },
       {
         "key": "date",
         "label": "Date or deadline",
-        "example": "15 May"
+        "example": "15 May",
+        "exampleAr": "15 مايو"
       }
     ],
     "model": "Request and action",
@@ -1934,7 +2079,8 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "reference",
@@ -1962,7 +2108,8 @@
       {
         "key": "item",
         "label": "Item or equipment reference",
-        "example": "Service counter SC-02"
+        "example": "Service counter SC-02",
+        "exampleAr": "كاونتر الخدمة SC-02"
       },
       {
         "key": "reference",
@@ -1972,7 +2119,8 @@
       {
         "key": "alternative",
         "label": "Alternative to consider",
-        "example": "A replacement session the following week"
+        "example": "A replacement session the following week",
+        "exampleAr": "جلسة بديلة في الأسبوع التالي"
       }
     ],
     "model": "Options and decision",
@@ -2000,7 +2148,8 @@
       {
         "key": "issue",
         "label": "Issue to address",
-        "example": "Supplier confirmation is outstanding"
+        "example": "Supplier confirmation is outstanding",
+        "exampleAr": "ننتظر تأكيد المورّد"
       }
     ],
     "model": "Issue and resolution",
@@ -2023,12 +2172,14 @@
       {
         "key": "session",
         "label": "Meeting or session",
-        "example": "Equipment handover training"
+        "example": "Equipment handover training",
+        "exampleAr": "التدريب عند تسليم المعدات"
       },
       {
         "key": "audience",
         "label": "Intended users or attendees",
-        "example": "Shift supervisors"
+        "example": "Shift supervisors",
+        "exampleAr": "مشرفو الورديات"
       }
     ],
     "model": "Request and action",
@@ -2051,12 +2202,14 @@
       {
         "key": "session",
         "label": "Meeting or session",
-        "example": "Equipment handover training"
+        "example": "Equipment handover training",
+        "exampleAr": "التدريب عند تسليم المعدات"
       },
       {
         "key": "team",
         "label": "Team or department",
-        "example": "Customer operations"
+        "example": "Customer operations",
+        "exampleAr": "فريق العمليات لدى العميل"
       }
     ],
     "model": "Request and action",
@@ -2079,17 +2232,20 @@
       {
         "key": "session",
         "label": "Meeting or session",
-        "example": "Equipment handover training"
+        "example": "Equipment handover training",
+        "exampleAr": "التدريب عند تسليم المعدات"
       },
       {
         "key": "process",
         "label": "Process or workflow",
-        "example": "Incoming inspection"
+        "example": "Incoming inspection",
+        "exampleAr": "فحص الواردات عند الاستلام"
       },
       {
         "key": "audience",
         "label": "Intended users or attendees",
-        "example": "Shift supervisors"
+        "example": "Shift supervisors",
+        "exampleAr": "مشرفو الورديات"
       }
     ],
     "model": "Follow-up",
@@ -2117,7 +2273,8 @@
       {
         "key": "action",
         "label": "Requested next action",
-        "example": "Confirm the nominated receiving contact"
+        "example": "Confirm the nominated receiving contact",
+        "exampleAr": "تأكيد اسم جهة الاتصال المعيّنة للاستلام"
       }
     ],
     "model": "Follow-up",
@@ -2140,17 +2297,20 @@
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       },
       {
         "key": "slot",
         "label": "Proposed time and time zone",
-        "example": "Tuesday, 10:00–10:30, Riyadh time"
+        "example": "Tuesday, 10:00–10:30, Riyadh time",
+        "exampleAr": "الثلاثاء من 10:00 إلى 10:30 بتوقيت الرياض"
       },
       {
         "key": "detail",
         "label": "Specific detail",
-        "example": "Clear opening at the goods entrance"
+        "example": "Clear opening at the goods entrance",
+        "exampleAr": "الأبعاد الصافية لفتحة مدخل البضائع"
       }
     ],
     "model": "Request and action",
@@ -2173,17 +2333,20 @@
       {
         "key": "project",
         "label": "Project name",
-        "example": "Central kitchen fit-out"
+        "example": "Central kitchen fit-out",
+        "exampleAr": "تجهيز المطبخ المركزي"
       },
       {
         "key": "options",
         "label": "Options under consideration",
-        "example": "A single delivery or two collections"
+        "example": "A single delivery or two collections",
+        "exampleAr": "عملية تسليم واحدة أو عمليتا استلام"
       },
       {
         "key": "detail",
         "label": "Specific detail",
-        "example": "Clear opening at the goods entrance"
+        "example": "Clear opening at the goods entrance",
+        "exampleAr": "الأبعاد الصافية لفتحة مدخل البضائع"
       }
     ],
     "model": "Options and decision",
@@ -2206,7 +2369,8 @@
       {
         "key": "document",
         "label": "Document name or reference",
-        "example": "Packing list PL-104"
+        "example": "Packing list PL-104",
+        "exampleAr": "قائمة التعبئة PL-104"
       },
       {
         "key": "reference",
@@ -2216,7 +2380,8 @@
       {
         "key": "reason",
         "label": "Reason or dependency",
-        "example": "To coordinate the site installation"
+        "example": "To coordinate the site installation",
+        "exampleAr": "لتنسيق التركيب في الموقع"
       }
     ],
     "model": "Request and action",
@@ -2239,17 +2404,20 @@
       {
         "key": "scope",
         "label": "Scope or work package",
-        "example": "Supply and fitting of the service counter"
+        "example": "Supply and fitting of the service counter",
+        "exampleAr": "توريد كاونتر الخدمة وتركيبه"
       },
       {
         "key": "period",
         "label": "Period or window",
-        "example": "Second week of May"
+        "example": "Second week of May",
+        "exampleAr": "الأسبوع الثاني من مايو"
       },
       {
         "key": "metric",
         "label": "Measure or target",
-        "example": "Response time for service enquiries"
+        "example": "Response time for service enquiries",
+        "exampleAr": "مدة الاستجابة لاستفسارات الخدمة"
       }
     ],
     "model": "Proposal",
@@ -2288,7 +2456,8 @@
       {
         "key": "date",
         "label": "Relevant date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       }
     ]
   },
@@ -2316,7 +2485,8 @@
       {
         "key": "date",
         "label": "Relevant date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       }
     ]
   },
@@ -2400,12 +2570,14 @@
       {
         "key": "date",
         "label": "Date of matched payment",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       },
       {
         "key": "reminder_date",
         "label": "Date of reminder",
-        "example": "9 March"
+        "example": "9 March",
+        "exampleAr": "9 مارس"
       }
     ]
   },
@@ -2428,7 +2600,8 @@
       {
         "key": "transfers",
         "label": "Both transfer references",
-        "example": "TR-204 and TR-209"
+        "example": "TR-204 and TR-209",
+        "exampleAr": "TR-204 وTR-209"
       },
       {
         "key": "amount",
@@ -2451,7 +2624,8 @@
       {
         "key": "period",
         "label": "Period covered",
-        "example": "1–31 March"
+        "example": "1–31 March",
+        "exampleAr": "من 1 إلى 31 مارس"
       },
       {
         "key": "balance",
@@ -2461,7 +2635,8 @@
       {
         "key": "date",
         "label": "Relevant date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       },
       {
         "key": "account",
@@ -2494,7 +2669,8 @@
       {
         "key": "schedule",
         "label": "Dates and amounts of proposed installments",
-        "example": "15 April: SAR 750 / 15 May: SAR 750"
+        "example": "15 April: SAR 750 / 15 May: SAR 750",
+        "exampleAr": "15 أبريل: SAR 750 / 15 مايو: SAR 750"
       }
     ]
   },
@@ -2522,7 +2698,8 @@
       {
         "key": "date",
         "label": "Relevant date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       },
       {
         "key": "balance",
@@ -2532,7 +2709,8 @@
       {
         "key": "next_payment",
         "label": "Next installment and due date",
-        "example": "SAR 750 on 15 April"
+        "example": "SAR 750 on 15 April",
+        "exampleAr": "SAR 750 في 15 أبريل"
       }
     ]
   },
@@ -2555,12 +2733,14 @@
       {
         "key": "date",
         "label": "Relevant date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       },
       {
         "key": "checked_at",
         "label": "Date records were checked",
-        "example": "11 March"
+        "example": "11 March",
+        "exampleAr": "11 مارس"
       }
     ]
   },
@@ -2583,7 +2763,8 @@
       {
         "key": "lines",
         "label": "Disputed line references",
-        "example": "Lines 3 and 4"
+        "example": "Lines 3 and 4",
+        "exampleAr": "البندان 3 و4"
       },
       {
         "key": "disputed",
@@ -2631,7 +2812,8 @@
       {
         "key": "date",
         "label": "Requested exception end date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       }
     ]
   },
@@ -2649,12 +2831,14 @@
       {
         "key": "product",
         "label": "Product or model",
-        "example": "Two-group display machine"
+        "example": "Two-group display machine",
+        "exampleAr": "ماكينة عرض تجريبية بمجموعتين لتحضير القهوة"
       },
       {
         "key": "event",
         "label": "Exhibition name",
-        "example": "Regional equipment showcase"
+        "example": "Regional equipment showcase",
+        "exampleAr": "معرض إقليمي للمعدات"
       },
       {
         "key": "stand",
@@ -2664,7 +2848,8 @@
       {
         "key": "slots",
         "label": "Available times with time zone",
-        "example": "10:00 or 14:00 Riyadh time on 8 March"
+        "example": "10:00 or 14:00 Riyadh time on 8 March",
+        "exampleAr": "8 مارس الساعة 10:00 أو 14:00 بتوقيت الرياض"
       }
     ]
   },
@@ -2682,22 +2867,26 @@
       {
         "key": "topic",
         "label": "Topic discussed",
-        "example": "Service access beneath the counter"
+        "example": "Service access beneath the counter",
+        "exampleAr": "إمكانية الوصول للصيانة من أسفل الكاونتر"
       },
       {
         "key": "event",
         "label": "Exhibition name",
-        "example": "Regional equipment showcase"
+        "example": "Regional equipment showcase",
+        "exampleAr": "معرض إقليمي للمعدات"
       },
       {
         "key": "resource",
         "label": "Material title and access details",
-        "example": "Service-clearance drawing, revision 2"
+        "example": "Service-clearance drawing, revision 2",
+        "exampleAr": "مخطط خلوص الصيانة، المراجعة 2"
       },
       {
         "key": "question",
         "label": "Specific point to clarify",
-        "example": "the clear width of the access panel"
+        "example": "the clear width of the access panel",
+        "exampleAr": "العرض الصافي لفتحة الوصول للصيانة"
       }
     ]
   },
@@ -2715,22 +2904,26 @@
       {
         "key": "asset",
         "label": "Item and asset tag",
-        "example": "Demo unit, asset D-04"
+        "example": "Demo unit, asset D-04",
+        "exampleAr": "وحدة عرض تجريبية، رقم الأصل D-04"
       },
       {
         "key": "event",
         "label": "Exhibition name",
-        "example": "Regional equipment showcase"
+        "example": "Regional equipment showcase",
+        "exampleAr": "معرض إقليمي للمعدات"
       },
       {
         "key": "date",
         "label": "Loan end date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       },
       {
         "key": "return_point",
         "label": "Agreed return point",
-        "example": "Service desk, hall B"
+        "example": "Service desk, hall B",
+        "exampleAr": "مكتب الخدمة في القاعة B"
       }
     ]
   },
@@ -2748,22 +2941,26 @@
       {
         "key": "project",
         "label": "Project name or reference",
-        "example": "Design package P-18"
+        "example": "Design package P-18",
+        "exampleAr": "حزمة التصميم P-18"
       },
       {
         "key": "excerpt",
         "label": "Exact quotation for permission",
-        "example": "The revised layout reduced our pickup queue."
+        "example": "The revised layout reduced our pickup queue.",
+        "exampleAr": "أدى تعديل المخطط إلى تقصير طابور استلام الطلبات لدينا."
       },
       {
         "key": "attribution",
         "label": "Approved name or role for the credit",
-        "example": "Operations manager, pilot branch"
+        "example": "Operations manager, pilot branch",
+        "exampleAr": "مدير العمليات في الفرع التجريبي"
       },
       {
         "key": "channels",
         "label": "Intended publication channels",
-        "example": "Project case study on our website"
+        "example": "Project case study on our website",
+        "exampleAr": "دراسة حالة للمشروع على موقعنا الإلكتروني"
       }
     ]
   },
@@ -2781,17 +2978,20 @@
       {
         "key": "project",
         "label": "Project name or reference",
-        "example": "Design package P-18"
+        "example": "Design package P-18",
+        "exampleAr": "حزمة التصميم P-18"
       },
       {
         "key": "result",
         "label": "Result and units to verify",
-        "example": "A 12% reduction in median collection time"
+        "example": "A 12% reduction in median collection time",
+        "exampleAr": "انخفاض بنسبة 12% في الزمن الوسيط للاستلام"
       },
       {
         "key": "period",
         "label": "Period covered",
-        "example": "1–31 March"
+        "example": "1–31 March",
+        "exampleAr": "من 1 إلى 31 مارس"
       }
     ]
   },
@@ -2814,12 +3014,14 @@
       {
         "key": "asset",
         "label": "Item and asset tag",
-        "example": "Demo unit, asset D-04"
+        "example": "Demo unit, asset D-04",
+        "exampleAr": "وحدة عرض تجريبية، رقم الأصل D-04"
       },
       {
         "key": "event",
         "label": "Exhibition name",
-        "example": "Regional equipment showcase"
+        "example": "Regional equipment showcase",
+        "exampleAr": "معرض إقليمي للمعدات"
       },
       {
         "key": "load",
@@ -2842,17 +3044,20 @@
       {
         "key": "return_date",
         "label": "Date replies resume",
-        "example": "14 March"
+        "example": "14 March",
+        "exampleAr": "14 مارس"
       },
       {
         "key": "coverage",
         "label": "Urgent topics covered",
-        "example": "Dispatch and site deliveries"
+        "example": "Dispatch and site deliveries",
+        "exampleAr": "الشحن والتسليم في الموقع"
       },
       {
         "key": "delegate",
         "label": "Urgent contact name and contact details",
-        "example": "Duty coordinator, dispatch@example.com"
+        "example": "Duty coordinator, dispatch@example.com",
+        "exampleAr": "المنسق المناوب، dispatch@example.com"
       }
     ]
   },
@@ -2870,32 +3075,38 @@
       {
         "key": "project",
         "label": "Project name or reference",
-        "example": "Design package P-18"
+        "example": "Design package P-18",
+        "exampleAr": "حزمة التصميم P-18"
       },
       {
         "key": "date",
         "label": "Relevant date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       },
       {
         "key": "completed",
         "label": "Work completed",
-        "example": "Survey and base drawing review"
+        "example": "Survey and base drawing review",
+        "exampleAr": "مراجعة الرفع المساحي والمخطط الأساسي"
       },
       {
         "key": "next_work",
         "label": "Next scheduled work",
-        "example": "Equipment layout coordination"
+        "example": "Equipment layout coordination",
+        "exampleAr": "تنسيق مخطط توزيع المعدات"
       },
       {
         "key": "decision",
         "label": "Decision requested",
-        "example": "Choice of access-panel location"
+        "example": "Choice of access-panel location",
+        "exampleAr": "تحديد موقع فتحة الوصول للصيانة"
       },
       {
         "key": "reply_by",
         "label": "Reply deadline with time zone",
-        "example": "11 March, 15:00 Riyadh time"
+        "example": "11 March, 15:00 Riyadh time",
+        "exampleAr": "11 مارس الساعة 15:00 بتوقيت الرياض"
       }
     ]
   },
@@ -2913,17 +3124,20 @@
       {
         "key": "project",
         "label": "Project name or reference",
-        "example": "Design package P-18"
+        "example": "Design package P-18",
+        "exampleAr": "حزمة التصميم P-18"
       },
       {
         "key": "period",
         "label": "Period covered",
-        "example": "1–31 March"
+        "example": "1–31 March",
+        "exampleAr": "من 1 إلى 31 مارس"
       },
       {
         "key": "delegate",
         "label": "Covering contact",
-        "example": "Project duty coordinator"
+        "example": "Project duty coordinator",
+        "exampleAr": "منسق المشروع المناوب"
       },
       {
         "key": "contact",
@@ -2933,7 +3147,8 @@
       {
         "key": "open_item",
         "label": "Current outstanding item",
-        "example": "Approval of the revised parts list"
+        "example": "Approval of the revised parts list",
+        "exampleAr": "اعتماد قائمة القطع المعدّلة"
       }
     ]
   },
@@ -2956,17 +3171,20 @@
       {
         "key": "observation",
         "label": "Confirmed observation",
-        "example": "Temperature changed during the logged period"
+        "example": "Temperature changed during the logged period",
+        "exampleAr": "تغيّرت درجة الحرارة خلال فترة التسجيل"
       },
       {
         "key": "check",
         "label": "Check in progress",
-        "example": "The readings from the secondary sensor"
+        "example": "The readings from the secondary sensor",
+        "exampleAr": "قراءات المستشعر الثانوي"
       },
       {
         "key": "next_update",
         "label": "Next update date, time and zone",
-        "example": "9 March, 13:00 Riyadh time"
+        "example": "9 March, 13:00 Riyadh time",
+        "exampleAr": "9 مارس الساعة 13:00 بتوقيت الرياض"
       }
     ]
   },
@@ -2984,22 +3202,26 @@
       {
         "key": "site",
         "label": "Site or warehouse",
-        "example": "Main dispatch warehouse"
+        "example": "Main dispatch warehouse",
+        "exampleAr": "مستودع الشحن الرئيسي"
       },
       {
         "key": "closure",
         "label": "Closure dates or window",
-        "example": "12–13 March"
+        "example": "12–13 March",
+        "exampleAr": "من 12 إلى 13 مارس"
       },
       {
         "key": "last_slot",
         "label": "Final available slot",
-        "example": "11 March at 14:00 local time"
+        "example": "11 March at 14:00 local time",
+        "exampleAr": "11 مارس الساعة 14:00 بالتوقيت المحلي"
       },
       {
         "key": "resume",
         "label": "First available slot after closure",
-        "example": "14 March at 09:00 local time"
+        "example": "14 March at 09:00 local time",
+        "exampleAr": "14 مارس الساعة 09:00 بالتوقيت المحلي"
       }
     ]
   },
@@ -3022,17 +3244,20 @@
       {
         "key": "date",
         "label": "Relevant date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       },
       {
         "key": "outcome",
         "label": "Outcome verified by the customer",
-        "example": "The replacement operates at the agreed setting"
+        "example": "The replacement operates at the agreed setting",
+        "exampleAr": "تعمل القطعة البديلة وفق الإعداد المتفق عليه"
       },
       {
         "key": "action",
         "label": "Corrective action taken",
-        "example": "Replaced the damaged connector"
+        "example": "Replaced the damaged connector",
+        "exampleAr": "تم استبدال الموصل التالف"
       }
     ]
   },
@@ -3050,17 +3275,20 @@
       {
         "key": "project",
         "label": "Project name or reference",
-        "example": "Design package P-18"
+        "example": "Design package P-18",
+        "exampleAr": "حزمة التصميم P-18"
       },
       {
         "key": "location",
         "label": "Installation area",
-        "example": "Kitchen wash-up area"
+        "example": "Kitchen wash-up area",
+        "exampleAr": "منطقة غسل الأواني في المطبخ"
       },
       {
         "key": "drawing",
         "label": "Drawing number and revision",
-        "example": "GA-03, revision B"
+        "example": "GA-03, revision B",
+        "exampleAr": "GA-03، المراجعة B"
       }
     ]
   },
@@ -3078,22 +3306,26 @@
       {
         "key": "option",
         "label": "Option needing a decision",
-        "example": "Morning site inspection"
+        "example": "Morning site inspection",
+        "exampleAr": "معاينة الموقع صباحًا"
       },
       {
         "key": "project",
         "label": "Project name or reference",
-        "example": "Design package P-18"
+        "example": "Design package P-18",
+        "exampleAr": "حزمة التصميم P-18"
       },
       {
         "key": "expiry",
         "label": "Expiry date and time zone",
-        "example": "10 March at 15:00 local time"
+        "example": "10 March at 15:00 local time",
+        "exampleAr": "10 مارس الساعة 15:00 بالتوقيت المحلي"
       },
       {
         "key": "alternative",
         "label": "Available alternative",
-        "example": "Afternoon appointment the following week"
+        "example": "Afternoon appointment the following week",
+        "exampleAr": "موعد بعد الظهر في الأسبوع التالي"
       }
     ]
   },
@@ -3111,17 +3343,20 @@
       {
         "key": "project",
         "label": "Project name or reference",
-        "example": "Equipment concept P-18"
+        "example": "Equipment concept P-18",
+        "exampleAr": "التصور الأولي للمعدات P-18"
       },
       {
         "key": "revision",
         "label": "Document reference and revision",
-        "example": "NDA-07, revision A"
+        "example": "NDA-07, revision A",
+        "exampleAr": "NDA-07، المراجعة A"
       },
       {
         "key": "scope",
         "label": "Scope of proposed information exchange",
-        "example": "Design drawings and preliminary equipment specifications"
+        "example": "Design drawings and preliminary equipment specifications",
+        "exampleAr": "رسومات التصميم والمواصفات الأولية للمعدات"
       }
     ]
   },
@@ -3139,22 +3374,26 @@
       {
         "key": "meeting",
         "label": "Meeting name or reference",
-        "example": "Site coordination meeting"
+        "example": "Site coordination meeting",
+        "exampleAr": "اجتماع تنسيق الموقع"
       },
       {
         "key": "date",
         "label": "Meeting date",
-        "example": "8 March"
+        "example": "8 March",
+        "exampleAr": "8 مارس"
       },
       {
         "key": "actions",
         "label": "Action, owner and due date for each item",
-        "example": "Check opening size | Site coordinator | 12 March"
+        "example": "Check opening size | Site coordinator | 12 March",
+        "exampleAr": "التحقق من أبعاد الفتحة | منسق الموقع | 12 مارس"
       },
       {
         "key": "reply_by",
         "label": "Deadline for corrections",
-        "example": "10 March at 15:00 Riyadh time"
+        "example": "10 March at 15:00 Riyadh time",
+        "exampleAr": "10 مارس الساعة 15:00 بتوقيت الرياض"
       }
     ]
   },
@@ -3172,17 +3411,20 @@
       {
         "key": "event",
         "label": "Event name",
-        "example": "Equipment orientation"
+        "example": "Equipment orientation",
+        "exampleAr": "جلسة تعريفية بالمعدات"
       },
       {
         "key": "venue",
         "label": "Venue or online platform",
-        "example": "Training centre, hall B"
+        "example": "Training centre, hall B",
+        "exampleAr": "مركز التدريب في القاعة B"
       },
       {
         "key": "date",
         "label": "Event date",
-        "example": "18 March"
+        "example": "18 March",
+        "exampleAr": "18 مارس"
       },
       {
         "key": "contact",
@@ -3192,7 +3434,8 @@
       {
         "key": "reply_by",
         "label": "Requested response date",
-        "example": "12 March"
+        "example": "12 March",
+        "exampleAr": "12 مارس"
       }
     ]
   },
@@ -3209,7 +3452,8 @@
       {
         "key": "project",
         "label": "Project",
-        "example": "Courtyard café"
+        "example": "Courtyard café",
+        "exampleAr": "مقهى الفناء"
       },
       {
         "key": "drawing",
@@ -3245,12 +3489,14 @@
       {
         "key": "project",
         "label": "Project",
-        "example": "Juniper kitchen"
+        "example": "Juniper kitchen",
+        "exampleAr": "مطبخ العرعر"
       },
       {
         "key": "item",
         "label": "Client-supplied item",
-        "example": "Countertop brewer"
+        "example": "Countertop brewer",
+        "exampleAr": "جهاز تحضير قهوة يوضع على سطح العمل"
       },
       {
         "key": "line",
@@ -3280,17 +3526,20 @@
       {
         "key": "service",
         "label": "Service or shift",
-        "example": "Breakfast takeaway"
+        "example": "Breakfast takeaway",
+        "exampleAr": "وجبات إفطار للطلبات الخارجية"
       },
       {
         "key": "project",
         "label": "Project",
-        "example": "Garden café"
+        "example": "Garden café",
+        "exampleAr": "مقهى الحديقة"
       },
       {
         "key": "zone",
         "label": "Area to review",
-        "example": "Pickup counter"
+        "example": "Pickup counter",
+        "exampleAr": "كاونتر استلام الطلبات"
       }
     ],
     "model": "Request and action",
@@ -3315,7 +3564,8 @@
       {
         "key": "item",
         "label": "Item",
-        "example": "Worktop panel"
+        "example": "Worktop panel",
+        "exampleAr": "لوح سطح العمل"
       },
       {
         "key": "reference",
@@ -3325,12 +3575,14 @@
       {
         "key": "specified",
         "label": "Specified material",
-        "example": "Specified sheet grade A"
+        "example": "Specified sheet grade A",
+        "exampleAr": "صفائح من الدرجة المحددة A"
       },
       {
         "key": "alternative",
         "label": "Proposed material",
-        "example": "Alternative sheet grade B"
+        "example": "Alternative sheet grade B",
+        "exampleAr": "صفائح من الدرجة البديلة B"
       }
     ],
     "model": "Options and decision",
@@ -3360,7 +3612,8 @@
       {
         "key": "material",
         "label": "Material",
-        "example": "Brushed sheet"
+        "example": "Brushed sheet",
+        "exampleAr": "صفيحة بتشطيب مصقول بالفرشاة"
       },
       {
         "key": "reference",
@@ -3390,17 +3643,20 @@
       {
         "key": "item",
         "label": "Fabricated item",
-        "example": "Front counter top"
+        "example": "Front counter top",
+        "exampleAr": "سطح الكاونتر الأمامي"
       },
       {
         "key": "fitting",
         "label": "Actual fitting",
-        "example": "Drop-in tray"
+        "example": "Drop-in tray",
+        "exampleAr": "صينية تُركّب في فتحة بسطح العمل"
       },
       {
         "key": "datum",
         "label": "Measurement datum",
-        "example": "Left finished edge"
+        "example": "Left finished edge",
+        "exampleAr": "الحافة اليسرى بعد التشطيب"
       }
     ],
     "model": "Request and action",
@@ -3426,7 +3682,8 @@
       {
         "key": "units",
         "label": "Quantity and model",
-        "example": "Two display cases, model EX-1200"
+        "example": "Two display cases, model EX-1200",
+        "exampleAr": "واجهتا عرض من طراز EX-1200"
       },
       {
         "key": "source_po",
@@ -3441,7 +3698,8 @@
       {
         "key": "impact",
         "label": "Confirmed or pending effect on original order",
-        "example": "Replacement timing is under review"
+        "example": "Replacement timing is under review",
+        "exampleAr": "لا يزال موعد الاستبدال قيد المراجعة"
       }
     ],
     "model": "Options and decision",
@@ -3466,12 +3724,14 @@
       {
         "key": "model",
         "label": "Equipment model or unit ID",
-        "example": "EX-C90 / Unit 4"
+        "example": "EX-C90 / Unit 4",
+        "exampleAr": "EX-C90 / الوحدة 4"
       },
       {
         "key": "site",
         "label": "Site",
-        "example": "East concourse"
+        "example": "East concourse",
+        "exampleAr": "الردهة الشرقية"
       },
       {
         "key": "ordered",
@@ -3516,7 +3776,8 @@
       {
         "key": "criterion",
         "label": "Agreed acceptance criterion",
-        "example": "Approved lid-travel check"
+        "example": "Approved lid-travel check",
+        "exampleAr": "الفحص المعتمد لمدى حركة الغطاء"
       }
     ],
     "model": "Options and decision",
@@ -3541,22 +3802,26 @@
       {
         "key": "requested",
         "label": "Requested machine configuration",
-        "example": "EX three-group configuration"
+        "example": "EX three-group configuration",
+        "exampleAr": "تهيئة ماكينة EX بثلاث مجموعات لتحضير القهوة"
       },
       {
         "key": "market",
         "label": "Distributor market",
-        "example": "Example territory"
+        "example": "Example territory",
+        "exampleAr": "منطقة توزيع افتراضية"
       },
       {
         "key": "quoted",
         "label": "Previously quoted configuration",
-        "example": "EX two-group configuration"
+        "example": "EX two-group configuration",
+        "exampleAr": "تهيئة ماكينة EX بمجموعتين لتحضير القهوة"
       },
       {
         "key": "basis",
         "label": "Requested commercial basis",
-        "example": "The previously quoted machine price"
+        "example": "The previously quoted machine price",
+        "exampleAr": "سعر الماكينة الوارد في عرض السعر السابق"
       }
     ],
     "model": "Options and decision",
@@ -3586,12 +3851,14 @@
       {
         "key": "model",
         "label": "Machine configuration",
-        "example": "EX three-group"
+        "example": "EX three-group",
+        "exampleAr": "ماكينة EX بثلاث مجموعات لتحضير القهوة"
       },
       {
         "key": "panel",
         "label": "Panel position",
-        "example": "Rear"
+        "example": "Rear",
+        "exampleAr": "خلفي"
       }
     ],
     "model": "Request and action",
@@ -3617,17 +3884,20 @@
       {
         "key": "period",
         "label": "Forecast period",
-        "example": "Next quarter"
+        "example": "Next quarter",
+        "exampleAr": "الربع القادم"
       },
       {
         "key": "market",
         "label": "Market or channel",
-        "example": "Example territory"
+        "example": "Example territory",
+        "exampleAr": "منطقة توزيع افتراضية"
       },
       {
         "key": "range",
         "label": "Product range",
-        "example": "Espresso machines"
+        "example": "Espresso machines",
+        "exampleAr": "ماكينات إسبريسو"
       }
     ],
     "model": "Request and action",
@@ -3657,17 +3927,20 @@
       {
         "key": "date",
         "label": "Receipt date",
-        "example": "12 May"
+        "example": "12 May",
+        "exampleAr": "12 مايو"
       },
       {
         "key": "damage",
         "label": "Observed condition",
-        "example": "A dent on the upper crate frame"
+        "example": "A dent on the upper crate frame",
+        "exampleAr": "انبعاج في الإطار العلوي لصندوق الشحن"
       },
       {
         "key": "package",
         "label": "Package identifier",
-        "example": "Crate E-2"
+        "example": "Crate E-2",
+        "exampleAr": "صندوق الشحن E-2"
       }
     ],
     "model": "Request and action",
@@ -3693,7 +3966,8 @@
       {
         "key": "line",
         "label": "Affected line",
-        "example": "Line E-3"
+        "example": "Line E-3",
+        "exampleAr": "البند E-3"
       },
       {
         "key": "order",
@@ -3703,7 +3977,8 @@
       {
         "key": "item",
         "label": "Unavailable item",
-        "example": "Fixture EX-7"
+        "example": "Fixture EX-7",
+        "exampleAr": "التجهيز EX-7"
       }
     ],
     "model": "Issue and resolution",
@@ -3728,7 +4003,8 @@
       {
         "key": "forwarder",
         "label": "Authorized forwarder",
-        "example": "Example Freight Co."
+        "example": "Example Freight Co.",
+        "exampleAr": "شركة الشحن الافتراضية"
       },
       {
         "key": "order",
@@ -3743,7 +4019,8 @@
       {
         "key": "location",
         "label": "Collection point",
-        "example": "Example warehouse, Gate C"
+        "example": "Example warehouse, Gate C",
+        "exampleAr": "مستودع افتراضي، البوابة C"
       }
     ],
     "model": "Handover and acknowledgment",
@@ -3783,7 +4060,8 @@
       {
         "key": "delivery",
         "label": "Actual document delivery channel",
-        "example": "The agreed customer document portal"
+        "example": "The agreed customer document portal",
+        "exampleAr": "بوابة مستندات العميل المتفق عليها"
       }
     ],
     "model": "Handover and acknowledgment",
@@ -3808,12 +4086,14 @@
       {
         "key": "cutoff",
         "label": "Audit cutoff date",
-        "example": "31 March"
+        "example": "31 March",
+        "exampleAr": "31 مارس"
       },
       {
         "key": "account",
         "label": "Account under audit",
-        "example": "Example trade account"
+        "example": "Example trade account",
+        "exampleAr": "حساب تجاري افتراضي"
       },
       {
         "key": "balance",
@@ -3823,7 +4103,8 @@
       {
         "key": "channel",
         "label": "Verified independent audit response channel",
-        "example": "The auditor’s established confirmation portal"
+        "example": "The auditor’s established confirmation portal",
+        "exampleAr": "البوابة التي يعتمدها مدقق الحسابات لتأكيد الأرصدة"
       }
     ],
     "model": "Request and action",
@@ -3853,12 +4134,14 @@
       {
         "key": "supplier",
         "label": "Supplier name",
-        "example": "Example Supply Co."
+        "example": "Example Supply Co.",
+        "exampleAr": "شركة التوريد الافتراضية"
       },
       {
         "key": "channel",
         "label": "Previously verified channel",
-        "example": "The purchasing office number on file"
+        "example": "The purchasing office number on file",
+        "exampleAr": "رقم هاتف مكتب المشتريات المسجّل لدينا"
       }
     ],
     "model": "Request and action",
@@ -3883,7 +4166,8 @@
       {
         "key": "asset",
         "label": "Asset or model",
-        "example": "Espresso unit EX-4"
+        "example": "Espresso unit EX-4",
+        "exampleAr": "ماكينة الإسبريسو EX-4"
       },
       {
         "key": "ticket",
@@ -3893,12 +4177,14 @@
       {
         "key": "part",
         "label": "Part received",
-        "example": "Replacement valve assembly"
+        "example": "Replacement valve assembly",
+        "exampleAr": "مجموعة الصمام البديلة"
       },
       {
         "key": "window",
         "label": "Proposed access window",
-        "example": "Tuesday before opening"
+        "example": "Tuesday before opening",
+        "exampleAr": "الثلاثاء قبل الافتتاح"
       }
     ],
     "model": "Request and action",
@@ -3923,7 +4209,8 @@
       {
         "key": "asset",
         "label": "Asset",
-        "example": "Display unit EX-5"
+        "example": "Display unit EX-5",
+        "exampleAr": "وحدة العرض EX-5"
       },
       {
         "key": "quote",
@@ -3933,12 +4220,14 @@
       {
         "key": "scope",
         "label": "Quoted scope",
-        "example": "Replace the identified assembly"
+        "example": "Replace the identified assembly",
+        "exampleAr": "استبدال مجموعة القطع المحددة"
       },
       {
         "key": "basis",
         "label": "Verified commercial basis",
-        "example": "An approved chargeable-service assessment"
+        "example": "An approved chargeable-service assessment",
+        "exampleAr": "تقييم معتمد لخدمة تُقدَّم بمقابل"
       }
     ],
     "model": "Options and decision",
@@ -3963,22 +4252,26 @@
       {
         "key": "service",
         "label": "Service or application",
-        "example": "Example booking portal"
+        "example": "Example booking portal",
+        "exampleAr": "بوابة حجز افتراضية"
       },
       {
         "key": "window",
         "label": "Proposed time including time zone",
-        "example": "Tuesday 18:00–18:30 UTC"
+        "example": "Tuesday 18:00–18:30 UTC",
+        "exampleAr": "الثلاثاء من 18:00 إلى 18:30 بالتوقيت العالمي المنسق (UTC)"
       },
       {
         "key": "impact",
         "label": "Expected user impact",
-        "example": "Booking edits may be unavailable"
+        "example": "Booking edits may be unavailable",
+        "exampleAr": "قد يتعذّر تعديل الحجوزات"
       },
       {
         "key": "team",
         "label": "Affected team",
-        "example": "Evening reservations"
+        "example": "Evening reservations",
+        "exampleAr": "الحجوزات المسائية"
       }
     ],
     "model": "Options and decision",
@@ -4003,12 +4296,14 @@
       {
         "key": "scope",
         "label": "Specialist work",
-        "example": "Equipment commissioning"
+        "example": "Equipment commissioning",
+        "exampleAr": "اختبار المعدات وتشغيلها"
       },
       {
         "key": "project",
         "label": "Project or vendor review",
-        "example": "Example branch opening"
+        "example": "Example branch opening",
+        "exampleAr": "افتتاح فرع افتراضي"
       },
       {
         "key": "count",
@@ -4038,7 +4333,8 @@
       {
         "key": "clause",
         "label": "Tender clause",
-        "example": "Clause E-12"
+        "example": "Clause E-12",
+        "exampleAr": "البند E-12"
       },
       {
         "key": "bid",
@@ -4048,12 +4344,14 @@
       {
         "key": "requirement",
         "label": "Specified requirement",
-        "example": "A removable shelf at each level"
+        "example": "A removable shelf at each level",
+        "exampleAr": "رف قابل للإزالة في كل مستوى"
       },
       {
         "key": "offered",
         "label": "Offered configuration",
-        "example": "One fixed lower shelf"
+        "example": "One fixed lower shelf",
+        "exampleAr": "رف سفلي ثابت واحد"
       }
     ],
     "model": "Request and action",
@@ -4088,7 +4386,8 @@
       {
         "key": "constraint",
         "label": "Compatibility point to verify",
-        "example": "Clearance at the mounting point"
+        "example": "Clearance at the mounting point",
+        "exampleAr": "الخلوص عند نقطة التثبيت"
       }
     ],
     "model": "Issue and resolution",
@@ -4113,7 +4412,8 @@
       {
         "key": "item",
         "label": "Item",
-        "example": "Adjustable shelf"
+        "example": "Adjustable shelf",
+        "exampleAr": "رف قابل للتعديل"
       },
       {
         "key": "receipt",
@@ -4123,17 +4423,20 @@
       {
         "key": "accepted",
         "label": "Accepted quantity with unit",
-        "example": "8 pieces"
+        "example": "8 pieces",
+        "exampleAr": "8 قطع"
       },
       {
         "key": "affected",
         "label": "Quantity set aside with unit",
-        "example": "2 pieces"
+        "example": "2 pieces",
+        "exampleAr": "قطعتان"
       },
       {
         "key": "reason",
         "label": "Observed nonconformity",
-        "example": "Incorrect hole spacing"
+        "example": "Incorrect hole spacing",
+        "exampleAr": "المسافات بين الثقوب غير صحيحة"
       }
     ],
     "model": "Issue and resolution",
@@ -4143,6 +4446,1201 @@
       "receiving",
       "رفض جزئي",
       "كمية معزولة"
+    ]
+  },
+  {
+    "id": "ar-next-dealer-redlines",
+    "pack": "AREMDE distribution",
+    "topic": "Dealer agreement revisions",
+    "title": "Resolve open clauses in a dealer agreement",
+    "model": "Request and action",
+    "subject": "Open clauses for {{dealer}} | {{agreement}}",
+    "body": "We are reviewing {{agreement}} with {{dealer}} for the proposed territory of {{territory}}. The open clauses and current positions are below.\n\n{{open_clauses}}\n\nItems already agreed, if any: {{agreed_terms}}.\n\nPlease send {{review_contact}} one marked-up copy or a single reply by clause. For each open clause, indicate acceptance, suggest wording, or ask a specific question. In the same reply, give the name and role of your authorized signatory. If that is still being decided, who can confirm the appointment?",
+    "subjectAr": "البنود العالقة في {{agreement}} مع {{dealer}}",
+    "bodyAr": "نراجع مع {{dealer}} {{agreement}} بشأن منطقة التوزيع المقترحة {{territory}}. فيما يلي البنود العالقة وآخر ما طُرح بشأن كل منها.\n\n{{open_clauses}}\n\nما اتفقنا عليه حتى الآن، إن وُجد: {{agreed_terms}}.\n\nيرجى إرسال نسخة واحدة تتضمن تعديلاتكم إلى {{review_contact}}، أو جمع ملاحظاتكم في رد واحد بحسب رقم البند. أمام كل بند عالق، يرجى تأكيد قبوله أو اقتراح صياغة بديلة أو طرح سؤال محدد. ونرجو ذكر اسم المفوّض بالتوقيع عنكم وصفته في الرد نفسه. وإذا لم يُحدَّد بعد، فمن يمكنه تأكيد تعيينه؟",
+    "fields": [
+      {
+        "key": "dealer",
+        "label": "Dealer name",
+        "example": "Example Dealer A",
+        "exampleAr": "الموزّع الافتراضي أ"
+      },
+      {
+        "key": "agreement",
+        "label": "Agreement title and revision or date",
+        "example": "Dealer agreement D2",
+        "exampleAr": "اتفاقية التوزيع، الإصدار D2"
+      },
+      {
+        "key": "territory",
+        "label": "Territory under discussion",
+        "example": "North District",
+        "exampleAr": "المنطقة الشمالية"
+      },
+      {
+        "key": "open_clauses",
+        "label": "Clause numbers and each side’s current position",
+        "example": "3.1: We proposed quarterly reporting. Dealer response pending. 5.2: The dealer proposed a 10-day review period. Our response is pending.",
+        "exampleAr": "3.1: اقترحنا تقارير ربع سنوية وننتظر ردّ الموزّع. 5.2: اقترح الموزّع مهلة مراجعة من عشرة أيام، ولم نردّ بعد"
+      },
+      {
+        "key": "agreed_terms",
+        "label": "Agreed items and reference, or none recorded",
+        "example": "No agreed items recorded",
+        "exampleAr": "لا توجد بنود متّفق عليها في السجل"
+      },
+      {
+        "key": "review_contact",
+        "label": "Authorized recipient for consolidated comments",
+        "example": "Rowan Lee, commercial review lead",
+        "exampleAr": "روان لي، مسؤولة المراجعة التجارية"
+      }
+    ],
+    "keywords": [
+      "dealer agreement",
+      "contract redlines",
+      "clause counterproposal",
+      "signatory",
+      "بنود اتفاقية التوزيع",
+      "تعديل بند",
+      "المفوض بالتوقيع"
+    ]
+  },
+  {
+    "id": "ar-next-install-dossier",
+    "pack": "AREMDE distribution",
+    "topic": "Espresso installation drawings and utilities",
+    "title": "Request an espresso installation dossier before dispatch",
+    "model": "Request and action",
+    "subject": "Counter drawing and services for {{machine}} at {{site}}",
+    "body": "For {{site}}, the selected machine is {{machine}} with undercounter unit {{module}}. The counter drawing on record is {{drawing}}. Our current site notes are below.\n\nCounter openings, clearances and service access: {{counter_notes}}.\nWater supply, treatment, drainage and power: {{utility_notes}}.\n\nPlease send {{reviewer}} the marked-up counter drawing and updated service details for review before dispatch. Identify the approved drawing revision, or flag that approval is pending. For each unverified item, name the person who will check it. Installation approval is a separate decision.",
+    "subjectAr": "مخطط الكاونتر وتجهيزات الموقع لتركيب {{machine}} في {{site}}",
+    "bodyAr": "اختيرت الماكينة {{machine}} والوحدة {{module}} التي تُركّب أسفل الكاونتر لموقع {{site}}. مرجع المخطط المتوفر لدينا هو {{drawing}}. وحسب بيانات الموقع الحالية:\n\nفتحات الكاونتر والخلوص ومساحات الوصول للصيانة: {{counter_notes}}.\nتغذية المياه ومعالجتها والصرف والتغذية الكهربائية: {{utility_notes}}.\n\nيرجى إرسال مخطط الكاونتر موضّحًا عليه الملاحظات، مع تحديث بيانات التجهيزات، إلى {{reviewer}} للمراجعة قبل الشحن. حدّدوا إصدار المخطط المعتمد أو وضّحوا أن الاعتماد ما زال معلّقًا. ولكل بند لم يُتحقّق منه، يرجى ذكر اسم المسؤول عن التحقّق. أما الموافقة على التركيب فتتطلب قرارًا مستقلًا.",
+    "fields": [
+      {
+        "key": "site",
+        "label": "Site or job reference",
+        "example": "Harbor Café, bar E",
+        "exampleAr": "مقهى المرفأ، الكاونتر E"
+      },
+      {
+        "key": "machine",
+        "label": "Exact machine model and configuration",
+        "example": "EX-2G"
+      },
+      {
+        "key": "module",
+        "label": "Selected undercounter unit",
+        "example": "UC-A"
+      },
+      {
+        "key": "drawing",
+        "label": "Counter drawing revision and approval status",
+        "example": "BAR-E4, approval pending",
+        "exampleAr": "BAR-E4، بانتظار الاعتماد"
+      },
+      {
+        "key": "counter_notes",
+        "label": "Known opening, clearance and access details or gaps",
+        "example": "Opening shown on BAR-E4. Side clearance and access panel location unverified",
+        "exampleAr": "تظهر الفتحة في BAR-E4. لم يُتحقّق بعد من الخلوص الجانبي أو موضع لوحة الوصول"
+      },
+      {
+        "key": "utility_notes",
+        "label": "Known water, treatment, drainage and power details or gaps",
+        "example": "Supply point marked. Treatment to be confirmed by site lead. Drain route unverified. Power point marked, specification pending",
+        "exampleAr": "نقطة التغذية موضّحة. سيتحقّق مسؤول الموقع من معالجة المياه. لم يُتحقّق بعد من مسار الصرف. نقطة الكهرباء موضّحة ومواصفاتها قيد المراجعة"
+      },
+      {
+        "key": "reviewer",
+        "label": "Person authorized to review the installation dossier",
+        "example": "Ari Vale, technical reviewer",
+        "exampleAr": "آري فيل، مسؤول المراجعة الفنية"
+      }
+    ],
+    "keywords": [
+      "espresso installation",
+      "counter cut-out",
+      "CTU",
+      "UCU",
+      "water treatment",
+      "drainage route",
+      "تركيب ماكينة إسبريسو",
+      "فتحات الكاونتر",
+      "معالجة المياه",
+      "مسار الصرف"
+    ]
+  },
+  {
+    "id": "ss-next-production-release",
+    "pack": "Stainless fabrication",
+    "topic": "Factory release by order line",
+    "title": "Decide which custom order lines can enter production",
+    "model": "Handover and acknowledgment",
+    "subject": "Factory release decision by line for {{order}}",
+    "body": "Please review the following lines of {{order}} for production planning.\n\nItems and quantities: {{lines}}.\nDrawing revisions and approval records: {{drawings}}.\nEngineering BOM and routing revisions: {{engineering}}.\nOpen commercial, technical or material requirements: {{dependencies}}.\nFactory release authority on record: {{authority}}.\n\nPlease have the authorized approver mark each line “release” or “hold”, citing the matching drawing and engineering revisions. For each hold, list the missing prerequisite and its owner. If the approver is still unassigned, keep the affected lines on hold and identify who can appoint one.",
+    "subjectAr": "قرار إطلاق بنود الطلب {{order}} للتصنيع",
+    "bodyAr": "يرجى مراجعة البنود التالية من الطلب {{order}} لأغراض تخطيط الإنتاج.\n\nالأصناف والكميات: {{lines}}.\nإصدارات المخططات وسجلات اعتمادها: {{drawings}}.\nإصدارات قوائم المواد ومسارات التصنيع: {{engineering}}.\nالمتطلبات المعلّقة المتعلقة بالشروط التجارية أو الجوانب الفنية أو توافر المواد: {{dependencies}}.\nجهة اعتماد التصنيع المسجّلة لدينا: {{authority}}.\n\nنرجو من صاحب الصلاحية تحديد قرار كل بند، بالسماح بالتصنيع أو تعليقه، مع ذكر إصدارات المخطط وقائمة المواد ومسار التصنيع المطابقة. ولكل بند معلّق، يرجى تحديد المتطلب الناقص والمسؤول عن استكماله. وإذا لم تُحدّد جهة الاعتماد بعد، يُرجى إبقاء البنود المعنية معلّقة وبيان من يملك صلاحية تعيينها.",
+    "fields": [
+      {
+        "key": "order",
+        "label": "Order reference",
+        "example": "PO-E91"
+      },
+      {
+        "key": "lines",
+        "label": "Order lines, exact item and quantity",
+        "example": "1: 2 service counters. 2: 1 trim panel",
+        "exampleAr": "البند 1: كاونترا خدمة. البند 2: لوح تشطيب واحد"
+      },
+      {
+        "key": "drawings",
+        "label": "Drawing and approval record for each line",
+        "example": "1: F4, signed under AP-14. 2: T2, approval outstanding",
+        "exampleAr": "البند 1: المخطط F4 موقّع بموجب AP-14. البند 2: المخطط T2 بانتظار الاعتماد"
+      },
+      {
+        "key": "engineering",
+        "label": "BOM and route revision or gap by line",
+        "example": "1: BOM B7 and route R2 match F4. 2: BOM B8 and route R1 await drawing approval",
+        "exampleAr": "البند 1: قائمة المواد B7 ومسار التصنيع R2 مطابقان للمخطط F4. البند 2: قائمة المواد B8 ومسار التصنيع R1 بانتظار اعتماد المخطط"
+      },
+      {
+        "key": "dependencies",
+        "label": "Commercial, technical and material release dependencies by line",
+        "example": "1: No other hold recorded. 2: Drawing approval outstanding. Material availability unconfirmed",
+        "exampleAr": "البند 1: لا توجد متطلبات معلّقة أخرى في السجل. البند 2: اعتماد المخطط معلّق ولم يتأكّد توفّر المواد"
+      },
+      {
+        "key": "authority",
+        "label": "Factory release approver or explicit status",
+        "example": "Release authority not yet assigned",
+        "exampleAr": "لم تُعيّن جهة اعتماد التصنيع بعد"
+      }
+    ],
+    "keywords": [
+      "fabrication release",
+      "production handover",
+      "BOM revision",
+      "release hold",
+      "إطلاق التصنيع",
+      "تعليق بند",
+      "تسليم الطلب لتخطيط الإنتاج",
+      "قائمة المواد"
+    ]
+  },
+  {
+    "id": "ar-next-demo-commercial",
+    "pack": "AREMDE distribution",
+    "topic": "Dealer sample pricing",
+    "title": "Confirm first-sample pricing and the basis for repeat orders",
+    "model": "Options and decision",
+    "subject": "First-sample pricing decision for {{dealer}}",
+    "body": "{{dealer}} has requested {{sample_request}} for {{scope}}. The eligibility record shows {{eligibility}}. The current price reference for subsequent orders is {{repeat_basis}}.\n\nBefore we quote, please confirm whether the dealer qualifies for the one-time terms. If approved, specify the price basis, the eligible configuration and quantity, and when the offer expires. Please state which price basis we may communicate for subsequent orders, or indicate that it still needs approval.",
+    "subjectAr": "طلب البت في تسعير العينة الأولى للموزّع {{dealer}}",
+    "bodyAr": "طلب الموزّع {{dealer}} الشروط التالية للعينة: {{sample_request}}. ويشمل الطلب {{scope}}. وحالة الأهلية وفق السجل هي {{eligibility}}. أما مرجع تسعير الطلبات اللاحقة حاليًا فهو {{repeat_basis}}.\n\nقبل تقديم العرض، يرجى تأكيد أهلية الموزّع للاستفادة من هذه الشروط لمرة واحدة. وفي حال الموافقة، نرجو تحديد أساس السعر والتجهيز والكمية المشمولة وتاريخ انتهاء العرض. يرجى أيضًا توضيح أساس التسعير الذي يمكن إبلاغ الموزّع به للطلبات اللاحقة، أو بيان أنه ما زال بانتظار الاعتماد.",
+    "fields": [
+      {
+        "key": "dealer",
+        "label": "Dealer requesting the sample",
+        "example": "Cedar Lane Coffee Equipment",
+        "exampleAr": "شركة سيدر لين لمعدات القهوة"
+      },
+      {
+        "key": "sample_request",
+        "label": "Dealer’s requested sample concession",
+        "example": "One-time showroom sample pricing",
+        "exampleAr": "سعر خاص لماكينة عرض واحدة لمرة واحدة"
+      },
+      {
+        "key": "scope",
+        "label": "Machine configuration and requested sample quantity",
+        "example": "1 two-group EX-S machine with standard panels",
+        "exampleAr": "ماكينة EX-S واحدة بمجموعتين وألواح قياسية"
+      },
+      {
+        "key": "eligibility",
+        "label": "Current eligibility evidence or verification gap",
+        "example": "No prior sample found in the local register. Factory confirmation pending",
+        "exampleAr": "لم نجد عينة سابقة في السجل المحلي، وننتظر تأكيد المصنع"
+      },
+      {
+        "key": "repeat_basis",
+        "label": "Current repeat-order pricing reference or pending status",
+        "example": "Trade schedule TP-4, applicability pending review",
+        "exampleAr": "جدول أسعار الموزّعين TP-4، وانطباقه على الطلبات اللاحقة قيد المراجعة"
+      }
+    ],
+    "keywords": [
+      "demo unit",
+      "first sample discount",
+      "repeat dealer price",
+      "showroom machine",
+      "سعر عينة العرض",
+      "خصم العينة الأولى",
+      "تسعير طلبات الموزع"
+    ]
+  },
+  {
+    "id": "ar-next-service-escalation",
+    "pack": "AREMDE distribution",
+    "topic": "Distributor and factory warranty handover",
+    "title": "Assign dealer and factory owners for a warranty case",
+    "model": "Handover and acknowledgment",
+    "subject": "Dealer and factory responsibilities for case {{case_ref}}",
+    "body": "Case {{case_ref}} concerns {{unit}} in {{market}}. The dealer’s report is {{reported_issue}}. The recorded coverage status is {{coverage_status}}. The customer’s current contact is {{customer_contact}}.\n\nPlease reply jointly with a named owner and next action for each task: updating the customer, coordinating diagnosis, and deciding coverage under the applicable terms. Indicate which tasks the dealer owns and which the factory owns. If either team lacks authority to decide coverage, identify who can make that decision.",
+    "subjectAr": "توزيع مسؤوليات الموزّع والمصنع في الحالة {{case_ref}}",
+    "bodyAr": "تتعلق الحالة {{case_ref}} بالوحدة {{unit}} في {{market}}. وبحسب بلاغ الموزّع: {{reported_issue}}. وحالة تغطية الضمان المسجّلة هي {{coverage_status}}. ويتواصل العميل حاليًا مع {{customer_contact}}.\n\nنرجو من الموزّع والمصنع تنسيق رد واحد يحدّد اسم المسؤول وخطوته التالية لكل مهمة: إطلاع العميل على المستجدات، وتنسيق التشخيص، والبتّ في تغطية الضمان وفق الشروط السارية. يرجى توضيح المهام التي سيتولاها كل طرف. وإذا لم يكن قرار التغطية ضمن صلاحيات الفريق المعني، فمن المخوّل باتخاذه؟",
+    "fields": [
+      {
+        "key": "case_ref",
+        "label": "Escalated service case reference",
+        "example": "CASE-E17"
+      },
+      {
+        "key": "unit",
+        "label": "Model and serial or asset number",
+        "example": "EX-2G, serial X-071",
+        "exampleAr": "EX-2G، الرقم التسلسلي X-071"
+      },
+      {
+        "key": "market",
+        "label": "Service market",
+        "example": "North District",
+        "exampleAr": "المنطقة الشمالية"
+      },
+      {
+        "key": "reported_issue",
+        "label": "Symptom or incident attributed to the reporter",
+        "example": "The display intermittently goes blank during use",
+        "exampleAr": "تنطفئ الشاشة أحيانًا أثناء الاستخدام"
+      },
+      {
+        "key": "coverage_status",
+        "label": "Documented warranty decision or pending status",
+        "example": "Under review",
+        "exampleAr": "قيد المراجعة"
+      },
+      {
+        "key": "customer_contact",
+        "label": "Current customer contact or explicit gap",
+        "example": "Mira Lane at the dealer’s service desk",
+        "exampleAr": "ميرا لين في قسم الصيانة لدى الموزّع"
+      }
+    ],
+    "keywords": [
+      "cross-border warranty",
+      "service escalation",
+      "case ownership",
+      "dealer service",
+      "تصعيد طلب ضمان",
+      "مسؤول متابعة العميل",
+      "توزيع مسؤوليات الصيانة"
+    ]
+  },
+  {
+    "id": "br-next-market-variant",
+    "pack": "Brodan refrigeration",
+    "topic": "Destination labelling",
+    "title": "Confirm the market variant and label language before build",
+    "subject": "Variant and label language for {{order}}, {{destination}}",
+    "body": "Order {{order}} for {{destination}} specifies {{order_spec}}. The current label proof, {{proof}}, shows {{proof_spec}}.\n\nBefore the factory builds and labels this order, please confirm the variant code and label language to use for this destination. If the proof needs a change, please identify it in the same reply.",
+    "subjectAr": "رمز الطراز ولغة الملصق للطلب {{order}} الموجّه إلى {{destination}}",
+    "bodyAr": "ينصّ الطلب {{order}} الموجّه إلى {{destination}} على المواصفات التالية: {{order_spec}}. أما تصميم الملصق الحالي {{proof}} فتظهر فيه البيانات التالية: {{proof_spec}}.\n\nقبل التصنيع ووضع الملصقات، نرجو تأكيد رمز الطراز ولغة الملصق المطلوبين لهذه الوجهة، وتحديد أي تعديل يلزم إدخاله على التصميم في الرد نفسه.",
+    "fields": [
+      {
+        "key": "order",
+        "label": "Destination order and line",
+        "example": "EX-PO-27 / L2"
+      },
+      {
+        "key": "destination",
+        "label": "Destination on the purchase order",
+        "example": "Market M2",
+        "exampleAr": "السوق M2"
+      },
+      {
+        "key": "order_spec",
+        "label": "Variant and language recorded on the order",
+        "example": "EX-C90-M2 / AR + EN"
+      },
+      {
+        "key": "proof",
+        "label": "Label artwork reference and revision",
+        "example": "LBL-27 R2"
+      },
+      {
+        "key": "proof_spec",
+        "label": "Variant and language visible on the proof",
+        "example": "EX-C90-M1 / EN"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "destination label",
+      "market variant",
+      "label language",
+      "nameplate proof",
+      "ملصق المنتج",
+      "لغة الملصق",
+      "طراز السوق"
+    ]
+  },
+  {
+    "id": "ar-next-spares-minmax",
+    "pack": "AREMDE distribution",
+    "topic": "Dealer spare-parts stocking",
+    "title": "Agree initial spare-parts stock and reorder levels",
+    "subject": "Opening stock and reorder levels for {{service_area}}",
+    "body": "For {{service_area}}, our proposed stock levels for {{parts}} are {{stock_plan}}. The figures give the opening quantity, the level that triggers a reorder and the target quantity after replenishment.\n\nPlease confirm or amend the figures for each part and name the person who will place the reorder when stock reaches its trigger level.",
+    "subjectAr": "المخزون الأولي ونقاط إعادة الطلب لمنطقة {{service_area}}",
+    "bodyAr": "نقترح لمنطقة {{service_area}} مستويات المخزون التالية لقطع الغيار {{parts}}: {{stock_plan}}. توضح الأرقام الكمية الأولية، والحد الذي يستدعي إعادة الطلب، والكمية المستهدفة بعد التوريد.\n\nنرجو تأكيد الكميات المقترحة لكل قطعة أو تعديلها، وتسمية المسؤول عن طلبها عند وصول المخزون إلى الحد المحدد.",
+    "fields": [
+      {
+        "key": "service_area",
+        "label": "Dealer service area",
+        "example": "Zone B",
+        "exampleAr": "النطاق B"
+      },
+      {
+        "key": "parts",
+        "label": "Part references covered by the proposal",
+        "example": "EX-P11, EX-P12"
+      },
+      {
+        "key": "stock_plan",
+        "label": "Opening quantity / reorder level / target per part, with units",
+        "example": "EX-P11: 6 / 2 / 6 pcs, EX-P12: 3 / 1 / 3 pcs",
+        "exampleAr": "EX-P11: ‏6 / 2 / 6 قطع، EX-P12: ‏3 / 1 / 3 قطع"
+      }
+    ],
+    "model": "Recap and agreement",
+    "keywords": [
+      "opening spares",
+      "reorder point",
+      "min max",
+      "dealer stock",
+      "مخزون قطع الغيار",
+      "نقطة إعادة الطلب",
+      "الحد الأدنى للمخزون"
+    ]
+  },
+  {
+    "id": "nq-next-interface-rfi",
+    "pack": "NASAQ advisory",
+    "topic": "Drawing coordination",
+    "title": "Request a ruling on conflicting drawing dimensions",
+    "subject": "Conflicting dimensions for {{interface}}",
+    "body": "For {{interface}}, drawing {{drawing_a}} shows {{dimension_a}}, while drawing {{drawing_b}} shows {{dimension_b}}. Our coordination reference is {{datum}}.\n\nPlease issue one governing dimension measured from that reference, with its units, and identify the drawing and revision the shop drawing team should use.",
+    "subjectAr": "تعارض الأبعاد في المخططات عند {{interface}}",
+    "bodyAr": "عند {{interface}}، يبيّن المخطط {{drawing_a}} بُعدًا قدره {{dimension_a}}، بينما يبيّن المخطط {{drawing_b}} بُعدًا قدره {{dimension_b}}. مرجع القياس المستخدم للتنسيق هو {{datum}}.\n\nنرجو تحديد البُعد المعتمد مقاسًا من هذا المرجع مع ذكر الوحدة، وتحديد رقم المخطط وإصداره ليعتمد عليهما فريق الرسومات التنفيذية.",
+    "fields": [
+      {
+        "key": "interface",
+        "label": "Component or connection and location",
+        "example": "Drain D4, counter C2",
+        "exampleAr": "مصرف D4 عند الكاونتر C2"
+      },
+      {
+        "key": "drawing_a",
+        "label": "First discipline's drawing and revision",
+        "example": "ARCH-07 R3"
+      },
+      {
+        "key": "dimension_a",
+        "label": "Dimension on the first drawing, with unit",
+        "example": "420 mm"
+      },
+      {
+        "key": "drawing_b",
+        "label": "Second discipline's drawing and revision",
+        "example": "MEP-14 R2"
+      },
+      {
+        "key": "dimension_b",
+        "label": "Dimension on the second drawing, with unit",
+        "example": "460 mm"
+      },
+      {
+        "key": "datum",
+        "label": "Identifiable reference line, level or face",
+        "example": "Grid B",
+        "exampleAr": "محور الشبكة B"
+      }
+    ],
+    "model": "Issue and resolution",
+    "keywords": [
+      "dimension conflict",
+      "coordination RFI",
+      "datum",
+      "architectural and MEP drawings",
+      "تعارض الأبعاد",
+      "مرجع القياس",
+      "استفسار فني",
+      "تنسيق المخططات"
+    ]
+  },
+  {
+    "id": "ar-next-channel-lead",
+    "pack": "AREMDE distribution",
+    "topic": "Dealer opportunity registration",
+    "title": "Resolve two dealer registrations for the same opportunity",
+    "subject": "Dealer quotation decision for {{opportunity}}",
+    "body": "Two dealers have registered {{opportunity}}. The entries are {{first_entry}} and {{second_entry}}. The available registration terms are {{rule_reference}}.\n\nPlease record which dealer, if either, may quote this opportunity and the basis for that decision. If the records are insufficient, please identify the evidence you need before assigning it.",
+    "subjectAr": "تحديد الموزّع المخوّل بتقديم عرض للفرصة {{opportunity}}",
+    "bodyAr": "سجّل موزّعان الفرصة {{opportunity}}. بيانات التسجيل الأول: {{first_entry}}، وبيانات التسجيل الثاني: {{second_entry}}. مرجع شروط التسجيل المتاح: {{rule_reference}}.\n\nنرجو توثيق قراركم بشأن الموزّع المخوّل بتقديم العرض لهذه الفرصة وأساس القرار، أو توضيح أن الإذن لا يشمل أيًّا منهما. وإذا لم تكفِ السجلات للبت في الأمر، فيرجى تحديد ما يلزم من أدلة أو معلومات قبل إسناد الفرصة.",
+    "fields": [
+      {
+        "key": "opportunity",
+        "label": "Customer opportunity reference",
+        "example": "OPP-EX-18"
+      },
+      {
+        "key": "first_entry",
+        "label": "First dealer, registration reference and recorded time with zone",
+        "example": "Dealer K / REG-41 / 04 Feb 2027 09:15 UTC",
+        "exampleAr": "الموزّع K / REG-41 / 04 Feb 2027 09:15 UTC"
+      },
+      {
+        "key": "second_entry",
+        "label": "Second dealer, registration reference and recorded time with zone",
+        "example": "Dealer L / REG-42 / 04 Feb 2027 10:20 UTC",
+        "exampleAr": "الموزّع L / REG-42 / 04 Feb 2027 10:20 UTC"
+      },
+      {
+        "key": "rule_reference",
+        "label": "Applicable registration terms, or explicitly pending",
+        "example": "Dealer registration guide R2, section 4",
+        "exampleAr": "دليل تسجيل الفرص R2، البند 4"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "deal registration",
+      "channel conflict",
+      "duplicate lead",
+      "dealer quotation",
+      "تسجيل الفرص",
+      "تداخل الموزعين",
+      "صلاحية تقديم العرض"
+    ]
+  },
+  {
+    "id": "ar-next-machine-doa",
+    "pack": "AREMDE distribution",
+    "topic": "First-start service intake",
+    "title": "Collect evidence for a machine reported inoperative on first start",
+    "subject": "First-start report for {{machine}} at {{site}}",
+    "body": "You reported the following on the first start of {{machine}} at {{site}}: {{symptom}}.\n\nPlease send one case record with the serial number, delivery date and condition on receipt, first-start date, and the installer's name and contact details. Include any existing photos or error messages and mark anything unknown. This information will help us assign the case for assessment.",
+    "subjectAr": "بلاغ التشغيل الأول للجهاز {{machine}} في {{site}}",
+    "bodyAr": "أفدتم بأنكم لاحظتم ما يلي عند تشغيل الجهاز {{machine}} لأول مرة في {{site}}: {{symptom}}.\n\nنرجو جمع هذه البيانات في بلاغ واحد: الرقم التسلسلي، وتاريخ التسليم وحالة الجهاز عند الاستلام، وتاريخ التشغيل الأول، واسم فني التركيب وبيانات التواصل معه. يرجى إرفاق ما لديكم من صور أو رسائل خطأ وتحديد ما تعذّر التحقق منه، حتى نُحيل البلاغ إلى الفريق المختص لتقييمه.",
+    "fields": [
+      {
+        "key": "machine",
+        "label": "Machine model or unit reference from the report",
+        "example": "EX-Bar 2G / Unit 07",
+        "exampleAr": "EX-Bar 2G / الوحدة 07"
+      },
+      {
+        "key": "site",
+        "label": "Installation site",
+        "example": "Branch E4",
+        "exampleAr": "الفرع E4"
+      },
+      {
+        "key": "symptom",
+        "label": "What was observed, in the reporter's words",
+        "example": "Display stayed blank",
+        "exampleAr": "بقيت الشاشة مطفأة"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "dead on arrival",
+      "DOA",
+      "first start",
+      "machine will not start",
+      "عطل عند التشغيل الأول",
+      "الجهاز لا يعمل",
+      "بلاغ عطل"
+    ]
+  },
+  {
+    "id": "ss-next-crating",
+    "pack": "Stainless fabrication",
+    "topic": "Loose parts and crate labels",
+    "title": "Confirm crate labels for parts shipped separately",
+    "model": "Request and action",
+    "subject": "Loose parts in {{shipment}}: crate labels for {{assembly}}",
+    "body": "The packing schedule for {{shipment}} lists the following parts separately from assembly {{assembly}}: {{parts}}. The site team will use {{drawing}} for reassembly.\n\nBefore the crates are sealed, please return the checked list with each part mark, quantity, crate label and matching drawing callout. Flag any part you cannot match so we can resolve it before collection.",
+    "subjectAr": "مطابقة ملصقات الصناديق للقطع المنفصلة عن {{assembly}} في الشحنة {{shipment}}",
+    "bodyAr": "تُظهر قائمة تعبئة الشحنة {{shipment}} أن القطع التالية ستُشحن منفصلة عن التجميعة {{assembly}}: {{parts}}. سيعتمد فريق الموقع على الرسم {{drawing}} لإعادة التجميع.\n\nقبل إغلاق الصناديق، نرجو مراجعة القائمة وإعادتها على أن تتضمن رمز كل قطعة وكميتها ورمز صندوقها والمرجع المقابل لها على الرسم. يرجى تحديد أي قطعة تعذّرت مطابقتها لنعالج الأمر قبل استلام الناقل للشحنة.",
+    "fields": [
+      {
+        "key": "shipment",
+        "label": "Shipment reference",
+        "example": "SH-731"
+      },
+      {
+        "key": "assembly",
+        "label": "Assembly mark",
+        "example": "SC-14"
+      },
+      {
+        "key": "parts",
+        "label": "Loose part marks and scheduled quantities",
+        "example": "B-06 × 4, H-02 × 1"
+      },
+      {
+        "key": "drawing",
+        "label": "Assembly drawing and revision",
+        "example": "ASM-14 Rev C"
+      }
+    ],
+    "keywords": [
+      "loose parts",
+      "knock-down fabrication",
+      "crate labels",
+      "assembly drawing",
+      "قطع منفصلة",
+      "ملصقات الصناديق",
+      "إعادة التجميع"
+    ]
+  },
+  {
+    "id": "pl-next-proof-delivery",
+    "pack": "Procurement and logistics",
+    "topic": "Proof of delivery",
+    "title": "Request proof of delivery for a specific branch",
+    "model": "Request and action",
+    "subject": "Proof of delivery for {{shipment}} on {{delivered_on}}",
+    "body": "The delivery record for {{shipment}} lists {{branch}} as the receiving branch on {{delivered_on}}. Accounts needs to match this delivery to the branch that received it.\n\nPlease send the signed delivery note or the branch’s goods-receipt reference showing the receiving branch and date. If a different branch took delivery, please identify it in your reply.",
+    "subjectAr": "طلب إثبات تسليم الشحنة {{shipment}} بتاريخ {{delivered_on}}",
+    "bodyAr": "يذكر سجل تسليم الشحنة {{shipment}} أن فرع {{branch}} استلمها بتاريخ {{delivered_on}}. يحتاج فريق الحسابات إلى مطابقة العملية مع الفرع الذي استلم الشحنة فعليًا.\n\nنرجو إرسال سند التسليم الموقّع أو رقم إذن الاستلام المسجّل لدى الفرع، مع بيان اسم الفرع وتاريخ الاستلام. إذا استلمها فرع آخر، فيرجى ذكر اسمه في الرد.",
+    "fields": [
+      {
+        "key": "shipment",
+        "label": "Delivery or consignment reference",
+        "example": "DN-418"
+      },
+      {
+        "key": "branch",
+        "label": "Branch named on the delivery record",
+        "example": "West Wharf",
+        "exampleAr": "الرصيف الغربي"
+      },
+      {
+        "key": "delivered_on",
+        "label": "Recorded delivery date",
+        "example": "14 May 2027",
+        "exampleAr": "14 مايو 2027"
+      }
+    ],
+    "keywords": [
+      "POD",
+      "proof of delivery",
+      "signed delivery note",
+      "goods receipt",
+      "إثبات التسليم",
+      "سند تسليم موقّع",
+      "إذن استلام"
+    ]
+  },
+  {
+    "id": "ar-next-service-map",
+    "pack": "AREMDE distribution",
+    "topic": "Service coverage at launch",
+    "title": "Sign off dealer service coverage by zone",
+    "model": "Request and action",
+    "subject": "Which service zones can we list at launch? {{map_rev}}",
+    "body": "For the dealer launch in {{market}}, coverage map {{map_rev}} lists these zones and proposed service contacts: {{assignments}}. Coverage still needs a decision for {{gaps}}.\n\nPlease mark each zone approved or pending. For an approved zone, confirm who takes the first service call and who handles escalations. For a pending zone, name the person responsible for closing the gap so we know which areas we can list at launch.",
+    "subjectAr": "ما المناطق التي يمكن إعلان تغطيتها بالصيانة عند الإطلاق؟ {{map_rev}}",
+    "bodyAr": "استعدادًا لإطلاق خدمات الموزّع في {{market}}، تبيّن خريطة التغطية {{map_rev}} المناطق وجهات الصيانة المقترحة لكل منها: {{assignments}}. ولا يزال نطاق التغطية في {{gaps}} قيد المراجعة.\n\nنرجو تحديد حالة كل منطقة: معتمدة أو قيد المراجعة. لكل منطقة معتمدة، يرجى تأكيد من يتلقى بلاغ الصيانة أولًا ومن يتولى الحالات التي تستدعي التصعيد. وللمناطق المعلّقة، يرجى تسمية المسؤول عن استكمال الترتيبات حتى نحدد المناطق التي يمكن إعلان تغطيتها عند الإطلاق.",
+    "fields": [
+      {
+        "key": "map_rev",
+        "label": "Coverage map reference and revision",
+        "example": "MAP-06 Rev B"
+      },
+      {
+        "key": "market",
+        "label": "Proposed launch market",
+        "example": "Lake District",
+        "exampleAr": "منطقة البحيرات"
+      },
+      {
+        "key": "assignments",
+        "label": "Zones and proposed primary service contacts",
+        "example": "Zone W: West Workshop, Zone E: East Workshop",
+        "exampleAr": "المنطقة W: ورشة الغرب، والمنطقة E: ورشة الشرق"
+      },
+      {
+        "key": "gaps",
+        "label": "Zones with an unresolved service assignment",
+        "example": "Zone N",
+        "exampleAr": "المنطقة N"
+      }
+    ],
+    "keywords": [
+      "service coverage map",
+      "launch zones",
+      "dealer after-sales",
+      "escalation contact",
+      "خريطة تغطية الصيانة",
+      "خدمات ما بعد البيع",
+      "مسؤول التصعيد"
+    ]
+  },
+  {
+    "id": "ar-next-price-hold",
+    "pack": "AREMDE distribution",
+    "topic": "Multi-order price hold",
+    "title": "Request an internal decision on a multi-order price hold",
+    "model": "Options and decision",
+    "subject": "Price-hold decision for {{account}} through {{requested_end}}",
+    "body": "{{account}} has asked to use the prices in {{quote}} for future orders of {{models}} through {{requested_end}}. Their forecast is {{forecast}}.\n\nWhat terms may I offer? If you authorize a hold, please specify the eligible models and quantities, the last date an order can qualify, and when we must check pricing again. If each order needs a fresh quote, I’ll reply on that basis.",
+    "subjectAr": "قرار بشأن طلب {{account}} تثبيت الأسعار حتى {{requested_end}}",
+    "bodyAr": "طلب العميل {{account}} تطبيق أسعار العرض {{quote}} على طلباته المستقبلية للطرازات {{models}} حتى {{requested_end}}. وتقدير العميل لمشترياته هو {{forecast}}.\n\nبأيّ شروط يمكنني الرد؟ إذا وافقتم على تثبيت الأسعار، فيرجى تحديد الطرازات والكميات المشمولة، وآخر تاريخ لقبول طلب بهذه الأسعار، ومتى يجب مراجعة الأسعار مجددًا. وإذا كان كل طلب يتطلب عرضًا جديدًا، فسأرد على العميل على هذا الأساس.",
+    "fields": [
+      {
+        "key": "account",
+        "label": "Dealer or account requesting the hold",
+        "example": "Cedar Row Coffee",
+        "exampleAr": "شركة سيدر رو للقهوة"
+      },
+      {
+        "key": "quote",
+        "label": "Quotation or price schedule and revision",
+        "example": "QT-308 Rev B"
+      },
+      {
+        "key": "models",
+        "label": "Models included in the request",
+        "example": "EX-2 and EX-3",
+        "exampleAr": "EX-2 وEX-3"
+      },
+      {
+        "key": "requested_end",
+        "label": "Requested end date",
+        "example": "30 September 2027",
+        "exampleAr": "30 سبتمبر 2027"
+      },
+      {
+        "key": "forecast",
+        "label": "Customer forecast with quantities and timing",
+        "example": "2 units in July and up to 3 more in September",
+        "exampleAr": "وحدتان في يوليو، وما يصل إلى ثلاث وحدات إضافية في سبتمبر"
+      }
+    ],
+    "keywords": [
+      "price hold",
+      "forecast orders",
+      "price validity",
+      "dealer pricing",
+      "تثبيت الأسعار",
+      "طلبات مستقبلية",
+      "صلاحية الأسعار"
+    ]
+  },
+  {
+    "id": "br-next-port-storage",
+    "pack": "Brodan refrigeration",
+    "topic": "Temporary storage authorization",
+    "title": "Request storage instructions when the consignee cannot receive",
+    "model": "Options and decision",
+    "subject": "Temporary storage decision for {{shipment}}",
+    "body": "{{shipment}} is ready at {{location}}, but {{consignee}} cannot receive it as planned. The temporary storage option under review is {{storage_option}}. The current position on storage and handling charges is {{cost_status}}.\n\nPlease confirm the authorized storage and handling instructions, who may approve any charges, and the revised receiving window if known. If a decision is still pending, please name the person coordinating it before we arrange a move.",
+    "subjectAr": "قرار التخزين المؤقت للشحنة {{shipment}}",
+    "bodyAr": "الشحنة {{shipment}} جاهزة في {{location}}، ويتعذر على {{consignee}} استلامها في الموعد المقرر. ندرس خيار التخزين المؤقت التالي: {{storage_option}}. وبشأن رسوم التخزين والمناولة، لدينا المعلومات التالية: {{cost_status}}.\n\nنرجو تأكيد تعليمات التخزين والمناولة المعتمدة، وتحديد من يحق له اعتماد أي رسوم وموعد الاستلام البديل إن كان معلومًا. وإذا كان القرار لا يزال قيد المراجعة، فيرجى تسمية من يتولى التنسيق قبل أن نرتّب النقل.",
+    "fields": [
+      {
+        "key": "shipment",
+        "label": "Ready consignment reference",
+        "example": "SH-622"
+      },
+      {
+        "key": "location",
+        "label": "Current holding location",
+        "example": "Harbour Depot 2",
+        "exampleAr": "مستودع الميناء 2"
+      },
+      {
+        "key": "consignee",
+        "label": "Consignee unable to receive",
+        "example": "Quay Branch",
+        "exampleAr": "فرع الرصيف"
+      },
+      {
+        "key": "storage_option",
+        "label": "Temporary storage option under review",
+        "example": "Bay 4 at Harbour Depot 2",
+        "exampleAr": "منطقة التخزين 4 في مستودع الميناء 2"
+      },
+      {
+        "key": "cost_status",
+        "label": "Verified charge details or items awaiting a quote",
+        "example": "Storage quoted under SQ-27, handling rate pending",
+        "exampleAr": "ورد عرض برسوم التخزين بالمرجع SQ-27، وما زلنا ننتظر رسوم المناولة"
+      }
+    ],
+    "keywords": [
+      "consignee delay",
+      "temporary storage",
+      "port storage",
+      "handling charges",
+      "تأخر الاستلام",
+      "تخزين مؤقت",
+      "رسوم المناولة"
+    ]
+  },
+  {
+    "id": "ar-next-loaner",
+    "pack": "AREMDE distribution",
+    "topic": "Service loaners",
+    "title": "Agree who will hold a loaner during a repair",
+    "model": "Handover and acknowledgment",
+    "subject": "Loaner {{serial}} for repair case {{case_ref}}",
+    "body": "While your machine is under repair on case {{case_ref}}, we propose lending you the unit with serial number {{serial}}. The proposed use is {{use}}. We would arrange its return when this condition is met: {{return_trigger}}.\n\nBefore we arrange handover, please confirm these terms and name the person who will receive the unit, look after it and coordinate its return. If a term needs changing, please identify it in your reply.",
+    "subjectAr": "إعارة الجهاز {{serial}} خلال إصلاح جهازكم ضمن طلب الصيانة {{case_ref}}",
+    "bodyAr": "نقترح أن نعيركم الجهاز الذي يحمل الرقم التسلسلي {{serial}} خلال إصلاح جهازكم ضمن طلب الصيانة {{case_ref}}. الاستخدام المقترح هو {{use}}، ونقترح ترتيب إعادته عند تحقق الشرط التالي: {{return_trigger}}.\n\nقبل ترتيب التسليم، نرجو تأكيد موافقتكم على هذه الشروط وتسمية الشخص الذي سيتسلّم الجهاز ويتولّى حفظه وتنسيق إعادته. إذا رغبتم في تعديل أي شرط، يرجى تحديده في ردّكم.",
+    "fields": [
+      {
+        "key": "case_ref",
+        "label": "Repair case reference",
+        "example": "SR-EX16"
+      },
+      {
+        "key": "serial",
+        "label": "Proposed loaner serial number",
+        "example": "LN-EX016"
+      },
+      {
+        "key": "use",
+        "label": "Proposed use and location",
+        "example": "espresso service at the East Arcade counter",
+        "exampleAr": "تقديم الإسبريسو في كاونتر الرواق الشرقي"
+      },
+      {
+        "key": "return_trigger",
+        "label": "Proposed event that triggers return",
+        "example": "Your site lead confirms the repaired machine is back in service",
+        "exampleAr": "تأكيد مسؤول الموقع عودة جهازكم إلى الخدمة بعد إصلاحه"
+      }
+    ],
+    "keywords": [
+      "service loaner",
+      "temporary replacement",
+      "loaner custody",
+      "جهاز بديل مؤقت",
+      "إعارة جهاز",
+      "عهدة"
+    ]
+  },
+  {
+    "id": "br-next-commissioning-witness",
+    "pack": "Brodan refrigeration",
+    "topic": "Site commissioning",
+    "title": "Nominate the site witness and commissioning signatory",
+    "model": "Request and action",
+    "subject": "Who will witness commissioning of {{unit}} at {{site}}?",
+    "body": "Following delivery of {{unit}} to {{site}}, we propose {{window}} for the on-site commissioning checks. The results will be recorded on {{record}}.\n\nPlease confirm who can attend on your behalf at that time and who is authorized to sign the record. If the proposed time does not work for your witness, please suggest another.",
+    "subjectAr": "من سيحضر اختبارات تشغيل {{unit}} في {{site}}؟",
+    "bodyAr": "بعد تسليم {{unit}} إلى {{site}}، نقترح إجراء اختبارات التشغيل في الموقع في الموعد التالي: {{window}}. وسندوّن النتائج في المحضر {{record}}.\n\nنرجو تحديد ممثلكم الذي يمكنه حضور الاختبارات في الموعد المقترح، واسم المفوّض بالتوقيع على المحضر. إذا تعذّر على ممثلكم الحضور، يرجى اقتراح موعد آخر.",
+    "fields": [
+      {
+        "key": "unit",
+        "label": "Delivered unit or asset reference",
+        "example": "display case DC-EX17",
+        "exampleAr": "واجهة العرض DC-EX17"
+      },
+      {
+        "key": "site",
+        "label": "Site and installation area",
+        "example": "Willow Arcade, counter B",
+        "exampleAr": "رواق الصفصاف، الكاونتر B"
+      },
+      {
+        "key": "window",
+        "label": "Proposed date, time and time zone",
+        "example": "12 January 2027, 09:00–10:00 UTC+3",
+        "exampleAr": "12 يناير 2027، من 09:00 إلى 10:00 بتوقيت UTC+3"
+      },
+      {
+        "key": "record",
+        "label": "Site commissioning record reference",
+        "example": "COM-EX17"
+      }
+    ],
+    "keywords": [
+      "commissioning witness",
+      "site test",
+      "authorized signatory",
+      "اختبارات التشغيل",
+      "حضور الاختبارات",
+      "المفوض بالتوقيع"
+    ]
+  },
+  {
+    "id": "pl-next-forwarder-cutoff",
+    "pack": "Procurement and logistics",
+    "topic": "Freight rebooking",
+    "title": "Select a new sailing after a missed cut-off",
+    "model": "Options and decision",
+    "subject": "Rebooking decision for shipment {{shipment}}",
+    "body": "Shipment {{shipment}} missed the cut-off for {{original}}. The carrier has offered two alternatives.\n\nA. {{option_a}}\nB. {{option_b}}\n\nPlease tell us which option you authorize us to request, or instruct us to hold the shipment. We will send the booking reference once the carrier confirms it.",
+    "subjectAr": "اختيار رحلة بحرية بديلة للشحنة {{shipment}}",
+    "bodyAr": "فاتت الشحنة {{shipment}} المهلة المحددة للرحلة {{original}}. وقد عرض الناقل خيارين بديلين.\n\nA. {{option_a}}\nB. {{option_b}}\n\nيرجى تحديد الخيار الذي تفوّضوننا بطلب حجزه، أو توجيهنا بإبقاء الشحنة قيد الانتظار. وسنرسل مرجع الحجز بعد تأكيده من الناقل.",
+    "fields": [
+      {
+        "key": "shipment",
+        "label": "Shipment reference",
+        "example": "SHP-EX18"
+      },
+      {
+        "key": "original",
+        "label": "Original vessel or sailing reference",
+        "example": "Voyage EX-080",
+        "exampleAr": "EX-080"
+      },
+      {
+        "key": "option_a",
+        "label": "First carrier-offered sailing, estimated dates and cost difference",
+        "example": "Voyage EX-081, estimated departure 14 January and arrival 19 January, quoted surcharge USD 120",
+        "exampleAr": "الرحلة EX-081، المغادرة المتوقعة 14 يناير والوصول المتوقع 19 يناير، والرسوم الإضافية وفق عرض الناقل 120 دولارًا أمريكيًا"
+      },
+      {
+        "key": "option_b",
+        "label": "Second carrier-offered sailing, estimated dates and cost difference",
+        "example": "Voyage EX-082, estimated departure 17 January and arrival 22 January, no surcharge quoted",
+        "exampleAr": "الرحلة EX-082، المغادرة المتوقعة 17 يناير والوصول المتوقع 22 يناير، ولم يذكر الناقل رسومًا إضافية في عرضه"
+      }
+    ],
+    "keywords": [
+      "missed cut-off",
+      "freight rebooking",
+      "alternative sailing",
+      "فوات موعد الشحن",
+      "إعادة الحجز",
+      "رحلة بحرية بديلة"
+    ]
+  },
+  {
+    "id": "fi-next-retention",
+    "pack": "Finance and billing",
+    "topic": "Retention release",
+    "title": "Request release of retention for a certified milestone",
+    "model": "Request and action",
+    "subject": "Retention release for {{contract}}",
+    "body": "The signed certificate {{certificate}} records completion of {{milestone}} under {{contract}}. Release authorization {{authorization}} covers {{amount}} of the retention.\n\nPlease arrange release of that amount and confirm the expected payment date. If a further document is needed to process the release, please identify it.",
+    "subjectAr": "طلب صرف مبلغ محتجز بموجب {{contract}}",
+    "bodyAr": "تؤكّد الشهادة الموقّعة {{certificate}} إنجاز {{milestone}} بموجب {{contract}}. ويشمل إذن الصرف {{authorization}} مبلغ {{amount}} من المستحقات المحتجزة.\n\nنرجو اتخاذ إجراءات صرف هذا المبلغ وتأكيد تاريخ السداد المتوقع. وإذا احتجتم إلى مستند إضافي لإتمام الصرف، يرجى تحديده.",
+    "fields": [
+      {
+        "key": "contract",
+        "label": "Contract or purchase order reference",
+        "example": "CT-EX19"
+      },
+      {
+        "key": "certificate",
+        "label": "Signed milestone certificate reference",
+        "example": "CERT-EX19-A"
+      },
+      {
+        "key": "milestone",
+        "label": "Milestone named in the signed certificate",
+        "example": "final handover of the west counter",
+        "exampleAr": "التسليم النهائي للكاونتر الغربي"
+      },
+      {
+        "key": "authorization",
+        "label": "Verified retention release authorization reference",
+        "example": "REL-EX19-02"
+      },
+      {
+        "key": "amount",
+        "label": "Retention amount authorized for release and currency",
+        "example": "SAR 7,250",
+        "exampleAr": "7,250 ريالًا سعوديًا"
+      }
+    ],
+    "keywords": [
+      "retention payment",
+      "retention release",
+      "signed milestone",
+      "المستحقات المحتجزة",
+      "صرف المحتجز",
+      "شهادة الإنجاز"
+    ]
+  },
+  {
+    "id": "sw-next-change-freeze",
+    "pack": "Software and professional services",
+    "topic": "Release freeze exceptions",
+    "title": "Decide whether to grant a release-freeze exception",
+    "model": "Options and decision",
+    "subject": "Release-freeze decision for {{change}}",
+    "body": "The proposed window for {{change}} is {{window}}, during the release freeze. If we wait until the freeze ends, the expected effect is {{delay_impact}}. If we proceed in that window, the main risk is {{risk}}. The proposed rollback plan is recorded in {{rollback}}.\n\nCould {{approver}}, the authorized business owner, record the decision on the change request? Please specify whether to defer the change or grant an exception for this window. Release remains on hold pending that decision.",
+    "subjectAr": "قرار بشأن استثناء {{change}} من تجميد الإصدارات",
+    "bodyAr": "يقع الموعد المقترح لتنفيذ {{change}}، وهو {{window}}، ضمن فترة تجميد الإصدارات. الأثر المتوقع للتأجيل إلى ما بعد هذه الفترة هو {{delay_impact}}. أما الخطر الرئيسي عند التنفيذ في الموعد المقترح فهو {{risk}}. وخطة الرجوع المقترحة موثّقة في {{rollback}}.\n\nنرجو أن يسجّل {{approver}}، بصفته المخوّل بالقرار من جهة الأعمال، أحد الخيارين في طلب التغيير: التأجيل أو اعتماد استثناء للموعد المحدد. وسيبقى الإصدار معلّقًا إلى حين صدور القرار.",
+    "fields": [
+      {
+        "key": "change",
+        "label": "Change reference and scope",
+        "example": "CHG-EX20 (daily report correction)",
+        "exampleAr": "طلب التغيير CHG-EX20 لتصحيح التقرير اليومي"
+      },
+      {
+        "key": "window",
+        "label": "Proposed exception window including time zone",
+        "example": "18 January 2027, 21:00–21:30 UTC",
+        "exampleAr": "18 يناير 2027، من 21:00 إلى 21:30 بتوقيت UTC"
+      },
+      {
+        "key": "delay_impact",
+        "label": "Expected impact of deferring until after the freeze",
+        "example": "three more days of manual reconciliation for the reporting team",
+        "exampleAr": "حاجة فريق التقارير إلى مطابقة الإجمالي يدويًا لثلاثة أيام إضافية"
+      },
+      {
+        "key": "risk",
+        "label": "Known business risk of proceeding during the freeze",
+        "example": "a temporary interruption to daily report generation",
+        "exampleAr": "توقّف مؤقت في إعداد التقرير اليومي"
+      },
+      {
+        "key": "rollback",
+        "label": "Rollback plan reference",
+        "example": "RB-EX20 revision B",
+        "exampleAr": "RB-EX20، المراجعة B"
+      },
+      {
+        "key": "approver",
+        "label": "Authorized business owner by name or role",
+        "example": "the Reporting Operations Director",
+        "exampleAr": "مدير عمليات التقارير"
+      }
+    ],
+    "keywords": [
+      "release freeze",
+      "change exception",
+      "defer deployment",
+      "تجميد الإصدارات",
+      "استثناء من التجميد",
+      "تأجيل النشر"
+    ]
+  },
+  {
+    "id": "pe-next-transition-cover",
+    "pack": "People and administration",
+    "topic": "Transition planning",
+    "title": "Prioritize work during a phased handover",
+    "subject": "Handover priorities for {{window}}",
+    "body": "I have {{capacity}} available for handover during {{window}}. These items still need cover: {{items}}. My proposed order is {{sequence}}.\n\nWhich items should we transfer first, and who will own each one? Please flag anything you want deferred so I can give the incoming owners a realistic handover schedule.",
+    "subjectAr": "أولويات تسليم المهام خلال {{window}}",
+    "bodyAr": "الوقت المتاح لي لتسليم المهام خلال {{window}} هو {{capacity}}. ما زالت هذه البنود بحاجة إلى من يتولاها: {{items}}. وأقترح الترتيب التالي: {{sequence}}.\n\nبأي البنود نبدأ، ومن سيتولى كل بند؟ يرجى تحديد ما تفضّلون تأجيله حتى أتمكن من إعداد جدول تسليم يناسب الوقت المتاح.",
+    "fields": [
+      {
+        "key": "window",
+        "label": "Handover period",
+        "example": "4–15 May",
+        "exampleAr": "الفترة من 4 إلى 15 مايو"
+      },
+      {
+        "key": "capacity",
+        "label": "Time available",
+        "example": "three half-days",
+        "exampleAr": "ثلاث فترات، كل منها نصف يوم"
+      },
+      {
+        "key": "items",
+        "label": "Open accounts or deliverables requiring coverage",
+        "example": "the Harbour account renewal and the West branch tender",
+        "exampleAr": "تجديد عقد حساب المرفأ ومناقصة فرع الغرب"
+      },
+      {
+        "key": "sequence",
+        "label": "Proposed sequence and reason",
+        "example": "the tender first because it closes on 7 May, then the renewal",
+        "exampleAr": "المناقصة أولاً لأن موعد الإقفال 7 مايو، ثم التجديد"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "handover priority",
+      "transition cover",
+      "account successors",
+      "أولوية التسليم",
+      "تسليم المهام",
+      "توزيع المسؤوليات"
+    ]
+  },
+  {
+    "id": "ss-next-tooling-ownership",
+    "pack": "Stainless fabrication",
+    "topic": "Bespoke tooling",
+    "title": "Agree who owns and stores a custom fabrication jig",
+    "subject": "Ownership and storage of {{tool}} for {{job}}",
+    "body": "Before we incur tooling costs for {{job}}, we need a written arrangement for {{tool}}. The proposal under discussion is {{proposal}}.\n\nPlease confirm or amend the arrangement, specifying who will own the tool, who will store it and for how long, and who can authorize its use on a repeat order.",
+    "subjectAr": "ترتيبات الملكية والتخزين لمشروع {{job}} | {{tool}}",
+    "bodyAr": "قبل تحمّل تكلفة تصنيع {{tool}} لمشروع {{job}}، نحتاج إلى اتفاق مكتوب. والمقترح المطروح للنقاش هو {{proposal}}.\n\nيرجى تأكيد المقترح أو تعديله، مع تحديد ملكية أداة التصنيع والجهة المسؤولة عن تخزينها ومدة التخزين ومن يحق له اعتماد استخدامها عند تكرار الطلب.",
+    "fields": [
+      {
+        "key": "tool",
+        "label": "Tool or jig description and reference",
+        "example": "forming jig J-07",
+        "exampleAr": "قالب التشكيل J-07"
+      },
+      {
+        "key": "job",
+        "label": "Job reference",
+        "example": "FAB-307"
+      },
+      {
+        "key": "proposal",
+        "label": "Proposed tooling arrangement, with any open points",
+        "example": "customer ownership and 12 months of storage at the workshop, with repeat-use approval still open",
+        "exampleAr": "أن يملك العميل القالب وأن يُحفظ في الورشة لمدة 12 شهراً، على أن تُحدَّد لاحقاً الجهة المخوّلة بالموافقة على إعادة استخدامه"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "jig ownership",
+      "custom tooling",
+      "repeat order tooling",
+      "ملكية القالب",
+      "حفظ القوالب",
+      "إعادة استخدام القالب"
+    ]
+  },
+  {
+    "id": "ss-next-quantity-break",
+    "pack": "Stainless fabrication",
+    "topic": "Production lot size",
+    "title": "Choose one fabrication run or staggered lots",
+    "subject": "Fabrication lot size for {{item}} under {{quote}}",
+    "body": "Under quotation {{quote}}, the options for {{item}} are:\n• One production run: {{single}}.\n• Separate production runs: {{staggered}}.\n\nThe release condition is {{condition}}. Which option should we use for the order? Your selection will give planning the lot quantities to work with.",
+    "subjectAr": "اختيار حجم دفعة تصنيع {{item}} وفقاً للعرض {{quote}}",
+    "bodyAr": "يتضمن العرض {{quote}} خيارين لتصنيع {{item}}:\n• دفعة واحدة: {{single}}.\n• دفعات منفصلة: {{staggered}}.\n\nشرط بدء التصنيع هو {{condition}}. أيّ الخيارين تفضّلون للطلب حتى يتمكن فريق التخطيط من تحديد كمية كل دفعة؟",
+    "fields": [
+      {
+        "key": "item",
+        "label": "Fabricated item",
+        "example": "wall shelves WS-8",
+        "exampleAr": "الرفوف الجدارية WS-8"
+      },
+      {
+        "key": "quote",
+        "label": "Approved quotation reference and revision",
+        "example": "Q-218 R2"
+      },
+      {
+        "key": "single",
+        "label": "Approved one-run quantity and unit price",
+        "example": "30 units at SAR 205 each",
+        "exampleAr": "30 وحدة بسعر 205 ريالات سعودية للوحدة"
+      },
+      {
+        "key": "staggered",
+        "label": "Approved split lots and unit price",
+        "example": "three lots of 10 units at SAR 230 each",
+        "exampleAr": "ثلاث دفعات من 10 وحدات بسعر 230 ريالاً سعودياً للوحدة"
+      },
+      {
+        "key": "condition",
+        "label": "Confirmed release condition",
+        "example": "a written release for each lot",
+        "exampleAr": "إذن خطي لكل دفعة"
+      }
+    ],
+    "model": "Options and decision",
+    "keywords": [
+      "quantity break",
+      "split batches",
+      "lot size",
+      "شرائح الكميات",
+      "حجم الدفعة",
+      "دفعات تصنيع"
+    ]
+  },
+  {
+    "id": "sa-next-no-bid",
+    "pack": "Sales and accounts",
+    "topic": "Tender participation",
+    "title": "Decline a tender before the submission deadline",
+    "subject": "Decision to decline tender {{tender}}",
+    "body": "Thank you for inviting us to tender for {{scope}} under {{tender}}. We decline to bid because {{limitation}} is outside our scope. We wanted you to have our decision ahead of the submission deadline on {{close}}.\n\nPlease record our decision so your team can proceed with the tender without waiting for a quotation from us.",
+    "subjectAr": "اعتذار عن المشاركة في المناقصة {{tender}}",
+    "bodyAr": "نشكركم على دعوتنا للمشاركة في المناقصة {{tender}} بشأن {{scope}}. نعتذر عن المشاركة لأن هذا النطاق يتطلب {{limitation}}، وهو خارج نطاق أعمالنا. ونود إبلاغكم بقرارنا قبل إقفال المناقصة في {{close}}.\n\nيرجى تسجيل اعتذارنا حتى يتمكن فريقكم من استكمال إجراءات المناقصة دون انتظار عرض سعر منا.",
+    "fields": [
+      {
+        "key": "tender",
+        "label": "Tender reference",
+        "example": "ITT-074"
+      },
+      {
+        "key": "scope",
+        "label": "Invited scope",
+        "example": "supply and installation of canopy panels",
+        "exampleAr": "توريد ألواح المظلة وتركيبها"
+      },
+      {
+        "key": "close",
+        "label": "Submission deadline as issued",
+        "example": "12 May at 14:00, local tender time",
+        "exampleAr": "12 مايو الساعة 14:00 بالتوقيت المعتمد للمناقصة"
+      },
+      {
+        "key": "limitation",
+        "label": "Specific mandatory requirement outside the bidder’s scope",
+        "example": "work at height by a certified installation crew",
+        "exampleAr": "العمل على ارتفاع بواسطة فريق تركيب معتمَد"
+      }
+    ],
+    "model": "Status update",
+    "keywords": [
+      "decline tender",
+      "no bid",
+      "tender withdrawal before submission",
+      "اعتذار عن مناقصة",
+      "عدم تقديم عرض"
+    ]
+  },
+  {
+    "id": "op-next-recall-contact",
+    "pack": "Service and operations",
+    "topic": "Service bulletin",
+    "title": "Match a supplier bulletin to installed units",
+    "subject": "Check installed units against bulletin {{bulletin}}",
+    "body": "Please check your installation register against supplier bulletin {{bulletin}}. The supplier defines the scope as {{scope}}. The instruction relevant to this request is {{instruction}}.\n\nPlease return a list of matching serial numbers with the site and responsible contact for each. Mark unreadable or unverified serials separately. If your records show no matches, please confirm that result.",
+    "subjectAr": "مطابقة الأجهزة المركّبة مع نشرة المورّد {{bulletin}}",
+    "bodyAr": "يرجى مراجعة سجل الأجهزة المركّبة لديكم على ضوء نشرة المورّد {{bulletin}}. حدّد المورّد نطاق النشرة كما يلي: {{scope}}. والتعليمات الواردة فيها بشأن هذا الطلب هي: {{instruction}}.\n\nنرجو إرسال قائمة بالأرقام التسلسلية المطابقة، مع تحديد الموقع وجهة الاتصال المسؤولة عن كل جهاز. يرجى إدراج الأرقام غير المقروءة أو غير المؤكدة في قائمة منفصلة. وإذا لم تظهر أي مطابقة في سجلاتكم، فيكفي إبلاغنا بذلك.",
+    "fields": [
+      {
+        "key": "bulletin",
+        "label": "Issued supplier bulletin and revision",
+        "example": "SB-EX-09 R1"
+      },
+      {
+        "key": "scope",
+        "label": "Verified model and serial range or criteria in the bulletin",
+        "example": "Model HX-4, serials F100 to F119 inclusive",
+        "exampleAr": "الطراز HX-4، من الرقم التسلسلي F100 إلى F119 شاملًا"
+      },
+      {
+        "key": "instruction",
+        "label": "Verified instruction relevant to the records request",
+        "example": "identify the installed units and send their site references to the service desk",
+        "exampleAr": "حصر الأجهزة المركّبة وإرسال مراجع مواقعها إلى مكتب الصيانة"
+      }
+    ],
+    "model": "Request and action",
+    "keywords": [
+      "service bulletin",
+      "installed base",
+      "serial range",
+      "نشرة صيانة",
+      "الأجهزة المركّبة",
+      "نطاق الأرقام التسلسلية"
     ]
   }
 ]
