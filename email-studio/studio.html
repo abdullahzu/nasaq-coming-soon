@@ -356,17 +356,35 @@ function generalizeFacts(text,data,structure){
   });
  }).join('\n\n');
 }
+function removeGeneratedFrame(text,frame,originalMessage){
+ if(!frame)return text;
+ // Match complete lines, including every line of a signature or terms block.
+ // A repeated block or one already in the writer's facts is ambiguous.
+ const needle='\n'+frame+'\n',padded='\n'+text+'\n';
+ const start=padded.indexOf(needle);
+ if(start<0||padded.indexOf(needle,start+1)>=0||('\n'+originalMessage+'\n').includes(needle))return text;
+ const before=text.slice(0,start).replace(/\n$/,'');
+ const after=text.slice(start+frame.length).replace(/^\n/,'');
+ const separator=before.endsWith('\n')&&after.startsWith('\n')?'':'\n';
+ return [before,after].filter(Boolean).join(separator).trim();
+}
 function templateFromOwn(){
  const currentIsAr=body.lang==='ar',data=freeData();if(!data.topic)return;
  const en=ownParts(false,true),ar=ownParts(true,true);
  if(manual){
   const pair=currentIsAr?ar:en;const lines=framing(currentIsAr);
   let rawBody=body.value.trim(),rawSubject=subject.value.trim();
-  if(lines.opening&&rawBody.startsWith(lines.opening+'\n\n'))rawBody=rawBody.slice(lines.opening.length+2);
-  if(lines.signoff&&rawBody.endsWith('\n\n'+lines.signoff))rawBody=rawBody.slice(0,-(lines.signoff.length+2));
-  if(terms.value.trim()&&rawBody.endsWith('\n\n'+terms.value.trim()))rawBody=rawBody.slice(0,-(terms.value.trim().length+2));
+  const originalMessage=ownParts(currentIsAr).body;
+  const businessTerms=activeProfile?terms.value.trim():'';
+  const generated=[lines.opening,originalMessage,businessTerms,lines.signoff].filter(Boolean).join('\n\n');
+  if(rawBody!==generated){
+   for(const frame of [lines.signoff,businessTerms,lines.opening]){
+    rawBody=removeGeneratedFrame(rawBody,frame,originalMessage);
+   }
+   pair.body=generalizeFacts(rawBody,data,pair.body);
+  }
   if(lines.ref&&rawSubject.endsWith(' | '+lines.ref))rawSubject=rawSubject.slice(0,-(lines.ref.length+3));
-  pair.subject=generalizeFacts(rawSubject,data,pair.subject);pair.body=generalizeFacts(rawBody,data,pair.body);
+  pair.subject=generalizeFacts(rawSubject,data,pair.subject);
  }
  openEditor({id:'free-draft',title:freeModels[byId('free-model').value].title+' email',pack:byId('free-pack').value||'My business',topic:freeModels[byId('free-model').value].title,model:savedModelName(byId('free-model').value),subject:en.subject,body:en.body,subjectAr:ar.subject,bodyAr:ar.body},true);
  if([en.subject,en.body,ar.subject,ar.body].some(value=>value.includes(unresolvedField))){

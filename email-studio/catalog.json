@@ -6825,5 +6825,394 @@
       "تعديل برنامج الفعالية",
       "event programme change"
     ]
+  },
+  {
+    "id": "fi-b05-overpayment-remedy",
+    "pack": "Finance and billing",
+    "topic": "Duplicate payment recovery",
+    "title": "Request a refund or agree a credit for a reconciled duplicate payment",
+    "model": "Options and decision",
+    "subject": "Refund or credit for the overpayment on invoice {{invoice}}?",
+    "body": "We reconciled the two payments we made to you, {{first_payment}} and {{second_payment}}, against your invoice {{invoice}}. We paid {{excess}} more than the invoice total.\n\nWill you refund the excess to us, or do you propose applying it to another invoice? If you propose a credit, please include the invoice reference in your reply so we can agree on the allocation in writing before you apply it.",
+    "subjectAr": "ردّ المبلغ الزائد المدفوع عن الفاتورة {{invoice}} أو تخصيصه لفاتورة أخرى",
+    "bodyAr": "طابقنا الدفعتين اللتين سدّدناهما لكم بالمرجعين {{first_payment}} و{{second_payment}} مع فاتورتكم {{invoice}}. ودفعنا بذلك {{excess}} زيادةً على قيمة الفاتورة.\n\nهل ستردّون إلينا المبلغ الزائد، أم تقترحون احتسابه ضمن سداد فاتورة أخرى؟ إذا اقترحتم الخيار الثاني، فيرجى ذكر مرجع الفاتورة في ردّكم لنتّفق خطيًا على تخصيص المبلغ لها قبل قيده عليها.",
+    "fields": [
+      {
+        "key": "invoice",
+        "label": "Supplier invoice matched to both payments",
+        "example": "INV-Q43",
+        "exampleAr": "INV-Q43"
+      },
+      {
+        "key": "first_payment",
+        "label": "First reconciled payment reference",
+        "example": "PAY-Q11",
+        "exampleAr": "PAY-Q11"
+      },
+      {
+        "key": "second_payment",
+        "label": "Other reconciled payment reference (distinct from the first)",
+        "example": "PAY-Q29",
+        "exampleAr": "PAY-Q29"
+      },
+      {
+        "key": "excess",
+        "label": "Reconciled excess amount and currency",
+        "example": "EUR 185.50",
+        "exampleAr": "185.50 يورو"
+      }
+    ],
+    "keywords": [
+      "duplicate payment refund",
+      "apply overpayment credit",
+      "paid twice",
+      "excess payment",
+      "refund or credit",
+      "written credit allocation",
+      "استرداد دفعة مكررة",
+      "تسوية سداد مكرر",
+      "رد المبلغ الزائد",
+      "تخصيص الرصيد لفاتورة",
+      "سداد الفاتورة مرتين"
+    ]
+  },
+  {
+    "id": "op-b05-workshop-receipt",
+    "pack": "Service and operations",
+    "topic": "Workshop receipt of a repair return",
+    "title": "Confirm what the workshop received for repair",
+    "model": "Handover and acknowledgment",
+    "subject": "Please check what reached our workshop for case {{case_ref}}",
+    "body": "On {{received_date}}, our workshop recorded the following items for service case {{case_ref}}.\n\nEquipment received\n{{equipment}}\n\nAccessories received\n{{contents}}\n\nComparison with your return note\n{{comparison}}\n\nWe have yet to assess the equipment. Repairs have not been authorized, and warranty coverage has not been determined.\n\nPlease compare this record with what you sent. Reply to confirm it or tell us which entry to correct.",
+    "subjectAr": "مراجعة ما استلمته الورشة لطلب الصيانة {{case_ref}}",
+    "bodyAr": "في {{received_date}}، سجّلنا في الورشة ما استلمناه لطلب الصيانة {{case_ref}}.\n\nالأجهزة المستلمة\n{{equipment}}\n\nالملحقات المستلمة\n{{contents}}\n\nالمطابقة مع بيان الإرجاع المرسل منكم\n{{comparison}}\n\nلم نُجرِ الفحص الفني بعد. ولم تصدر موافقة على الإصلاح، ولم يتحدّد ما إذا كان الضمان يشمل هذه الحالة.\n\nيرجى مقارنة هذا السجل بما أرسلتموه، ثم تأكيد مطابقته أو تحديد البند الذي يحتاج إلى تصحيح.",
+    "fields": [
+      {
+        "key": "case_ref",
+        "label": "Service case reference",
+        "example": "WS-427",
+        "exampleAr": "WS-427"
+      },
+      {
+        "key": "received_date",
+        "label": "Date the workshop received the return",
+        "example": "6 December 2026",
+        "exampleAr": "6 ديسمبر 2026"
+      },
+      {
+        "key": "equipment",
+        "label": "Equipment received, with count and model or serial",
+        "example": "1 grinder, model G-4, serial GR-044",
+        "exampleAr": "مطحنة واحدة (1)، الطراز G-4، الرقم التسلسلي GR-044"
+      },
+      {
+        "key": "contents",
+        "label": "Accessories actually received and their quantities, or explicitly state none",
+        "example": "1 bean hopper and 1 lid",
+        "exampleAr": "وعاء حبوب (1) وغطاء (1)"
+      },
+      {
+        "key": "comparison",
+        "label": "Comparison with the return note, including any difference or a confirmed match",
+        "example": "The return note lists 2 lids. We received 1 lid.",
+        "exampleAr": "عدد الأغطية في بيان الإرجاع 2، والعدد المستلم 1."
+      }
+    ],
+    "keywords": [
+      "workshop receipt",
+      "repair return contents",
+      "repair intake reconciliation",
+      "missing accessory at workshop",
+      "confirm received serial number",
+      "repair return received",
+      "استلام مرتجع الصيانة",
+      "مطابقة محتويات المرتجع",
+      "تأكيد استلام جهاز للصيانة",
+      "ملحقات الجهاز المستلمة",
+      "مطابقة الرقم التسلسلي عند الاستلام"
+    ]
+  },
+  {
+    "id": "ar-b05-negotiation-authority",
+    "pack": "AREMDE distribution",
+    "topic": "Dealer negotiation authority",
+    "title": "Confirm a representative’s mandate before dealer negotiations",
+    "model": "Request and action",
+    "subject": "Proposed negotiating limits for talks with {{counterparty}}",
+    "body": "Before dealer talks begin with {{counterparty}}, we would like to confirm the role proposed for {{representative}} on behalf of {{principal}}.\n\nTopics proposed for discussion\n{{discussions}}\n\nMatters to refer for separate approval\n{{reserved}}\n\nProposed contact for approving exceptions\n{{approver}}\n\nProposed signatory for the final agreement\n{{signatory}}\n\nThe proposed role covers discussion only. Making an offer, accepting terms or signing an agreement would require separate authority.\n\nPlease reply in writing before talks begin to confirm or correct these limits, including who may approve exceptions and who may sign.",
+    "subjectAr": "حدود التفاوض المقترحة للمحادثات مع {{counterparty}}",
+    "bodyAr": "قبل بدء محادثات التوزيع مع {{counterparty}}، نودّ تأكيد نطاق التفاوض المقترح باسم {{principal}}.\n\nالممثل المقترح\n{{representative}}\n\nالموضوعات المقترحة للنقاش\n{{discussions}}\n\nالمسائل التي تستلزم موافقة منفصلة\n{{reserved}}\n\nالجهة المقترحة لاعتماد الاستثناءات\n{{approver}}\n\nالموقّع المقترح على الاتفاق النهائي\n{{signatory}}\n\nيقتصر الدور المقترح على المناقشة. أما تقديم عرض أو قبول شروط أو توقيع اتفاق فيتطلب تفويضًا منفصلًا.\n\nيرجى تأكيد هذه الحدود أو تعديلها كتابةً قبل بدء المحادثات، مع تحديد من يملك صلاحية اعتماد الاستثناءات ومن يملك صلاحية التوقيع.",
+    "fields": [
+      {
+        "key": "principal",
+        "label": "Principal whose terms are under discussion",
+        "example": "Fernmill Equipment",
+        "exampleAr": "شركة فيرنميل للمعدات"
+      },
+      {
+        "key": "representative",
+        "label": "Proposed representative",
+        "example": "Mira Nouri",
+        "exampleAr": "ميرا نوري"
+      },
+      {
+        "key": "counterparty",
+        "label": "Counterparty in the proposed dealer talks",
+        "example": "Shoreline Coffee Supply",
+        "exampleAr": "شركة شورلاين لتجهيز المقاهي"
+      },
+      {
+        "key": "discussions",
+        "label": "Topics and limits proposed for discussion only",
+        "example": "Demo arrangements for up to 2 E-14 machines",
+        "exampleAr": "ترتيبات عرض ما يصل إلى جهازين من طراز E-14"
+      },
+      {
+        "key": "reserved",
+        "label": "Terms or changes to refer for separate approval",
+        "example": "Any discount, exclusivity or delivery commitment",
+        "exampleAr": "أي خصم أو حصرية أو التزام بموعد تسليم"
+      },
+      {
+        "key": "approver",
+        "label": "Proposed exception approver, or ask the principal to name one",
+        "example": "Commercial director, subject to your confirmation",
+        "exampleAr": "المدير التجاري، رهن تأكيدكم"
+      },
+      {
+        "key": "signatory",
+        "label": "Proposed signatory, or ask the principal to name one",
+        "example": "Please name the authorized signatory.",
+        "exampleAr": "يرجى تحديد صاحب صلاحية التوقيع."
+      }
+    ],
+    "keywords": [
+      "negotiating authority",
+      "representative mandate",
+      "negotiation limits",
+      "dealer negotiation authority",
+      "signing authority",
+      "exception approval route",
+      "authority to discuss dealer terms",
+      "تفويض بالتفاوض",
+      "صلاحيات الممثل",
+      "حدود التفاوض",
+      "صلاحية التوقيع",
+      "اعتماد استثناءات التوزيع",
+      "نطاق تفاوض الموزع"
+    ]
+  },
+  {
+    "id": "sw-b05-hosting-handover",
+    "pack": "Software and professional services",
+    "topic": "Hosting service handover",
+    "title": "Confirm who will take over each hosting service and when",
+    "model": "Handover and acknowledgment",
+    "subject": "Hosting handover for {{project}}: owners and transfer windows",
+    "body": "Please check the handover plan for {{project}} against the services your team handles.\n\nService: {{service}}\nCurrent owner: {{outgoing}}\nReceiving owner and status: {{incoming}}\nTransfer window and status: {{window}}\nStill to confirm: {{confirmation}}\n\nOther services\n{{other_services}}\n\nPlease reply only on open points for your services, or correct an entry if needed. Current owners, confirm any outstanding handover details. Receiving teams, where the owner or time is still open, confirm who will take over and when. For any outstanding decision or prerequisite, name who will follow up, give their next step and say whether the transfer depends on it.",
+    "subjectAr": "تسليم خدمات الاستضافة لمشروع {{project}}: المسؤوليات ومواعيد التسليم",
+    "bodyAr": "يرجى من كل فريق مراجعة البنود التي تخصّه في خطة تسليم خدمات الاستضافة لمشروع {{project}}.\n\nالخدمة: {{service}}\nالمسؤول الحالي: {{outgoing}}\nالجهة المستلِمة وحالة تأكيدها: {{incoming}}\nفترة التسليم وحالة تأكيدها: {{window}}\nما يحتاج إلى تأكيد: {{confirmation}}\n\nخدمات أخرى\n{{other_services}}\n\nيرجى الردّ على النقاط المعلّقة الخاصة بخدماتكم فقط، أو تصحيح أي بند عند الحاجة. نرجو من المسؤولين الحاليين تأكيد تفاصيل التسليم التي ما زالت مفتوحة. وإذا لم تُحسم الجهة المستلِمة أو الموعد، فنرجو من فريق الاستلام تحديد من سيتولى الخدمة ومتى. ولكل قرار معلّق أو متطلّب لم يُستوفَ، يرجى تحديد من سيتابعه وخطوته التالية، وبيان ما إذا كان التسليم متوقفًا عليه.",
+    "fields": [
+      {
+        "key": "project",
+        "label": "Site or project",
+        "example": "Cedar Training Portal",
+        "exampleAr": "بوابة الأرز للتدريب"
+      },
+      {
+        "key": "service",
+        "label": "Service being handed over",
+        "example": "Website hosting",
+        "exampleAr": "استضافة الموقع"
+      },
+      {
+        "key": "outgoing",
+        "label": "Current owner of this service",
+        "example": "Fern Hosting",
+        "exampleAr": "شركة فيرن للاستضافة"
+      },
+      {
+        "key": "incoming",
+        "label": "Receiving owner and whether confirmed, or who must name one",
+        "example": "Proposed: Cedar Web Operations",
+        "exampleAr": "الفريق المقترح: عمليات الويب لدى الأرز"
+      },
+      {
+        "key": "window",
+        "label": "Transfer date, start and end, time zone and status, or say the time is open",
+        "example": "Proposed: 15 December 2026, 09:00–10:00 UTC+03:00",
+        "exampleAr": "مقترح: ١٥ ديسمبر ٢٠٢٦، من ٠٩:٠٠ إلى ١٠:٠٠ بتوقيت UTC+03:00"
+      },
+      {
+        "key": "confirmation",
+        "label": "What still needs confirmation for this service and who must respond",
+        "example": "Fern to confirm final backup availability. Cedar Web Operations to accept the proposed window.",
+        "exampleAr": "يرجى من فيرن تأكيد توفر النسخة الاحتياطية الأخيرة، ومن فريق عمليات الويب لدى الأرز تأكيد ملاءمة الموعد المقترح."
+      },
+      {
+        "key": "other_services",
+        "label": "Additional services: for each give its name, both owners, window with zone, and open confirmations. If none, state that.",
+        "example": "Email hosting: Fern Hosting currently operates it. Cedar IT must name its receiving owner and propose a transfer window with a time zone.",
+        "exampleAr": "استضافة البريد الإلكتروني: تتولاها حاليًا شركة فيرن للاستضافة. يرجى من فريق تقنية المعلومات لدى الأرز تسمية الجهة المستلِمة واقتراح موعد للتسليم مع تحديد المنطقة الزمنية."
+      }
+    ],
+    "keywords": [
+      "hosting handover",
+      "hosting ownership transfer",
+      "hosting service owner",
+      "service cutover owner",
+      "proposed transfer window",
+      "domain and hosting transition",
+      "تسليم الاستضافة",
+      "نقل مسؤولية التشغيل",
+      "استلام خدمات الاستضافة",
+      "موعد نقل الخدمة",
+      "تسليم خدمات الاستضافة",
+      "مسؤول تشغيل الاستضافة"
+    ]
+  },
+  {
+    "id": "sa-b05-photo-license",
+    "pack": "Sales and accounts",
+    "topic": "Project photo permission",
+    "title": "Request permission to use a project photo in dealer materials",
+    "model": "Request and action",
+    "subject": "May we use {{image}} in dealer materials?",
+    "body": "We would like to use the following project photo in our dealer materials.\n\nPhoto: {{image}}\nLicensing contact: {{rights_contact}}\nChannels and audience: {{channels}}\nTerritory: {{territory}}\nPeriod of use: {{duration}}\nPhoto credit: {{credit}}\nCrop or other edits: {{edits}}\nUsage fee: {{fee}}\n\nPlease confirm in writing which uses you permit, with any restrictions, required credit and applicable fee. If someone else handles permission for this photo, please direct us to them. We will wait for written permission covering the proposed use and agreement on any fee before using the photo for that purpose.",
+    "subjectAr": "طلب استخدام الصورة {{image}} في مواد الوكلاء التسويقية",
+    "bodyAr": "نرغب في استخدام صورة المشروع التالية في المواد التسويقية التي يستخدمها الوكلاء.\n\nالصورة: {{image}}\nجهة التواصل بشأن الإذن: {{rights_contact}}\nقنوات الاستخدام والجمهور: {{channels}}\nالنطاق الجغرافي: {{territory}}\nمدة الاستخدام: {{duration}}\nصيغة ذكر مصدر الصورة: {{credit}}\nالاقتصاص أو أي تعديل آخر: {{edits}}\nرسوم الاستخدام: {{fee}}\n\nيرجى تأكيد أوجه الاستخدام المسموح بها كتابةً، مع بيان أي قيود، والصيغة المطلوبة لذكر مصدر الصورة، والرسوم المطبّقة إن وُجدت. وإذا كان الإذن من اختصاص جهة أخرى، فنرجو إرشادنا إليها. سننتظر الإذن الخطي الذي يشمل الاستخدام المقترح والاتفاق على أي رسوم قبل استخدام الصورة لهذا الغرض.",
+    "fields": [
+      {
+        "key": "image",
+        "label": "Photo identifier and description",
+        "example": "HC-031, Harbour Café bar",
+        "exampleAr": "HC-031، بار القهوة في مقهى المرفأ"
+      },
+      {
+        "key": "rights_contact",
+        "label": "Rights holder or licensing contact, with authority status if unknown",
+        "example": "Shorelight Studio licensing desk, authority to confirm",
+        "exampleAr": "قسم التراخيص في استوديو شورلايت، بانتظار تأكيد الصلاحية"
+      },
+      {
+        "key": "channels",
+        "label": "Requested dealer materials, channels, audience and exclusions",
+        "example": "Printed dealer catalogue for trade customers only",
+        "exampleAr": "كتالوج الوكيل المطبوع لعملاء القطاع التجاري فقط"
+      },
+      {
+        "key": "territory",
+        "label": "Territory requested, or territory still to agree",
+        "example": "Jordan only",
+        "exampleAr": "الأردن فقط"
+      },
+      {
+        "key": "duration",
+        "label": "Requested use period, or dates still to agree",
+        "example": "1 April to 30 June 2027",
+        "exampleAr": "من ١ أبريل إلى ٣٠ يونيو ٢٠٢٧"
+      },
+      {
+        "key": "credit",
+        "label": "Exact credit line if supplied, or request the wording",
+        "example": "Proposed credit: Shorelight Studio",
+        "exampleAr": "الصيغة المقترحة: Shorelight Studio"
+      },
+      {
+        "key": "edits",
+        "label": "Proposed crop or edits and any stated limits",
+        "example": "Use the supplied full frame without cropping",
+        "exampleAr": "استخدام الصورة بكامل إطارها من دون اقتصاص"
+      },
+      {
+        "key": "fee",
+        "label": "Applicable fee and its status, or request a quote",
+        "example": "Please quote any fee for the requested print use",
+        "exampleAr": "يرجى تحديد أي رسوم تنطبق على الاستخدام المطبوع المطلوب"
+      }
+    ],
+    "keywords": [
+      "project photo permission",
+      "project photograph permission",
+      "dealer photo license",
+      "photo licensing fee",
+      "dealer collateral",
+      "image attribution",
+      "photo credit",
+      "إذن استخدام صورة المشروع",
+      "ترخيص صورة",
+      "رسوم استخدام الصورة",
+      "مواد الوكيل التسويقية",
+      "نسبة الصورة إلى صاحبها"
+    ]
+  },
+  {
+    "id": "pe-b05-leave-approval",
+    "pack": "People and administration",
+    "topic": "Leave approval",
+    "title": "Ask a manager to approve leave dates and review cover",
+    "model": "Request and action",
+    "subject": "Request for leave starting {{first_day}}",
+    "body": "I would like to take leave on the dates below. I’ve included the arrangements for my work so you can review the request.\n\nManager reviewing the request: {{approver}}\nFirst day of leave requested: {{first_day}}\nLast day of leave requested: {{last_day}}\nExpected return to work: {{return_date}}\n\nResponsibilities during my absence: {{responsibilities}}\nCover for each responsibility: {{cover}}\nOutstanding cover arrangements: {{open_items}}\n\nCould you approve these dates, or let me know which cover arrangements need to change before you can approve them?",
+    "subjectAr": "طلب إجازة اعتبارًا من {{first_day}}",
+    "bodyAr": "أطلب إجازة في التواريخ الموضّحة أدناه. وفيما يلي ترتيبات متابعة مهامي خلال غيابي.\n\nالجهة المخوّلة بالموافقة: {{approver}}\nأول يوم في الإجازة المطلوبة: {{first_day}}\nآخر يوم في الإجازة المطلوبة: {{last_day}}\nتاريخ العودة المتوقع إلى العمل: {{return_date}}\n\nالمهام التي تحتاج إلى متابعة خلال غيابي: {{responsibilities}}\nترتيبات تغطية كل مهمة: {{cover}}\nما تبقّى لتأكيد تغطية المهام: {{open_items}}\n\nأرجو الموافقة على الإجازة في التواريخ المطلوبة، أو تحديد ما يلزم تعديله في ترتيبات تغطية المهام قبل الموافقة عليها.",
+    "fields": [
+      {
+        "key": "approver",
+        "label": "Manager or designated person authorized to decide",
+        "example": "Field service manager",
+        "exampleAr": "مدير الخدمة الميدانية"
+      },
+      {
+        "key": "first_day",
+        "label": "First requested day of leave",
+        "example": "8 February 2027",
+        "exampleAr": "٨ فبراير ٢٠٢٧"
+      },
+      {
+        "key": "last_day",
+        "label": "Last requested day of leave, inclusive",
+        "example": "10 February 2027",
+        "exampleAr": "١٠ فبراير ٢٠٢٧"
+      },
+      {
+        "key": "return_date",
+        "label": "Expected first day back at work, or what is still to be confirmed",
+        "example": "11 February 2027",
+        "exampleAr": "١١ فبراير ٢٠٢٧"
+      },
+      {
+        "key": "responsibilities",
+        "label": "Responsibilities needing cover and any deadlines",
+        "example": "Service inbox and Wednesday dispatch list",
+        "exampleAr": "صندوق بريد الخدمة وقائمة إرساليات الأربعاء"
+      },
+      {
+        "key": "cover",
+        "label": "Cover for each responsibility, including who has agreed and who is proposed",
+        "example": "Mira agreed to monitor the inbox. Karim is proposed for the dispatch list.",
+        "exampleAr": "وافقت ميرا على متابعة البريد. وكريم مرشّح لمتابعة قائمة الإرساليات."
+      },
+      {
+        "key": "open_items",
+        "label": "Outstanding coverage decision and next step, or state that no gaps remain",
+        "example": "Karim still needs to confirm the dispatch list. I will follow up with him.",
+        "exampleAr": "ما زلنا بانتظار تأكيد كريم تولّي قائمة الإرساليات. سأتابع معه."
+      }
+    ],
+    "keywords": [
+      "leave approval",
+      "annual leave dates",
+      "approve time off",
+      "leave request cover",
+      "coverage before leave",
+      "manager leave decision",
+      "return to work date",
+      "طلب إجازة",
+      "اعتماد الإجازة",
+      "الموافقة على الإجازة",
+      "تغطية المهام أثناء الإجازة",
+      "تاريخ العودة إلى العمل"
+    ]
   }
 ]
