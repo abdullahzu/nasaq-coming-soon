@@ -68,7 +68,7 @@ window.ET_REFINE_FACTS = (() => {
   ];
   function countText(text) {
     // An editorial instruction to choose one course of action is not an inventory quantity.
-    text=text.replace(/\b(choose|select|authorize|authorise|pick) one (?:course of action|of the following (?:options|actions))\b/g,'$1 a course of action');
+    text=text.replace(/\b(choose|select|authorize|authorise|pick) one (?:course of action|of the following (?:options|actions|steps))\b/g,'$1 a course of action');
     for (const [word,amount] of countWords) {
       text=text.replace(new RegExp('(?<![\\p{L}\\p{N}])(?:و(?=[ء-ي]))?(?:'+word+')(?![\\p{L}\\p{N}])','gu'),' '+amount);
     }
@@ -80,7 +80,7 @@ window.ET_REFINE_FACTS = (() => {
     received:/\breceived\b|\breceipt of\b/,
     pending:/\bpending\b|\bremain(?:ing|s|ed)?\b|\boutstanding\b|\bawaiting\b|\bleft\b|متبقي|بانتظار|في انتظار|تبق|بقي|معلق/,
     ready:/\bready\b|\bavailable for (?:pickup|collection)\b|جاهز|الجاهز/,
-    stock:/\b(?:replacement stock|in (?:stock|inventory)|on hand|available as replacements?)\b|المخزون المتاح|متوفر(?:ة)? كبديل|تتوفر|لدينا\s+\d+\s+(?:وحدات|قطع|بطانات)/,
+    stock:/\b(?:replacement stock|in (?:stock|inventory)|on hand|available as replacements?)\b|المخزون المتاح|(?:يتوفر|يتوافر) في المخزون|متوفر(?:ة)? كبديل|تتوفر|لدينا\s+\d+\s+(?:وحدات|قطع|بطانات)/,
     delivered:/\bdelivered\b|تم تسليم|سلمنا/,shipped:/\bshipped\b|\bdispatched\b|تم شحن|شحنا/,
     approved:/\bapproved\b|\bauthori[sz]ed\b|اعتمدنا|وافقنا|تم اعتماد|معتمد/,
     rejected:/\brejected\b|\bdeclined\b|رفضنا|مرفوض|رفضت/,
@@ -161,6 +161,39 @@ window.ET_REFINE_FACTS = (() => {
     }
     return Object.fromEntries(Object.entries(states).map(([label,list])=>[label,values(list)]));
   }
+  // An identifier can survive the rewrite but move to a different role.
+  function traceReferences(raw) {
+    const labeled=/(?:\b(?:trace|tracing request|trace (?:number|ref(?:erence)?))|طلب البحث|مرجع التتبع|رقم التتبع)\s*[:#]?\s*([a-z][a-z\d]{0,15}(?:[-/][a-z\d]+)+|[a-z]{1,10}\d+[a-z\d]*)(?![\p{L}\p{N}])/giu;
+    return values([...raw.matchAll(labeled)].map(m=>m[1].toUpperCase()));
+  }
+  function writtenRelease(text) {
+    const permission=/(?:\bwritten (?:authori[sz]ation|approval|consent|permission|sign[- ]off|clearance)\b|\bin writing\b|(?:اعتماد|موافقة|اذن|تصريح|تفويض)[^.!؟\n]{0,12}(?:خطي|كتاب[ية])|خطيا|كتابة)/;
+    const release=/\breleas(?:e[ds]?|ing)\b|\bship(?:ping|ment)?\b|افراج|شحن/;
+    if(!permission.test(text)||!release.test(text))return '';
+    const states=['written'];
+    for(const c of clauses(text)){
+      if(!permission.test(c)||/\b(?:whether|if|once|when)\b|(?:^|\s)(?:هل|اذا)\s/.test(c))continue;
+      if(/\b(?:not (?:need|require)|without (?:any )?written|no written|(?:not|never) (?:required|necessary|needed))\b|لا (?:يلزم|تحتاج|نحتاج|يتطلب|يشترط)|دون (?:الحاجة الي )?(?:اعتماد|موافقة|اذن)|غير (?:لازم|مطلوب)/.test(c)){
+        // A prohibition on release *without* approval preserves the requirement.
+        if(!/\b(?:cannot|can not|(?:must|do|will|shall|may|is|are) not|never|no release|no shipment)\b[^.;]{0,65}\bwithout\b|(?:لا يجوز|لا يمكن|يمنع|لن نفرج)[^،.]{0,50}دون/.test(c))states.push('waived');
+      }
+      if(/\b(?:we (?:already )?have (?:received |obtained )?(?:the |your )?written|written (?:authori[sz]ation|approval|consent|permission|sign[- ]off|clearance) (?:is|was|has been) (?:granted|issued|obtained|received))\b|(?:^|\s)(?:صدر|ورد|تلقينا|حصلنا علي) (?:ال)?(?:اعتماد|موافقة|اذن|تصريح)/.test(c))states.push('granted');
+    }
+    return values(states);
+  }
+  function shipmentClaims(text){
+    const result=new Set();
+    for(const c of clauses(countText(text))){
+      // Do not turn a question, prerequisite, negation or proposed action into a completed event.
+      if(/^(?:has|have|had|is|are|was|were|can|may|could|would|should|do|does|did) (?:the|our|we|this|they)\b/.test(c))continue;
+      if(/\b(?:if|once|when|whether|unless|not|never|no|maybe|possibly|perhaps)\b|(?:^|\s)(?:و?لم|لن|لا|غير|هل|اذا|ربما|ان امكن)\s/.test(c))continue;
+      if(/\b(?:carrier|courier) (?:has |had |already )*(?:located|found|recovered)\b|\b(?:shipment|parcel|consignment) (?:was|is|has been) (?:located|found|recovered)\b|(?:^|\s)(?:عثر الناقل علي|عثر علي (?:الشحنة|الطرد)|استعاد الناقل (?:الشحنة|الطرد))/.test(c))result.add('found');
+      if(/\b(?:is|are|were|was|have been|has been|we have|we) (?:already )?(?:allocated|reserved|earmarked)\b|(?:^|\s)(?:خصص(?:ت|نا)|حجز(?:ت|نا)) (?:البدائل|البطانات|الكمية|الوحدات|القطع)|(?:البطانات|القطع|البدائل) (?:محجوزة|مخصصة)/.test(c))result.add('allocated');
+      if(/\b(?:left (?:our |the )?warehouse|replacement (?:has )?left (?:stock|the depot))\b|غادرت (?:البدائل|الشحنة) (?:مستودعنا|المستودع)/.test(c))result.add('departed');
+      if(/\b(?:can|may) (?:now (?:ship|be released)|(?:ship|be released) (?:now|immediately))\b|يمكن (?:شحن|ارسال|الافراج عن) (?:الحامل|الصنف|القطعة) (?:الان|فورا)/.test(c))result.add('cleared');
+    }
+    return result;
+  }
   const charges = {
     freight:/\b(?:freight|carriage|shipping (?:fee|charge|cost))\b|اجرة الشحن|تكلفة الشحن|رسوم الشحن/,
     service:/\bservice (?:fee|charge|cost)\b|اجرة الخدمة|رسوم الخدمة/,
@@ -178,6 +211,39 @@ window.ET_REFINE_FACTS = (() => {
     }
     return values(result);
   }
+  const invoiceRoles = {
+    disputed:/\b(?:disputed|under (?:review|dispute)|in dispute|being disputed|questioned (?:amount|charge|line))\b|قيد المراجعة|(?:محل|موضع) (?:الاعتراض|النزاع)|(?<!غير )المعترض عليه/,
+    other:/\b(?:undisputed|uncontested|(?:the )?(?:other|remaining) (?:lines?|items?|charges?))\b|(?:ال|لل)(?:بنود|مبالغ) (?:الاخري|المتبقية)|غير (?:المعترض عليه|المتنازع عليه)/
+  };
+  const frequencyRoles = {
+    ordered:/\b(?:order(?:ed)?|purchase order|ordered specification)\b|(?:في |حسب |وفق )(?:ال)?طلب|الطلب|التردد المطلوب/,
+    site:/\b(?:site|on[- ]site|mains)\b|الموقع|التغذية الفعلية/
+  };
+  function labeledMeasures(text,roles,unit){
+    const result={};
+    // A model and its frequency can be comma-separated within the same clause.
+    const joined=text.replace(/([\p{L}\p{N}]+(?:[-/][\p{L}\p{N}]+)+),\s*(?=\d+(?:\.\d+)?\s*(?:hz\b|hertz\b|هرتز))/gu,'$1 ');
+    for(const clause of clauses(joined)){
+      const labels=matches(clause,roles);
+      if(labels.length!==1)continue;
+      const readings=measures(clause).split('\n').filter(value=>unit.test(value));
+      if(readings.length!==1)continue;
+      (result[labels[0]]??=new Set()).add(readings[0]);
+    }
+    return result;
+  }
+  function swappedMeasures(original,candidate,roles,unit){
+    const source=labeledMeasures(original,roles,unit), proposed=labeledMeasures(candidate,roles,unit);
+    const [first,second]=Object.keys(roles);
+    if(source[first]?.size!==1||source[second]?.size!==1)return false;
+    // A changed role is actionable when a clearly labeled value comes from the opposite original role.
+    return [first,second].some((role,i)=>{
+      const other=i===0?second:first;
+      if(proposed[role]?.size!==1)return false;
+      const [value]=proposed[role];
+      return !source[role].has(value)&&source[other].has(value);
+    });
+  }
   const operations = {
     collected:/\bcollected\b|\bpicked up\b|\breceived\b|استلم|جر[يى] استلام|تم استلام|تسلم/,
 
@@ -190,6 +256,8 @@ window.ET_REFINE_FACTS = (() => {
   function operationalState(text) {
     const result=[];
     for (const c of clauses(text)) {
+      // “Freight lacks approval” and “freight has not been approved” state the same status.
+      if(shipmentDecisions(c).freight==='not approved')result.push('approved:negative');
       for (const key of matches(c,operations)) {
         const match=operations[key].exec(c);
         const context=c.slice(Math.max(0,match.index-45),match.index+match[0].length);
@@ -262,8 +330,16 @@ window.ET_REFINE_FACTS = (() => {
     return '';
   }
   const arabicReasons = {
+    'Check which amount is disputed and which belongs to the other invoice lines.':'تحقّق من المبلغ محل الاعتراض والمبلغ المقابل لبقية بنود الفاتورة.',
+    'Check the ordered frequency against the frequency recorded for the site.':'تحقّق من التردد المحدد في الطلب والتردد المسجّل للموقع.',
     'The main text appears to have changed language.':'يبدو أن لغة النص الرئيسي تغيّرت.',
     'A reference, link, email address or placeholder changed.':'تغيّر مرجع أو رابط أو عنوان بريد إلكتروني أو حقل مؤقت.',
+    'The reference attached to the shipment trace changed.':'تغيّر المرجع المرتبط بطلب البحث عن الشحنة.',
+    'Check the written authorization required for release.':'تحقّق من شرط الاعتماد الخطّي للإفراج عن الصنف وحالة صدوره.',
+    'Check whether the carrier has located the shipment.':'تحقّق من حالة العثور على الشحنة.',
+    'Check whether the replacement stock was reserved or allocated.':'تحقّق من حالة حجز المخزون البديل أو تخصيصه.',
+    'Check whether the shipment has left the warehouse.':'تحقّق مما إذا كانت الشحنة قد غادرت المستودع.',
+    'Check whether immediate release or dispatch was authorized.':'تحقّق من اعتماد الإفراج أو الإرسال الفوري.',
     'A number or quantity changed.':'تغيّر رقم أو كمية.',
     'A date, weekday or time changed.':'تغيّر تاريخ أو يوم أو وقت.',
     'An amount, currency, percentage or measurement changed.':'تغيّر مبلغ أو عملة أو نسبة أو وحدة قياس.',
@@ -292,8 +368,20 @@ window.ET_REFINE_FACTS = (() => {
     const compare=(left,right,msg)=>{if(left!==right) reasons.push(msg);};
     compare(idsAndLinks(rawA),idsAndLinks(rawB),'A reference, link, email address or placeholder changed.');
     compare(tokens(countText(n1),number),tokens(countText(n2),number),'A number or quantity changed.');
+    const traceA=traceReferences(rawA),traceB=traceReferences(rawB);
+    if(traceA&&traceB)compare(traceA,traceB,'The reference attached to the shipment trace changed.');
+    compare(writtenRelease(t1),writtenRelease(t2),'Check the written authorization required for release.');
+    const claimsA=shipmentClaims(t1),claimsB=shipmentClaims(t2);
+    for(const [state,reason] of Object.entries({
+      found:'Check whether the carrier has located the shipment.',
+      allocated:'Check whether the replacement stock was reserved or allocated.',
+      departed:'Check whether the shipment has left the warehouse.',
+      cleared:'Check whether immediate release or dispatch was authorized.'
+    }))compare(claimsA.has(state),claimsB.has(state),reason);
     compare(namedDates(t1),namedDates(t2),'A date, weekday or time changed.');
     compare(measures(t1),measures(t2),'An amount, currency, percentage or measurement changed.');
+    if(swappedMeasures(t1,t2,invoiceRoles,/^[A-Z]{3} /))reasons.push('Check which amount is disputed and which belongs to the other invoice lines.');
+    if(swappedMeasures(t1,t2,frequencyRoles,/^hz /))reasons.push('Check the ordered frequency against the frequency recorded for the site.');
     compare(chargeAmounts(t1),chargeAmounts(t2),'Check which amount belongs to each charge.');
     compare(quantityRoles(n1),quantityRoles(n2),'Check which quantity belongs to each status.');
     const d1=drawingDimensions(n1),d2=drawingDimensions(n2);

@@ -128,23 +128,56 @@
     assert(value.nextCommand === command(value), 'The resume command does not match this run.');
     const result = {schema,schemaVersion:1,runId:value.runId,runName:value.runName,createdAt:value.createdAt,
       prompt:{version:value.prompt.version,text:value.prompt.text},checkpoints,nextCommand:command(value)};
-    if (safeId(value.forkedFrom)) result.forkedFrom = value.forkedFrom;
+    if (safeId(value.forkedFrom)) {
+      result.forkedFrom = value.forkedFrom;
+      if (textOK(value.forkedFromName,150) && value.forkedFromName.trim()) result.forkedFromName = value.forkedFromName;
+    }
     return result;
   }
   function prefix(a,b) {
-    return a.length <= b.length && a.every((entry,i) => JSON.stringify(entry) === JSON.stringify(b[i]));
+    return a.length <= b.length && a.every((entry,i) => {
+      const other = b[i];
+      return entry.id === other.id && entry.at === other.at && entry.stage === other.stage &&
+        entry.status === other.status && sameFields(entry, other);
+    });
   }
-  function reconcile(stored, incoming) {
-    if (!stored) return {value:incoming};
-    const sameOrigin = stored.createdAt === incoming.createdAt && stored.runName === incoming.runName &&
-      stored.prompt.version === incoming.prompt.version && stored.prompt.text === incoming.prompt.text;
-    if (sameOrigin && prefix(incoming.checkpoints,stored.checkpoints))
+  function sameOrigin(a,b) {
+    return a.createdAt === b.createdAt && a.prompt.version === b.prompt.version && a.prompt.text === b.prompt.text;
+  }
+  function mergeHistory(stored,incoming) {
+    if (prefix(incoming.checkpoints,stored.checkpoints))
       return {value:stored, skip:true, note:'Opened the latest saved checkpoint.'};
-    if (sameOrigin && prefix(stored.checkpoints,incoming.checkpoints)) return {value:incoming};
+    if (prefix(stored.checkpoints,incoming.checkpoints))
+      return {value:{...stored, checkpoints:incoming.checkpoints}};
+    return null;
+  }
+  const recoveredName = name => name.slice(0,137) + ' (recovered)';
+  function resolveBranch(stored,incoming,savedRuns) {
+    let branch = null;
+    for (const other of savedRuns) {
+      if (other.forkedFrom !== incoming.runId || !sameOrigin(other,incoming)) continue;
+      // Earlier backups retained the recovered display name only. A truncated name
+      // cannot identify the original with certainty.
+      const sameName = other.forkedFromName !== undefined ? other.forkedFromName === incoming.runName :
+        incoming.runName.length < 137 && other.runName === recoveredName(incoming.runName);
+      if (!sameName || (branch && other.checkpoints.length <= branch.checkpoints.length)) continue;
+      if (prefix(incoming.checkpoints,other.checkpoints) || prefix(other.checkpoints,incoming.checkpoints)) branch = other;
+    }
+    if (branch) {
+      const result = mergeHistory(branch,incoming);
+      return {...result, previous:stored, note:result.skip ?
+        'Opened the recovered run at its latest saved checkpoint.' : 'Updated the existing recovered run.'};
+    }
+    if (!stored) return {value:incoming};
     const runId = uid();
-    const fork = {...incoming, runId, runName:(incoming.runName.slice(0,137) + ' (recovered)'), forkedFrom:incoming.runId};
+    const fork = {...incoming, runId, runName:recoveredName(incoming.runName),
+      forkedFrom:incoming.runId, forkedFromName:incoming.runName};
     fork.nextCommand = command(fork);
     return {value:fork, previous:stored, note:'This history differs from the saved run. Both copies are available in Saved runs.'};
+  }
+  function directMatch(stored,incoming,importing) {
+    if (!stored) return importing ? null : {value:incoming};
+    return stored.runName === incoming.runName && sameOrigin(stored,incoming) ? mergeHistory(stored,incoming) : null;
   }
 
   function openDatabase() {
@@ -163,18 +196,30 @@
       request.onerror = () => reject(request.error);
     });
   }
-  async function persist(incoming) {
+  async function persist(incoming,importing = false) {
     let outcome;
-    if (!db) outcome = reconcile(records.get(incoming.runId), incoming);
-    else {
+    if (!db) {
+      const stored = records.get(incoming.runId);
+      outcome = directMatch(stored,incoming,importing) || resolveBranch(stored,incoming,records.values());
+    } else {
       outcome = await new Promise((resolve,reject) => {
         const tx = db.transaction('runs','readwrite');
         const store = tx.objectStore('runs');
         const read = store.get(incoming.runId);
         let result;
         read.onsuccess = () => {
-          result = reconcile(read.result, incoming);
-          if (!result.skip) store.put(result.value);
+          const stored = read.result;
+          result = directMatch(stored,incoming,importing);
+          if (result) {
+            if (!result.skip) store.put(result.value);
+            return;
+          }
+          // Search and save in one transaction so simultaneous imports reuse the same branch.
+          const branches = store.getAll();
+          branches.onsuccess = () => {
+            result = resolveBranch(stored,incoming,branches.result);
+            if (!result.skip) store.put(result.value);
+          };
         };
         tx.oncomplete = () => resolve(result);
         tx.onabort = () => reject(tx.error || Error('Unable to save run.'));
@@ -361,7 +406,7 @@
       let value; try { value = JSON.parse(await file.text()); } catch { throw Error('Choose a valid JSON backup.'); }
       const incoming = validated(value);
       await snapshot('auto');
-      const note = await persist(incoming); pickup(current); draw();
+      const note = await persist(incoming,true); pickup(current); draw();
       byId('start-panel').open = false;
       notice(note || 'Backup restored. Continue from the saved stage and substep.');
     });
