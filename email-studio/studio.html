@@ -198,8 +198,8 @@ dialog::backdrop{background:#17261e65}
 <label class="form-label">Email body<textarea dir="auto" id="body" class="body-input" rows="11"></textarea></label>
 <div id="draft-note" class="note" role="status"></div>
 <button type="button" id="confirm-examples" hidden>Confirm these example values are correct</button>
-<div class="draft-actions"><button class="primary" id="copy"><svg class="icon" aria-hidden="true"><use href="#sym-copy"/></svg>Copy email</button><button id="download"><svg class="icon" aria-hidden="true"><use href="#sym-down"/></svg>Download .txt</button><button id="save-own" hidden>Save as reusable template</button><span class="smalltext" id="words"></span></div>
-<div id="rebuild-wrap" hidden><button class="tiny" id="rebuild">Rebuild from brief</button></div></div>
+<div id="rebuild-wrap" class="draft-actions" hidden><button class="tiny" type="button" id="rebuild">Rebuild from brief</button><button class="tiny" type="button" id="keep-reviewed" hidden>Keep my reviewed wording</button></div>
+<div class="draft-actions"><button class="primary" id="copy"><svg class="icon" aria-hidden="true"><use href="#sym-copy"/></svg><span id="copy-label">Copy email</span></button><button id="download"><svg class="icon" aria-hidden="true"><use href="#sym-down"/></svg><span id="download-label">Download .txt</span></button><button id="save-own" hidden>Save as reusable template</button><span class="smalltext" id="words"></span></div></div>
 <div class="panel" id="ai-wrap"><div id="et-ai"></div></div>
 
 <div class="panel stage-actions"><button type="button" data-goto="2">Back to facts</button></div>
@@ -683,6 +683,10 @@ function generate(){
 }
 function updateState(){
  refreshExamples();
+ const ar=body.lang==='ar';
+ function reviewText(id,en,arabic){
+  const el=byId(id);el.lang=ar?'ar':'en';el.dir=ar?'rtl':'ltr';el.textContent=ar?arabic:en;
+ }
  const matches=(subject.value+' '+body.value).match(/⟦[^⟧]*⟧|\{\{[^}]*\}\}/g)||[];const missing=new Set(matches).size;
  const factName=freeMode?(byId('free-topic').value.trim()||'Your own topic'):(template?.title||'Choose a scenario');
  byId('choice-status').textContent=started?factName:'Select a starting point';
@@ -695,29 +699,37 @@ function updateState(){
   const count=Object.values(values).filter(value=>value.trim()).length;
   byId('facts-status').textContent=total?count+' of '+total+' details filled':'No required details';
  }
- const label=byId('draft-state');label.textContent=sampleKeys.size?'Example details':manual?'Edited draft':'Live draft';
- byId('words').textContent=(body.value.trim()?body.value.trim().split(/\s+/).length:0)+' words';
+ reviewText('draft-state',sampleKeys.size?'Example details':manual?'Edited draft':'Live draft',sampleKeys.size?'بيانات توضيحية':manual?'مسودة محرّرة':'مسودة تلقائية');
+ const words=body.value.trim()?body.value.trim().split(/\s+/).length:0;
+ reviewText('words',words+' words','عدد الكلمات: '+words);
+ reviewText('copy-label','Copy email','نسخ الرسالة');
+ reviewText('download-label','Download .txt','تنزيل ملف نصي');
+ reviewText('rebuild','Rebuild from brief','إعادة إنشاء المسودة من التفاصيل الحالية');
+ reviewText('keep-reviewed','Keep my reviewed wording','راجعتُ التفاصيل وأعتمد صياغتي');
  const note=byId('draft-note');const messages=[];
  if(freeMode){
-  const hasTopic=Boolean(byId('free-topic').value.trim());byId('save-own').disabled=!hasTopic||!subject.value.trim()||!body.value.trim();
+  const hasTopic=Boolean(byId('free-topic').value.trim());byId('save-own').disabled=stale||!hasTopic||!subject.value.trim()||!body.value.trim();
   byId('free-language-note').textContent=language.value==='ar'?'اكتب التفاصيل بالعربية إذا كنت تريد رسالة عربية. تُدرج مدخلاتك كما كتبتها.':'Write your details in the language you want the recipient to read. Your text is used as entered.';
-  if(!hasTopic)messages.push('Enter a topic to start your draft. Add context or an action to make it more specific.');
+  if(!hasTopic)messages.push(ar?'أدخل موضوعًا لبدء المسودة. يمكنك إضافة سياق الرسالة أو الإجراء المطلوب.':'Enter a topic to start your draft. Add context or an action to make it more specific.');
  }
- if(stale)messages.push('Your brief changed. Rebuild when you want those changes to replace your edits.');
- if(missing)messages.push('Complete '+missing+' bracketed '+(missing===1?'detail':'details')+' in the brief or replace the ⟦placeholders⟧ in your draft.');
- const ar=body.lang==='ar',confirmExamples=byId('confirm-examples');
+ if(stale)messages.push(ar?'تغيّرت تفاصيل الرسالة بعد تحرير المسودة. قبل النسخ أو التنزيل، أعد إنشاء المسودة من التفاصيل الحالية، أو راجع صياغتك وصحّحها عند الحاجة ثم اعتمدها.':'Your brief changed after you edited this draft. Before copying or downloading, rebuild it from the current details, or check your wording, correct it if needed and confirm you want to keep it.');
+ if(missing)messages.push(ar?'عدد التفاصيل الناقصة: '+missing+'. أكملها في الخطوة السابقة أو استبدل النص بين القوسين ⟦ ⟧ في المسودة.':'Complete '+missing+' bracketed '+(missing===1?'detail':'details')+' in the brief or replace the ⟦placeholders⟧ in your draft.');
+ const confirmExamples=byId('confirm-examples');
  confirmExamples.hidden=!sampleKeys.size;
- confirmExamples.textContent=ar?'تأكيد صحة هذه القيم':'Confirm these example values are correct';
+ reviewText('confirm-examples','Confirm these example values are correct','تأكيد صحة هذه القيم');
  if(sampleKeys.size)messages.push(ar?'تتضمن المسودة قيماً توضيحية. عند النسخ أو التنزيل، تُميّز الرسالة بأنها مسودة توضيحية. استبدل هذه القيم أو أكّد صحتها.':'This draft contains example details. Copied and downloaded emails carry an example label until you replace or confirm the matching values.');
- note.textContent=messages.join(' ');note.hidden=!messages.length;byId('rebuild-wrap').hidden=!manual;
- const disable=!subject.value.trim()||!body.value.trim()||missing>0;byId('copy').disabled=disable;byId('download').disabled=disable;
+ note.lang=ar?'ar':'en';note.dir=ar?'rtl':'ltr';note.textContent=messages.join(' ');note.hidden=!messages.length;
+ byId('rebuild-wrap').hidden=!manual;byId('keep-reviewed').hidden=!stale;
+ const disable=stale||!subject.value.trim()||!body.value.trim()||missing>0;byId('copy').disabled=disable;byId('download').disabled=disable;
  if(!started)byId('facts-status').textContent='Add message details';
  if(!restoring){
   if(refinerScope!==currentRefinerScope())resetRefiner();
   else refiner?.draftChanged();
  }
  saveDraft();
- byId('review-status').textContent=!started?'Check the wording':stale?'Brief changed':sampleKeys.size?'Review example details':missing?missing+' open '+(missing===1?'detail':'details'):disable?'Waiting for a topic':'Ready to review';
+ reviewText('review-status',
+  !started?'Check the wording':stale?'Brief changed':sampleKeys.size?'Review example details':missing?missing+' open '+(missing===1?'detail':'details'):disable?'Waiting for a topic':'Ready to review',
+  !started?'راجع الصياغة':stale?'تغيّرت التفاصيل':sampleKeys.size?'راجع القيم التوضيحية':missing?'تفاصيل ناقصة: '+missing:disable?'بانتظار إدخال الموضوع':'جاهزة للمراجعة');
 }
 function draftText(){
  const ar=body.lang==='ar';
@@ -725,13 +737,14 @@ function draftText(){
  return marker+(ar?'الموضوع: ':'Subject: ')+subject.value.trim()+'\n\n'+body.value.trim();
 }
 async function copy(){
- const str=draftText();try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(str);announce('Email copied');return}catch{}
+ const ar=body.lang==='ar',copied=ar?'نُسخت الرسالة':'Email copied';
+ const str=draftText();try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(str);announce(copied);return}catch{}
  const temp=document.createElement('textarea');temp.value=str;temp.style.position='fixed';temp.style.left='-10000px';document.body.append(temp);temp.select();let ok=false;
- try{ok=document.execCommand('copy')}catch{}temp.remove();if(ok)announce('Email copied');else announce('Copy is unavailable. Select the text or use Download .txt.');
+ try{ok=document.execCommand('copy')}catch{}temp.remove();if(ok)announce(copied);else announce(ar?'تعذّر النسخ. حدّد النص لنسخه يدويًا أو نزّله كملف نصي.':'Copy is unavailable. Select the text or use Download .txt.');
 }
 function download(){
  const url=URL.createObjectURL(new Blob([draftText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');
- a.href=url;a.download='NASAQ-Email-'+(freeMode?'custom-topic':template?.id||'draft').replace(/[^a-z0-9_-]/gi,'-')+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);announce('Email downloaded');
+ a.href=url;a.download='NASAQ-Email-'+(freeMode?'custom-topic':template?.id||'draft').replace(/[^a-z0-9_-]/gi,'-')+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);announce(body.lang==='ar'?'نُزّلت الرسالة كملف نصي':'Email downloaded');
 }
 function makeEl(tag,text,cls){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el}
 function suggestedLanguage(query){
@@ -741,9 +754,12 @@ function suggestedLanguage(query){
  const latin=(query.match(/\p{Script=Latin}/gu)||[]).length;
  return arabic>latin?'ar':language.value;
 }
+function searchText(value){
+ return value.normalize('NFC').toLowerCase().replace(/[\u0640\u064b-\u0652\u0670]/g,'');
+}
 function library(){
- const search=byId('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);const p=byId('lib-pack').value,m=byId('lib-model').value,topic=byId('lib-topic').value;
- const results=all().filter(t=>{const txt=[t.title,t.pack,t.topic,t.model,t.subject,t.subjectAr||'',[].concat(t.keywords||[]).join(' ')].join(' ').toLowerCase();return (!p||p===t.pack)&&(!m||m===t.model)&&(!topic||topic===t.topic)&&search.every(w=>txt.includes(w))});
+ const search=searchText(byId('search').value).trim().split(/\s+/).filter(Boolean);const p=byId('lib-pack').value,m=byId('lib-model').value,topic=byId('lib-topic').value;
+ const results=all().filter(t=>{const txt=searchText([t.title,t.pack,t.topic,t.model,t.subject,t.subjectAr||'',[].concat(t.keywords||[]).join(' ')].join(' '));return (!p||p===t.pack)&&(!m||m===t.model)&&(!topic||topic===t.topic)&&search.every(w=>txt.includes(w))});
  const grid=byId('cards');grid.replaceChildren();byId('matchcount').textContent=results.length+' '+(results.length===1?'template':'templates');
  for(const t of results.slice(0,pageSize)){
   const card=makeEl('article',null,'template-card');card.append(makeEl('p',t.pack,'pack'),makeEl('h3',t.title),makeEl('p',t.topic+' · '+t.model,'smalltext'));
@@ -812,13 +828,15 @@ byId('nav-library').onclick=showLibrary;byId('browse').onclick=showLibrary;
 for(const el of [pack,model,scenario])el.onchange=()=>settingsChanged(el);
 language.onchange=()=>{
  languageChosen=true;const next=language.value;
- if(activeProfile){saveDraft();restoreDraft(currentScenario(),next,stepNumber);saveDraft()}
+ saveDraft();
+ if(activeProfile||readDraftValue(draftSlot(currentScenario(),next))){restoreDraft(currentScenario(),next,stepNumber);saveDraft()}
  else{
+  // First guest visit to this language: reuse the entered facts, and keep the other language's wording in its own tab slot.
   draftLanguage=next;verifiedExamples.clear();
   for(const [i,inp] of Array.from(byId('details').querySelectorAll('input')).entries()){
    const f=template.fields[i];inp.placeholder=exampleValue(f)||'Enter '+f.label.toLowerCase();
   }
-  briefChanged();
+  generate();
  }
 };
 tone.onchange=briefChanged;
@@ -831,7 +849,14 @@ byId('confirm-examples').onclick=()=>{
  for(const [key,matches] of exampleMatches)verifiedExamples.set(key,[...new Set([...(verifiedExamples.get(key)||[]),...matches])]);
  updateState();byId('copy').focus();
 };
-byId('rebuild').onclick=()=>{if(window.confirm('Replace the edited draft with the current brief?'))generate()};
+byId('rebuild').onclick=()=>{
+ const question=body.lang==='ar'?'هل تريد استبدال الصياغة المحرّرة بمسودة جديدة تستخدم التفاصيل الحالية؟':'Replace the edited draft with the current brief?';
+ if(window.confirm(question)){generate();(byId('copy').disabled?subject:byId('copy')).focus()}
+};
+byId('keep-reviewed').onclick=()=>{
+ if(!manual||!stale)return;
+ stale=false;updateState();(byId('copy').disabled?subject:byId('copy')).focus();
+};
 byId('copy').onclick=copy;byId('download').onclick=download;
 for(const el of elems(['lib-pack','lib-model','lib-topic','search']))el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>{pageSize=24;library()});
 byId('free-model').replaceChildren(...Object.entries(freeModels).map(([key,v])=>option(key,v.title)));
