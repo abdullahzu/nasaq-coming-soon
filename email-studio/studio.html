@@ -130,6 +130,11 @@ dialog::backdrop{background:#17261e65}
 #choose-stage h2:focus,#facts-stage h2:focus,#review-stage h2:focus{outline:none}
 @media(max-width:730px){.compose-workspace{grid-template-columns:minmax(0,1fr);gap:14px}.step-rail{position:static}.compose-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.compose-steps button{padding:9px 6px;gap:6px;align-items:center}.compose-steps strong{font-size:12px}.compose-steps .step-num{width:20px;height:20px;flex-basis:20px}.compose-steps small{display:none}.bar{flex-wrap:wrap;row-gap:0;padding-block:8px}.topnav{flex-wrap:wrap}.foot{align-items:flex-start}}
 @media(max-width:420px){.compose-steps button{flex-direction:column;align-items:flex-start;font-size:11px}.quick-choices{grid-template-columns:minmax(0,1fr)}.quick-choice{padding:8px 12px;min-height:45px}.quick-choice .smalltext{display:none}}
+#route-finder .route-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:9px}
+#route-finder details summary{cursor:pointer;color:var(--green);font-size:13px}
+#route-results{display:grid;gap:6px}
+#route-results button{display:grid;gap:2px;justify-content:stretch;text-align:start;padding:9px 12px;white-space:normal;overflow-wrap:anywhere}
+#route-results span{font-size:12px;font-weight:400;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -160,6 +165,17 @@ dialog::backdrop{background:#17261e65}
 <div class="stage-area">
 <section class="card" id="choose-stage" aria-labelledby="choose-title">
 <div class="card-head briefhead"><h2 id="choose-title" tabindex="-1">Choose a scenario</h2></div>
+<section class="panel fields" id="route-finder" aria-labelledby="route-heading" hidden>
+<div class="own-row"><h3 id="route-heading">Find a scenario</h3><button type="button" class="tiny" id="route-lang" lang="ar">العربية</button></div>
+<label class="form-label"><span id="route-label">What do you need the reader to do?</span><input id="route-query" type="search" dir="auto" maxlength="320" autocomplete="off" placeholder="Try signed shop drawings or a template ID"></label>
+<details id="route-narrow"><summary id="route-filter-label">Narrow by pack, topic or model</summary><div class="route-filters">
+<label class="form-label"><span id="route-pack-label">Business pack</span><select id="route-pack"></select></label>
+<label class="form-label"><span id="route-topic-label">Topic</span><select id="route-topic"></select></label>
+<label class="form-label"><span id="route-model-label">Message model</span><select id="route-model"></select></label>
+</div></details>
+<p class="smalltext" role="status" id="route-status"></p><div id="route-results" hidden></div>
+<div class="draft-actions" id="route-actions" hidden><button class="tiny" type="button" id="route-reset">Clear search</button><button class="tiny" type="button" id="route-own">Write my own topic</button></div>
+</section>
 <div class="panel" id="choose-custom"><div class="own-row"><div><h3>Write about another topic</h3><p class="smalltext">Describe the outcome you want in your own words.</p></div><button id="start-own">Start with my own topic</button></div></div>
 <div class="panel"><div class="section-head"><h3>Start with a common task</h3></div><div class="quick-choices" id="quick-choices"></div></div>
 <div class="panel" id="template-picker">
@@ -237,6 +253,9 @@ dialog::backdrop{background:#17261e65}
 /*__BUSINESS_PROFILES__*/
 </script>
 <script>
+/*__ROUTE_FINDER__*/
+</script>
+<script>
 'use strict';
 (()=>{
 const byId=(id)=>document.getElementById(id);
@@ -244,6 +263,7 @@ const elems=(ids)=>ids.map(byId);
 const [pack,model,scenario,language,tone,recipient,signature,reference,subject,body]=elems(['pack','model','scenario','language','tone','recipient','signature','reference','subject','body']);
 const base=Array.isArray(window.ET_CATALOG)?window.ET_CATALOG:[];
 let customs=[], template=null,values=Object.create(null),manual=false,stale=false,sampleKeys=new Set(),editingId='',pageSize=24,statusTimer;
+let resetRouteFinder;
 let profileManager=null,activeProfile=null,restoring=true,draftLanguage='en',stepNumber=1;
 let signatureEdited=false,termsEdited=false,storageWarned=false;
 const terms=byId('profile-terms');
@@ -672,7 +692,7 @@ function changeProfile(next){
   return;
  }
  const id=currentScenario(),lang=draftLanguage,step=stepNumber;
- saveDraft();activeProfile=next;loadCustoms();
+ saveDraft();activeProfile=next;loadCustoms();resetRouteFinder?.();
  fillLibraryFilters();clearFilters();
  const cursor=readDraftValue(cursorKey())||{};
  const available=id==='@free'||all().some(t=>t.id===id);
@@ -907,6 +927,8 @@ const initial=all().find(t=>/nasaq/i.test(t.pack))||all()[0];
 const cursor=activeProfile?readDraftValue(cursorKey()):null;
 restoreDraft(cursor?.scenarioId||initial?.id||'@free',cursor?.language,cursor?.step);
 fillQuickChoices();
+resetRouteFinder=window.ET_ROUTE_FINDER?.mount(base, useScenario, (query, pack, model) =>
+ startOwn(query, {language:suggestedLanguage(query),pack,model}));
 displayPage(pageFromHash());
 })();
 </script>

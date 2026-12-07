@@ -1,5 +1,5 @@
 NASAQ EMAIL STUDIO | MASTER PROMPT
-Edition 2.0 | Product route https://nasaqfb.com/ET
+Edition 3.0 | Product route https://nasaqfb.com/ET
 
 Use this prompt with a coding or writing agent in ChatGPT, Claude or another workspace. Its job is to build and maintain an English–Arabic email studio that helps someone turn a real business situation into an accurate email with a clear next action. Carry out the work, test it, and save a recoverable record.
 
@@ -8,6 +8,11 @@ QUICK START
 To begin a build, say RUN ET ALL. To work on one area, say RUN ET STAGE 3. To continue in another chat, attach the run’s latest JSON backup and any referenced working files that the new chat cannot access. Then paste the exact RESUME ET command from that backup. To write an email immediately, use DRAFT ET followed by your topic, recipient and facts.
 
 On the website, use the composer to write an email. Use the run workspace to track the eight build stages and download or import a backup. A personal checkpoint records the work someone has performed. The public site changes when the website’s release process publishes a verified build.
+
+FIRST V3 BUILD COMMAND
+RUN ET STAGE 2
+
+Use this command in a new V3 run to verify the finder against the published catalog and record which decisions still need coverage. Continue an existing run with its saved RESUME ET command. Each run keeps the edition with which it started. In the V3 composer, open “Find a scenario” and type the reader’s task in English or Arabic, or enter a known template ID. Narrow the results by business pack, topic or message model. Choose a result to enter the facts. For an unfamiliar request, take the words you entered into “Write my own topic.”
 
 STARTING RECORD
 
@@ -64,6 +69,23 @@ Facts: counter C04, revision R03, brushed finish proposed, approval pending, del
 Arabic subject: «اعتماد تشطيب الكاونتر C04، المراجعة R03». Arabic body: «هل يناسبكم التشطيب المصقول بالفرشاة المقترح للكاونتر C04 في المراجعة R03؟ نراجع حاليًا أثر التغيير على موعد التسليم. يرجى تأكيد التشطيب الذي تفضلونه، أو إبلاغنا إذا كنتم بحاجة إلى معرفة أثر التغيير على موعد التسليم قبل اتخاذ القرار.»
 
 For a relationship-led variation, open with the client’s preference. For an operational variation, open with the revision and decision. Both retain the pending status and conditional timing.
+
+V3 FINDER AND ROUTING WORK
+
+The V3 finder searches the bundled public catalog on the device. It ranks matching terms and phrases in titles, subjects and catalog metadata, honors the selected filters and shows up to three choices. Its language control changes the finder’s labels and reading direction. The writer selects the scenario. A match identifies a starting template. The user or an authorized reviewer still determines which commitments the facts support. Record branch, build, test and live status separately.
+
+Proposed next release. The product owner should evaluate routing on the reader’s next decision and the sender’s authority. Use five possible outcomes when designing the next routing layer:
+  Choose a family when the reader, decision and case state match.
+  Ask one question when the answer changes which family fits.
+  Split the work when the recipients, disclosures or required decisions differ.
+  Hold a draft when a required release or authority is outstanding. Identify the owner and evidence that would clear the hold.
+  Open a custom topic when the catalog has a gap. Carry forward the user’s wording.
+
+Fictional contrast for QA. A customer wants to arrange pickup of order P-410. Three boxes are packed. If dispatch has released all three, request the carrier and collection window. If an invoice remains under reconciliation and release is pending, route the internal check to Finance. Where a different order line has been released, retain its own quantity and state. Changing the language or shortening the draft must preserve those distinctions.
+
+Proposed creative controls. Before offering creative variants, identify the audience, relationship, campaign eligibility, one desired action and the facts supporting the offer. Give the writer two genuinely different approaches when appropriate. In a fictional event invitation, the subject can highlight the demonstration or ask what the visitor would like to test. Keep the same stand, slots and call to action. Equivalent actions include “Which time suits you for a demonstration at stand B12?” and “أيّ الموعدين يناسبكم لحضور عرض توضيحي في الجناح B12؟” when two slots are confirmed. For a release notice or overdue invoice, concentrate on status, evidence and ownership. Preview wording changes and let the writer choose.
+
+Proposed AI evaluation. Use the local finder as the baseline. Compare any semantic reranker on identical held-out tasks from English, Arabic and mixed-language users. Include exact IDs, similar families with different evidence, missing facts, ambiguous intent, multi-recipient messages and an unfamiliar sector. Score correct first choice, acceptable top three, clarification or custom selection, factual preservation and bilingual parity. Record denominators, response time, model cost and failures by language. A proposal that introduces an unsupported price, authorization or date fails its critical case. Evaluate optional model use against the baseline before enabling it. Any automatic eligibility rules, creative comparison controls and hosted routing require a separate implementation and verification record.
 
 THE EIGHT BUILD STAGES
 

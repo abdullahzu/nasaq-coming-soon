@@ -129,3 +129,47 @@ test('a paused editorial run can be resumed from its own backup on a fresh brows
     await expect(second.locator('#run-notes')).toHaveValue(latest.notes);
   } finally { await fresh.close(); }
 });
+
+test('scenario search finds canonical IDs, handles ambiguous requests and preserves the draft on cancellation', async ({page}) => {
+  await page.goto('/ET');
+  const query=page.locator('#route-query');
+  await query.fill('payment');
+  await expect(page.locator('#route-results button')).toHaveCount(3);
+  await expect(page.locator('#route-status')).toContainText('possible scenarios');
+  await expect(page.locator('#choose-stage')).toBeVisible();
+  await query.fill('ss-drawing');
+  await query.press('Enter');
+  await expect(page.locator('[data-route-id="ss-drawing"]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#scenario')).toHaveValue('ss-drawing');
+  await page.locator('[data-field="reference"]').fill('Example P-41');
+  await page.locator('#facts-stage .card-head [data-goto="1"]').click();
+  await query.fill('fi-payment');
+  page.once('dialog',dialog => dialog.dismiss());
+  await page.locator('[data-route-id="fi-payment"]').click();
+  await expect(page.locator('#choose-stage')).toBeVisible();
+  await page.locator('[data-step="2"]').click();
+  await expect(page.locator('[data-field="reference"]')).toHaveValue('Example P-41');
+});
+
+test('Arabic search, filters, reset and own-topic fallback keep the requested context', async ({page}) => {
+  await page.goto('/ET');
+  await page.locator('#route-lang').click();
+  await expect(page.locator('#route-finder')).toHaveAttribute('dir','rtl');
+  await page.locator('#route-query').fill('سَدَاد الفاتورة');
+  await expect(page.locator('[data-route-id="fi-payment"]')).toBeVisible();
+  await page.locator('#route-narrow summary').click();
+  await page.locator('#route-pack').selectOption('Finance and billing');
+  await page.locator('#route-topic').selectOption('Payment follow-up');
+  await page.locator('#route-model').selectOption('Follow-up');
+  await expect(page.locator('#route-results button')).toHaveCount(1);
+  await page.locator('#route-reset').click();
+  await expect(page.locator('#route-query')).toBeFocused();
+  await expect(page.locator('#route-results button')).toHaveCount(0);
+  await expect(page.locator('#route-pack')).toHaveValue('');
+  await page.locator('#route-query').fill('تذوق المشمش');
+  await expect(page.locator('#route-status')).toContainText('لا توجد نتائج');
+  await page.locator('#route-own').click();
+  await expect(page.locator('#free-topic')).toHaveValue('تذوق المشمش');
+  await expect(page.locator('#language')).toHaveValue('ar');
+});
