@@ -291,8 +291,11 @@
       if (c.stage < 8) append.push(cp(c.stage+1,'active',{substep:stages[c.stage][0],nextAction:fields.nextAction || stages[c.stage][1]}));
     } else if (action === 'advance' && c.status === 'complete' && c.stage < 8) {
       append = [cp(c.stage+1,'active',{substep:stages[c.stage][0],nextAction:c.nextAction || stages[c.stage][1]})];
-    } else if (changed || action === 'save' && active) append = [cp(c.stage,'active',fields)];
-    if (!append.length) return;
+    } else if (changed) append = [cp(c.stage,'active',fields)];
+    if (!append.length) {
+      if (action === 'save' && active) notice('This checkpoint is already saved.');
+      return;
+    }
     const note = await persist({...r,checkpoints:[...r.checkpoints,...append]});
     const fresh = current;
     const typedDuringSave = !sameFields(fields,edited());

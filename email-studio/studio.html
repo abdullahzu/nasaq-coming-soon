@@ -116,7 +116,10 @@ dialog::backdrop{background:#17261e65}
 .compose-steps small{color:var(--soft);font-weight:400;font-size:12px;margin-top:4px;line-height:1.35;overflow-wrap:anywhere}
 .step-num{display:grid;place-items:center;border:1px solid #a6b4a2;border-radius:50%;font-size:12px;color:var(--green);width:25px;height:25px;flex:0 0 25px}
 .compose-steps button[aria-current="step"] .step-num{background:var(--green);border-color:var(--green);color:white}
-.stage-area{min-width:0}
+.stage-area,.briefhead>div,.drafthead>div{min-width:0}
+#facts-scenario,#review-scenario{overflow-wrap:anywhere}
+.miss-actions{display:flex;gap:12px;justify-content:center;align-items:end;flex-wrap:wrap;margin-top:14px}.miss-actions label{text-align:start}
+#business-profiles{max-width:1230px;margin:0 auto 20px}
 .quick-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .quick-choice{align-items:flex-start;flex-flow:column;justify-content:center;gap:4px;padding:12px 14px;min-height:68px;text-align:start}
 .quick-choice .smalltext{font-size:12px;font-weight:400}
@@ -145,6 +148,7 @@ dialog::backdrop{background:#17261e65}
 <main class="shell">
 <section id="compose" aria-labelledby="compose-title">
 <div class="hero"><div><h1 id="compose-title">Compose an email</h1><p>Draft in English or Arabic from a template or your own topic.</p></div><div class="hero-actions"><button id="browse"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg><span id="browse-text">Browse templates</span></button></div></div>
+<div id="business-profiles"></div>
 <div class="compose-workspace">
 <aside class="step-rail">
 <nav class="compose-steps" aria-label="Email drafting steps">
@@ -170,8 +174,9 @@ dialog::backdrop{background:#17261e65}
 <div class="card-head briefhead"><div><h2 id="facts-title" tabindex="-1">Add your facts</h2><p class="smalltext" id="facts-scenario"></p></div><button class="tiny" type="button" data-goto="1">Change scenario</button></div>
 <div id="free-panel" class="panel" hidden><div class="section-head"><h3>Your own topic</h3></div>
 <div class="fields">
-<label class="form-label">What is your email about?<input id="free-topic" dir="auto" maxlength="150" placeholder="Example: A tasting session for a new menu"></label>
-<div class="pair"><label class="form-label">Message model<select id="free-model"></select></label><label class="form-label">Recipient or audience (optional)<input id="free-audience" dir="auto" placeholder="Name, team or department"></label></div>
+<label class="form-label">What is your email about?<input id="free-topic" dir="auto" placeholder="Example: A tasting session for a new menu"></label>
+<div class="pair"><label class="form-label">Business pack for reuse<select id="free-pack"></select></label><label class="form-label">Message model<select id="free-model"></select></label></div>
+<label class="form-label">Recipient or audience (optional)<input id="free-audience" dir="auto" placeholder="Name, team or department"></label>
 <label class="form-label">Main point or context (optional)<textarea id="free-context" dir="auto" rows="2" placeholder="What should the reader know? A short sentence is enough."></textarea></label>
 <label class="form-label">Confirmed facts (optional)<textarea id="free-facts" dir="auto" rows="2" placeholder="Add known quantities, references or agreed details."></textarea></label>
 <label class="form-label">What should the reader do? (optional)<textarea id="free-action" dir="auto" rows="2" placeholder="Example: Please share your preferred time."></textarea></label>
@@ -180,6 +185,7 @@ dialog::backdrop{background:#17261e65}
 <div class="panel" id="scenario-panel"><div class="section-head"><h3>Scenario details</h3><button class="tiny" id="sample">Use examples</button></div><p class="hint" id="field-hint">Enter the details to use in your email.</p><div class="fields" id="details"></div></div>
 <div class="panel"><div class="section-head"><h3>Message settings</h3></div>
 <div class="pair"><label class="form-label">Language<select id="language"><option value="en">English</option><option value="ar">العربية</option></select></label><label class="form-label">Greeting and closing<select id="tone"><option value="professional">Professional</option><option value="warm">Warm</option><option value="direct">Direct</option></select></label></div>
+<label class="form-label" style="margin-top:15px" id="profile-terms-wrap" hidden>Business terms for this email (optional)<textarea rows="2" dir="auto" id="profile-terms" placeholder="Wording to include before the closing"></textarea></label>
 <details style="margin-top:15px"><summary>Recipient, signature and reference</summary>
 <div class="fields"><label class="form-label">Recipient name<input dir="auto" id="recipient" autocomplete="off" placeholder="Person or team"></label><label class="form-label">Sender signature<textarea rows="2" dir="auto" id="signature" placeholder="Your name, role or company"></textarea></label><label class="form-label">Subject reference<input dir="auto" id="reference" placeholder="PO, project or equipment model"></label></div></details>
 </div>
@@ -191,6 +197,7 @@ dialog::backdrop{background:#17261e65}
 <label class="form-label">Subject<input dir="auto" id="subject" class="subject-input" autocomplete="off"></label>
 <label class="form-label">Email body<textarea dir="auto" id="body" class="body-input" rows="11"></textarea></label>
 <div id="draft-note" class="note" role="status"></div>
+<button type="button" id="confirm-examples" hidden>Confirm these example values are correct</button>
 <div class="draft-actions"><button class="primary" id="copy"><svg class="icon" aria-hidden="true"><use href="#sym-copy"/></svg>Copy email</button><button id="download"><svg class="icon" aria-hidden="true"><use href="#sym-down"/></svg>Download .txt</button><button id="save-own" hidden>Save as reusable template</button><span class="smalltext" id="words"></span></div>
 <div id="rebuild-wrap" hidden><button class="tiny" id="rebuild">Rebuild from brief</button></div></div>
 <div class="panel" id="ai-wrap"><div id="et-ai"></div></div>
@@ -204,7 +211,7 @@ dialog::backdrop{background:#17261e65}
 <div class="lib-toolbar"><span id="matchcount" role="status"></span><div class="draft-actions"><button class="tiny" id="reset-filter">Clear filters</button><button id="new-template" class="primary"><svg class="icon" aria-hidden="true"><use href="#sym-plus"/></svg>New template</button></div></div>
 <div class="library-grid" id="cards"></div><div id="more-wrap"><button id="more" hidden>Show more templates</button></div></section>
 <section id="runs" hidden><div id="run-workspace"></div></section>
-<footer class="foot"><span class="foot-brand">NASAQ</span><span>Custom templates are saved in this browser. Drafts clear on reload.</span></footer>
+<footer class="foot"><span class="foot-brand">NASAQ</span><span>Business profiles and their drafts are saved in this browser. Guest drafts clear on reload.</span></footer>
 </main>
 <dialog id="editor" aria-labelledby="editor-title"><form id="template-form"><div class="dialoghead"><h2 id="editor-title">New template</h2><button class="tiny" type="button" id="close-editor" aria-label="Close template editor">Close</button></div>
 <div class="dialogbody">
@@ -227,20 +234,30 @@ dialog::backdrop{background:#17261e65}
 /*__RUN_WORKSPACE__*/
 </script>
 <script>
+/*__BUSINESS_PROFILES__*/
+</script>
+<script>
 'use strict';
 (()=>{
 const byId=(id)=>document.getElementById(id);
 const elems=(ids)=>ids.map(byId);
 const [pack,model,scenario,language,tone,recipient,signature,reference,subject,body]=elems(['pack','model','scenario','language','tone','recipient','signature','reference','subject','body']);
 const base=Array.isArray(window.ET_CATALOG)?window.ET_CATALOG:[];
-const storeKey='nasaq.et.custom.v1';
 let customs=[], template=null,values=Object.create(null),manual=false,stale=false,sampleKeys=new Set(),editingId='',pageSize=24,statusTimer;
-try{
- const data=JSON.parse(localStorage.getItem(storeKey)||'[]');
- if(Array.isArray(data)) customs=data.filter(t=>typeof t?.id==='string'&&t.id.startsWith('custom-')&&['title','pack','model','topic','subject','body'].every(k=>typeof t[k]==='string')&&Array.isArray(t.fields)&&t.fields.every(f=>typeof f?.key==='string'&&typeof f.label==='string'));
-}catch{}
+let profileManager=null,activeProfile=null,restoring=true,draftLanguage='en',stepNumber=1;
+let signatureEdited=false,termsEdited=false,storageWarned=false;
+const terms=byId('profile-terms');
+const memoryDrafts=new Map();
+const customKey=()=>activeProfile?'nasaq.et.profile.custom.v1.'+activeProfile.id:'nasaq.et.custom.v1';
+function loadCustoms(){
+ customs=[];
+ try{
+  const data=JSON.parse(localStorage.getItem(customKey())||'[]');
+  if(Array.isArray(data)) customs=data.filter(t=>typeof t?.id==='string'&&t.id.startsWith('custom-')&&['title','pack','model','topic','subject','body'].every(k=>typeof t[k]==='string')&&Array.isArray(t.fields)&&t.fields.every(f=>typeof f?.key==='string'&&typeof f.label==='string'));
+ }catch{}
+}
 const all=()=>[...base,...customs];
-let freeMode=false,started=false;
+let freeMode=false,started=false,languageChosen=false,missLanguageChoice='';
 const stepPanels=['choose-stage','facts-stage','review-stage'];
 const freeIds=['topic','audience','context','facts','action','date'];
 const freeKeys={topic:'email_topic',context:'main_point',facts:'confirmed_facts',action:'requested_action',date:'reply_date'};
@@ -254,8 +271,14 @@ const freeModels={
  concern:{title:'Raise a concern',en:['Concern','I would like to raise a concern about','Could you share your view on how we should address this?'],ar:['ملاحظة','أود لفت انتباهكم إلى','ما رأيكم في الخطوة المناسبة لمعالجة هذا الأمر؟']},
  reply:{title:'Reply to an enquiry',en:['Response','Thank you for your enquiry about','Please let me know if you would like more detail.'],ar:['رد على استفسار','شكرًا لاستفساركم بشأن','يرجى إبلاغي إذا رغبتم في مزيد من التفاصيل.']},
  invitation:{title:'Invitation',en:['Invitation','I would like to invite you to','Please let me know if you would like to attend.'],ar:['دعوة','يسرني دعوتكم إلى','يرجى إبلاغي إذا كنتم تودون الحضور.']},
+ handover:{title:'Handover and acknowledgment',en:['Handover','I’m handing over','Please confirm who will take this forward.'],ar:['تسليم المهام','أكتب إليكم لتسليم مهمة','يرجى تأكيد من سيتولى المتابعة.']},
+ recap:{title:'Recap and agreement',en:['Recap','I’m writing to recap','Please confirm the points above or send any corrections.'],ar:['ملخص','أكتب إليكم لتلخيص','يرجى تأكيد النقاط أعلاه أو إرسال أي تصحيح.']},
+ decision:{title:'Options and decision',en:['Decision','I would appreciate your decision on','Which option would you prefer?'],ar:['طلب قرار','أرجو التكرم بالبت في','أيّ الخيارات تفضّلون؟']},
  thanks:{title:'Thank-you',en:['Thank you','Thank you for',''],ar:['شكر','شكرًا لكم على','']}
 };
+const libraryModelNames={request:'Request and action',concern:'Issue and resolution',update:'Status update',proposal:'Proposal',followup:'Follow-up'};
+function savedModelName(key){return libraryModelNames[key]||freeModels[key]?.title||freeModels.general.title}
+function matchingModel(label){return Object.keys(freeModels).find(key=>savedModelName(key)===label||freeModels[key].title===label)||'general'}
 function freeData(){return Object.fromEntries(freeIds.map(k=>[k,byId('free-'+k).value.trim()]))}
 function ownParts(ar,reusable=false){
  const data=freeData(),lang=ar?'ar':'en',m=freeModels[byId('free-model').value]||freeModels.general;
@@ -273,14 +296,65 @@ function setFreeMode(on){
  byId('pick-library').hidden=!on;byId('free-panel').hidden=!on;
  byId('template-picker').hidden=on;byId('scenario-panel').hidden=on;byId('save-own').hidden=!on;
 }
-function startOwn(seed=''){
- if(!freeMode||seed&&seed!==byId('free-topic').value.trim()){
-  if(!confirmChange())return;
-  for(const k of freeIds)byId('free-'+k).value='';
-  byId('free-topic').value=seed;byId('free-model').value='general';manual=false;stale=false;sampleKeys=new Set();values=Object.create(null);
-  setFreeMode(true);language.options[1].disabled=false;generate();
+function startOwn(seed='',settings={}){
+ const lang=settings.language||language.value;
+ const existing=readDraftValue(draftSlot('@free',lang));
+ const differentTopic=seed!==''&&seed!==(existing?.free?.topic||'').trim();
+ const targetHasWork=existing&&(existing.edits||Object.values(existing.free||{}).some(value=>value.trim())||
+  existing.recipient||existing.reference||existing.terms||existing.signature||existing.freePack||existing.freeModel!=='general');
+ const leavingGuestDraft=!activeProfile&&!freeMode&&(manual||Object.values(values).some(value=>value.trim()));
+ if((differentTopic&&targetHasWork||leavingGuestDraft)&&!window.confirm('Replace the current draft and its brief?'))return;
+ const fresh=differentTopic||!existing;
+ saveDraft();
+ restoreDraft('@free',lang,2,differentTopic);
+ if(fresh){
+  byId('free-topic').value=seed;
+  if(settings.pack)byId('free-pack').value=settings.pack;
+  if(settings.model)byId('free-model').value=matchingModel(settings.model);
+  generate();
  }
  showPage('compose');showStep(2,false);byId('free-topic').focus();
+}
+const unresolvedField='⟦Choose field: ';
+function generalizeFacts(text,data,structure){
+ const tokens=new Map(),fieldValues=new Map();
+ for(const key of Object.keys(freeKeys)){
+  const value=data[key],field=freeKeys[key];
+  fieldValues.set(field,value);
+  if(value){
+   if(!tokens.has(value))tokens.set(value,[]);
+   tokens.get(value).push(field);
+  }
+ }
+ const alternatives=[...tokens.keys()].sort((a,b)=>b.length-a.length);
+ if(!alternatives.length)return text;
+ const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const pattern=new RegExp('\\{\\{[a-zA-Z][a-zA-Z0-9_]*\\}\\}|'+alternatives.map(escape).join('|'),'gu');
+ const beginsWord=/^[\p{L}\p{N}\p{M}_]/u,endsWord=/[\p{L}\p{N}\p{M}_]$/u;
+ const slots=structure.split('\n\n').map(template=>({
+  template,
+  plain:template.replace(/\{\{(\w+)\}\}/g,(match,key)=>fieldValues.get(key)??match)
+ }));
+ if(text===slots.map(slot=>slot.plain).join('\n\n'))return structure;
+ const paragraphs=text.split('\n\n');
+ let prefix=0,suffix=0;
+ while(prefix<Math.min(slots.length,paragraphs.length)&&slots[prefix].plain===paragraphs[prefix])prefix++;
+ while(suffix<Math.min(slots.length,paragraphs.length)-prefix&&slots[slots.length-1-suffix].plain===paragraphs[paragraphs.length-1-suffix])suffix++;
+ return paragraphs.map((paragraph,i)=>{
+  // Keep the original variable where an unchanged run still aligns, even if the writer inserted a paragraph.
+  if(i<prefix)return slots[i].template;
+  if(i>=paragraphs.length-suffix)return slots[slots.length-paragraphs.length+i].template;
+  if(paragraphs.length===slots.length&&slots[i].plain===paragraph)return slots[i].template;
+  const exact=slots.filter(slot=>slot.plain===paragraph);
+  if(exact.length===1)return exact[0].template;
+  return paragraph.replace(pattern,(match,at,source)=>{
+   const fields=tokens.get(match);
+   if(!fields||match.startsWith('{{'))return match;
+   const left=source.slice(Math.max(0,at-2),at),end=at+match.length,right=source.slice(end,end+2);
+   if(endsWord.test(left)&&beginsWord.test(match)||endsWord.test(match)&&beginsWord.test(right))return match;
+   return fields.length===1?'{{'+fields[0]+'}}':unresolvedField+fields.join(' or ')+'⟧';
+  });
+ }).join('\n\n');
 }
 function templateFromOwn(){
  const currentIsAr=body.lang==='ar',data=freeData();if(!data.topic)return;
@@ -290,12 +364,15 @@ function templateFromOwn(){
   let rawBody=body.value.trim(),rawSubject=subject.value.trim();
   if(lines.opening&&rawBody.startsWith(lines.opening+'\n\n'))rawBody=rawBody.slice(lines.opening.length+2);
   if(lines.signoff&&rawBody.endsWith('\n\n'+lines.signoff))rawBody=rawBody.slice(0,-(lines.signoff.length+2));
+  if(terms.value.trim()&&rawBody.endsWith('\n\n'+terms.value.trim()))rawBody=rawBody.slice(0,-(terms.value.trim().length+2));
   if(lines.ref&&rawSubject.endsWith(' | '+lines.ref))rawSubject=rawSubject.slice(0,-(lines.ref.length+3));
-  const found=Object.keys(freeKeys).filter(k=>data[k]).sort((a,b)=>data[b].length-data[a].length);
-  function generalize(str){for(const k of found)str=str.split(data[k]).join('{{'+freeKeys[k]+'}}');return str}
-  pair.subject=generalize(rawSubject);pair.body=generalize(rawBody);
+  pair.subject=generalizeFacts(rawSubject,data,pair.subject);pair.body=generalizeFacts(rawBody,data,pair.body);
  }
- openEditor({id:'free-draft',title:freeModels[byId('free-model').value].title+' email',pack:'My business',topic:freeModels[byId('free-model').value].title,model:freeModels[byId('free-model').value].title,subject:en.subject,body:en.body,subjectAr:ar.subject,bodyAr:ar.body},true);
+ openEditor({id:'free-draft',title:freeModels[byId('free-model').value].title+' email',pack:byId('free-pack').value||'My business',topic:freeModels[byId('free-model').value].title,model:savedModelName(byId('free-model').value),subject:en.subject,body:en.body,subjectAr:ar.subject,bodyAr:ar.body},true);
+ if([en.subject,en.body,ar.subject,ar.body].some(value=>value.includes(unresolvedField))){
+  byId('arabic-details').open=currentIsAr;
+  formError('A value matches more than one field. Replace each ⟦Choose field⟧ marker with the intended {{field_name}} or your own fixed wording.');
+ }
 }
 const unique=(items,key)=>[...new Set(items.map(t=>t[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 function option(value,title){const o=document.createElement('option');o.value=value;o.textContent=title;return o}
@@ -311,7 +388,7 @@ function showStep(number,focus=true){
   started=true;
   if(!freeMode&&scenario.value&&scenario.value!==template?.id){
    const first=all().find(item=>item.id===scenario.value);
-   if(first)chosenTemplate(first);
+   if(first)useTemplateContext(first);
   }
   updateState();
  }
@@ -320,6 +397,7 @@ function showStep(number,focus=true){
   if(Number(button.dataset.step)===number)button.setAttribute('aria-current','step');
   else button.removeAttribute('aria-current');
  }
+ stepNumber=number;saveDraft();
  if(focus){
   const heading=byId(selected).querySelector('h2');
   heading.focus({preventScroll:true});
@@ -333,6 +411,7 @@ function displayPage(target,focus=false){
   if(active)byId('nav-'+name).setAttribute('aria-current','page');
   else byId('nav-'+name).removeAttribute('aria-current');
  }
+ if(target!=='library')missLanguageChoice='';
  if(target==='library'){
   library();
   if(focus)byId('search').focus({preventScroll:true});
@@ -352,7 +431,7 @@ function showPage(target,focus=false){
 window.addEventListener('hashchange',()=>displayPage(pageFromHash(),true));
 function showLibrary(){showPage('library',true)}
 function fillLibraryFilters(){
- const list=all();options(byId('lib-pack'),unique(list,'pack'),'All packs');
+ const list=all();options(byId('free-pack'),unique(list,'pack'),'No business pack');options(byId('lib-pack'),unique(list,'pack'),'All packs');
  options(byId('lib-topic'),unique(list,'topic'),'All topics');
  options(byId('lib-model'),unique(list,'model'),'All models');
  for(const [id,key] of [['packs-list','pack'],['topics-list','topic'],['models-list','model']])byId(id).replaceChildren(...unique(list,key).map(v=>option(v,v)));
@@ -360,7 +439,9 @@ function fillLibraryFilters(){
 }
 function chosenTemplate(t){
  if(!t)return;
- const list=all();options(pack,unique(list,'pack'),'All packs',t.pack);options(model,unique(list.filter(i=>i.pack===t.pack),'model'),'All models','');
+ const list=all(),filter=byId('library').hidden?model.value:byId('lib-model').value;
+ options(pack,unique(list,'pack'),'All packs',t.pack);
+ options(model,unique(list.filter(i=>i.pack===t.pack),'model'),'All models',filter===t.model?filter:'');
  chooseScenarioList(t.id);setTemplate(t);
 }
 function chooseScenarioList(preferred){
@@ -371,28 +452,69 @@ function chooseScenarioList(preferred){
  return selected;
 }
 function confirmChange(){const hasInput=freeMode?Object.values(freeData()).some(Boolean):sampleKeys.size||Object.values(values).some(v=>v.trim());return !(manual||hasInput)||window.confirm('Replace the current draft and its brief?')}
+let exampleMatches=new Map(),verifiedExamples=new Map(),savedExampleValues=new Map();
+function resetExamples(){
+ sampleKeys.clear();exampleMatches.clear();verifiedExamples.clear();savedExampleValues.clear();
+}
+function exampleValue(field){return (language.value==='ar'&&field.exampleAr)||field.example||''}
+function exampleInText(value,text){
+ const word=/[\p{L}\p{M}\p{N}_]/u;
+ for(let pos=text.indexOf(value);pos>=0;pos=text.indexOf(value,pos+value.length)){
+  const before=text[pos-1]||'',after=text[pos+value.length]||'';
+  if(!(word.test(value[0])&&word.test(before))&&!(word.test(value.at(-1))&&word.test(after)))return true;
+ }
+ return false;
+}
+function refreshExamples(){
+ sampleKeys=new Set();exampleMatches=new Map();
+ if(freeMode||!template)return;
+ const editedText=manual?subject.value+'\n'+body.value:'';
+ for(const field of template.fields){
+  const key=field.key,input=(values[key]||'').trim();
+  const candidates=new Set([field.example,field.exampleAr,...(savedExampleValues.get(key)||[])].filter(Boolean));
+  const present=[...candidates].filter(value=>input===value||editedText&&exampleInText(value,editedText));
+  const verified=verifiedExamples.get(key)||[];
+  if(!restoring)verifiedExamples.set(key,verified.filter(value=>present.includes(value)));
+  const pending=present.filter(value=>!verified.includes(value));
+  if(pending.length){sampleKeys.add(key);exampleMatches.set(key,pending)}
+ }
+}
+function restoreExampleMap(record){
+ const result=new Map();
+ for(const field of template?.fields||[]){
+  const vals=record?.[field.key];
+  if(Array.isArray(vals))result.set(field.key,vals.filter(v=>typeof v==='string'&&v.trim()));
+ }
+ return result;
+}
 function setTemplate(t){
- setFreeMode(false);template=t;values=Object.create(null);manual=false;stale=false;sampleKeys=new Set();
-  const ar=Boolean(t.subjectAr&&t.bodyAr);language.options[1].disabled=!ar;if(!ar)language.value='en';
+ setFreeMode(false);template=t;values=Object.create(null);manual=false;stale=false;resetExamples();
+ const ar=Boolean(t.subjectAr&&t.bodyAr);
+ language.options[1].disabled=!ar;
+ if(!ar){language.value='en';draftLanguage='en'}
  const details=byId('details');details.replaceChildren();
  for(const f of t.fields){
   const label=document.createElement('label');label.className='form-label';label.append(document.createTextNode(f.label));
-  const inp=document.createElement('input');inp.dataset.field=f.key;inp.dir='auto';inp.autocomplete='off';inp.placeholder=f.example||'Enter '+f.label.toLowerCase();label.append(inp);details.append(label);
-  inp.addEventListener('input',()=>{values[f.key]=inp.value;sampleKeys.delete(f.key);briefChanged()});
+  const inp=document.createElement('input');inp.dataset.field=f.key;inp.dir='auto';inp.autocomplete='off';inp.placeholder=exampleValue(f)||'Enter '+f.label.toLowerCase();label.append(inp);details.append(label);
+  inp.addEventListener('input',()=>{if((values[f.key]||'').trim()!==inp.value.trim())verifiedExamples.delete(f.key);values[f.key]=inp.value;briefChanged()});
  }
  byId('sample').hidden=!t.fields.some(f=>f.example);
  byId('field-hint').textContent=t.fields.length?'Enter the details to use in your email.':'This template has no variable fields. Edit the draft directly.';
  generate();
 }
 function settingsChanged(control){
- if(control===pack)options(model,unique(all().filter(t=>!pack.value||pack.value===t.pack),'model'),'All models','');
+ if(control===pack)options(model,unique(all().filter(t=>!pack.value||pack.value===t.pack),'model'),'All models',model.value);
  chooseScenarioList(control===scenario?scenario.value:null);
+}
+function useTemplateContext(t){
+ if(activeProfile)restoreDraft(t.id,language.value,2);
+ else chosenTemplate(t);
 }
 function useScenario(t){
  if(!t)return;
  if(freeMode||template?.id!==t.id){
-  if(!confirmChange())return;
-  chosenTemplate(t);
+  if(!activeProfile&&!confirmChange())return;
+  useTemplateContext(t);
  }
  showPage('compose');showStep(2);
 }
@@ -415,6 +537,130 @@ function fillQuickChoices(){
   byId('quick-choices').append(button);
  }
 }
+function draftSlot(scenarioId,lang){
+ const owner=activeProfile?.id||'';
+ return 'nasaq.et.draft.v1.'+JSON.stringify([owner,scenarioId,lang]);
+}
+function cursorKey(){return 'nasaq.et.draft.cursor.v1.'+(activeProfile?.id||'')}
+function currentScenario(){return freeMode?'@free':template?.id||''}
+function readDraftValue(key){
+ if(memoryDrafts.has(key))return memoryDrafts.get(key);
+ if(!activeProfile)return null;
+ try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+}
+function writeDraftValue(key,value){
+ const previous=memoryDrafts.get(key);
+ if(previous&&JSON.stringify(previous)===JSON.stringify(value))return;
+ memoryDrafts.set(key,value);
+ if(!activeProfile)return;
+ try{localStorage.setItem(key,JSON.stringify(value))}
+ catch{if(!storageWarned){announce('Draft retained in this tab. Browser storage is unavailable.');storageWarned=true}}
+}
+function saveDraft(){
+ if(restoring||!currentScenario())return;
+ const key=draftSlot(currentScenario(),draftLanguage);
+ const data={tone:tone.value,recipient:recipient.value,reference:reference.value,
+  signature:signatureEdited||!activeProfile?signature.value:null,terms:termsEdited?terms.value:null,
+  values:{...values},sampleKeys:[...sampleKeys].filter(key=>exampleMatches.get(key).includes((values[key]||'').trim())),
+  sampleValues:Object.fromEntries([...exampleMatches,...savedExampleValues]),verifiedExamples:Object.fromEntries(verifiedExamples),started};
+ if(freeMode){
+  data.free=Object.fromEntries(freeIds.map(k=>[k,byId('free-'+k).value]));
+  data.freeModel=byId('free-model').value;
+  data.freePack=byId('free-pack').value;
+ }
+ if(manual)data.edits={subject:subject.value,body:body.value,stale};
+ writeDraftValue(key,data);
+ writeDraftValue(cursorKey(),{scenarioId:currentScenario(),language:draftLanguage,step:stepNumber});
+}
+function refreshDefaults(){
+ if(!signatureEdited)signature.value=activeProfile?.signatures?.[draftLanguage]||'';
+ if(!termsEdited)terms.value=activeProfile?.terms?.[currentScenario()]?.[draftLanguage]||'';
+}
+let refiner=null,refinerScope='';
+function currentRefinerScope(){
+ return JSON.stringify([activeProfile?.id||'',currentScenario(),language.value,body.lang]);
+}
+function selectedEmailFacts(){
+ const embedded=value=>value.trim()&&body.value.includes(value.trim())?value.trim():'';
+ const fields=freeMode?freeData():Object.fromEntries(Object.entries(values).filter(([key,value])=>value.trim()&&!exampleMatches.get(key)?.includes(value.trim())));
+ const exampleFields=freeMode?{}:Object.fromEntries(Object.entries(values).filter(([key,value])=>exampleMatches.get(key)?.includes(value.trim())));
+ return {fields,exampleFields,audience:(freeMode?byId('free-audience').value.trim():'')||recipient.value.trim(),
+  reference:reference.value.trim(),signature:embedded(signature.value),terms:activeProfile?embedded(terms.value):''};
+}
+function resetRefiner(){
+ refiner?.unmount();
+ refinerScope=currentRefinerScope();
+ if(window.ET_AI?.mount){
+  refiner=window.ET_AI.mount(byId('et-ai'),{
+   getDraft:()=>({subject:subject.value,body:body.value,language:body.lang||language.value}),
+   getContext:selectedEmailFacts,
+   setDraft:revision=>{subject.value=revision.subject;body.value=revision.body;manual=true;updateState();announce('Revision applied to your draft')}
+  });
+ }else byId('ai-wrap').hidden=true;
+}
+function restoreDraft(id,lang,requestedStep,fresh=false){
+ restoring=true;
+ const scenarioTemplate=all().find(t=>t.id===id)||all()[0];
+ const own=id==='@free'||!scenarioTemplate;
+ draftLanguage=lang==='ar'&&(own||scenarioTemplate.subjectAr&&scenarioTemplate.bodyAr)?'ar':'en';
+ language.value=draftLanguage;
+ for(const k of freeIds)byId('free-'+k).value='';
+ byId('free-model').value='general';
+ if(own){
+  setFreeMode(true);language.options[1].disabled=false;manual=false;stale=false;resetExamples();values=Object.create(null);
+  byId('details').replaceChildren();
+ }else chosenTemplate(scenarioTemplate);
+ const saved=fresh?{}:readDraftValue(draftSlot(currentScenario(),draftLanguage))||{};
+ started=saved.started===true||requestedStep>1;
+ tone.value=['professional','warm','direct'].includes(saved.tone)?saved.tone:'professional';
+ recipient.value=typeof saved.recipient==='string'?saved.recipient:'';
+ reference.value=typeof saved.reference==='string'?saved.reference:'';
+ signatureEdited=typeof saved.signature==='string';termsEdited=typeof saved.terms==='string';
+ signature.value=signatureEdited?saved.signature:'';
+ terms.value=termsEdited?saved.terms:'';
+ byId('profile-terms-wrap').hidden=!activeProfile;
+ refreshDefaults();
+ if(own){
+  for(const k of freeIds)byId('free-'+k).value=typeof saved.free?.[k]==='string'?saved.free[k]:'';
+  byId('free-pack').value=saved.freePack||'';
+  if(Object.hasOwn(freeModels,saved.freeModel))byId('free-model').value=saved.freeModel;
+ }else{
+  for(const inp of byId('details').querySelectorAll('[data-field]')){
+   const key=inp.dataset.field;
+   inp.value=typeof saved.values?.[key]==='string'?saved.values[key]:'';
+   values[key]=inp.value;
+  }
+  savedExampleValues=restoreExampleMap(saved.sampleValues);
+  verifiedExamples=restoreExampleMap(saved.verifiedExamples);
+  for(const key of Array.isArray(saved.sampleKeys)?saved.sampleKeys:[]){
+   if(Object.hasOwn(values,key)&&values[key].trim())savedExampleValues.set(key,[...new Set([...(savedExampleValues.get(key)||[]),values[key].trim()])]);
+  }
+ }
+ generate();
+ if(typeof saved.edits?.subject==='string'&&typeof saved.edits?.body==='string'){
+  subject.value=saved.edits.subject;body.value=saved.edits.body;manual=true;stale=saved.edits.stale===true;updateState();
+ }
+ showStep([1,2,3].includes(requestedStep)?requestedStep:1,false);
+ profileManager?.refresh();
+ resetRefiner();
+ restoring=false;
+}
+function changeProfile(next){
+ if(activeProfile&&next?.id===activeProfile.id){
+  activeProfile=next;
+  const oldSign=signature.value,oldTerms=terms.value;
+  refreshDefaults();
+  if(oldSign!==signature.value||oldTerms!==terms.value)briefChanged();
+  return;
+ }
+ const id=currentScenario(),lang=draftLanguage,step=stepNumber;
+ saveDraft();activeProfile=next;loadCustoms();
+ fillLibraryFilters();clearFilters();
+ const cursor=readDraftValue(cursorKey())||{};
+ const available=id==='@free'||all().some(t=>t.id===id);
+ restoreDraft(available?id:cursor.scenarioId,lang,step);
+ saveDraft();
+}
 function briefChanged(){if(manual){stale=true;updateState()}else generate()}
 function replaceTokens(str){
  const map=new Map(template.fields.map(f=>[f.key,f.label]));
@@ -431,11 +677,12 @@ function generate(){
  const {opening,signoff,ref}=framing(ar);
  const parts=freeMode?ownParts(ar):{subject:replaceTokens(ar?template.subjectAr:template.subject),body:replaceTokens(ar?template.bodyAr:template.body)};
  subject.value=parts.subject&&ref&&!parts.subject.includes(ref)?parts.subject+' | '+ref:parts.subject;
- body.value=parts.body?[opening,parts.body,signoff].filter(Boolean).join('\n\n'):'';
+ body.value=parts.body?[opening,parts.body,activeProfile?terms.value.trim():'',signoff].filter(Boolean).join('\n\n'):'';
  [subject,body].forEach(el=>{el.dir=ar?'rtl':'ltr';el.lang=ar?'ar':'en'});
  manual=false;stale=false;updateState();
 }
 function updateState(){
+ refreshExamples();
  const matches=(subject.value+' '+body.value).match(/⟦[^⟧]*⟧|\{\{[^}]*\}\}/g)||[];const missing=new Set(matches).size;
  const factName=freeMode?(byId('free-topic').value.trim()||'Your own topic'):(template?.title||'Choose a scenario');
  byId('choice-status').textContent=started?factName:'Select a starting point';
@@ -458,13 +705,25 @@ function updateState(){
  }
  if(stale)messages.push('Your brief changed. Rebuild when you want those changes to replace your edits.');
  if(missing)messages.push('Complete '+missing+' bracketed '+(missing===1?'detail':'details')+' in the brief or replace the ⟦placeholders⟧ in your draft.');
- if(sampleKeys.size)messages.push('This draft contains example details. Replace them with the actual facts before sending.');
+ const ar=body.lang==='ar',confirmExamples=byId('confirm-examples');
+ confirmExamples.hidden=!sampleKeys.size;
+ confirmExamples.textContent=ar?'تأكيد صحة هذه القيم':'Confirm these example values are correct';
+ if(sampleKeys.size)messages.push(ar?'تتضمن المسودة قيماً توضيحية. عند النسخ أو التنزيل، تُميّز الرسالة بأنها مسودة توضيحية. استبدل هذه القيم أو أكّد صحتها.':'This draft contains example details. Copied and downloaded emails carry an example label until you replace or confirm the matching values.');
  note.textContent=messages.join(' ');note.hidden=!messages.length;byId('rebuild-wrap').hidden=!manual;
  const disable=!subject.value.trim()||!body.value.trim()||missing>0;byId('copy').disabled=disable;byId('download').disabled=disable;
  if(!started)byId('facts-status').textContent='Add message details';
+ if(!restoring){
+  if(refinerScope!==currentRefinerScope())resetRefiner();
+  else refiner?.draftChanged();
+ }
+ saveDraft();
  byId('review-status').textContent=!started?'Check the wording':stale?'Brief changed':sampleKeys.size?'Review example details':missing?missing+' open '+(missing===1?'detail':'details'):disable?'Waiting for a topic':'Ready to review';
 }
-function draftText(){return (body.lang==='ar'?'الموضوع: ':'Subject: ')+subject.value.trim()+'\n\n'+body.value.trim()}
+function draftText(){
+ const ar=body.lang==='ar';
+ const marker=sampleKeys.size?(ar?'مسودة توضيحية. تحقّق من القيم المستخدمة قبل الإرسال.':'Example draft. Verify the sample details before sending.')+'\n\n':'';
+ return marker+(ar?'الموضوع: ':'Subject: ')+subject.value.trim()+'\n\n'+body.value.trim();
+}
 async function copy(){
  const str=draftText();try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(str);announce('Email copied');return}catch{}
  const temp=document.createElement('textarea');temp.value=str;temp.style.position='fixed';temp.style.left='-10000px';document.body.append(temp);temp.select();let ok=false;
@@ -475,6 +734,13 @@ function download(){
  a.href=url;a.download='NASAQ-Email-'+(freeMode?'custom-topic':template?.id||'draft').replace(/[^a-z0-9_-]/gi,'-')+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);announce('Email downloaded');
 }
 function makeEl(tag,text,cls){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el}
+function suggestedLanguage(query){
+ if(missLanguageChoice)return missLanguageChoice;
+ if(activeProfile||started||languageChosen)return language.value;
+ const arabic=(query.match(/\p{Script=Arabic}/gu)||[]).length;
+ const latin=(query.match(/\p{Script=Latin}/gu)||[]).length;
+ return arabic>latin?'ar':language.value;
+}
 function library(){
  const search=byId('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);const p=byId('lib-pack').value,m=byId('lib-model').value,topic=byId('lib-topic').value;
  const results=all().filter(t=>{const txt=[t.title,t.pack,t.topic,t.model,t.subject,t.subjectAr||'',[].concat(t.keywords||[]).join(' ')].join(' ').toLowerCase();return (!p||p===t.pack)&&(!m||m===t.model)&&(!topic||topic===t.topic)&&search.every(w=>txt.includes(w))});
@@ -483,12 +749,20 @@ function library(){
   const card=makeEl('article',null,'template-card');card.append(makeEl('p',t.pack,'pack'),makeEl('h3',t.title),makeEl('p',t.topic+' · '+t.model,'smalltext'));
   const actions=makeEl('div',null,'lib-action'),group=makeEl('div',null,'group');
   const edit=makeEl('button',t.id.startsWith('custom-')?'Edit':'Customize','tiny');edit.addEventListener('click',()=>openEditor(t));group.append(edit);
-  const use=makeEl('button','Use template','tiny');use.addEventListener('click',()=>useScenario(t));group.append(use);
+  const use=makeEl('button','Use template','tiny');use.dataset.useTemplate=t.id;use.addEventListener('click',()=>useScenario(t));group.append(use);
   actions.append(makeEl('span',t.subjectAr&&t.bodyAr?'EN / AR':'EN','smalltext'),group);card.append(actions);grid.append(card);
  }
  if(!results.length){
   const empty=makeEl('div',null,'empty');empty.append(makeEl('p','No matching templates. Start a draft using your search as the topic.'));
-  const start=makeEl('button','Start with my own topic','primary');start.style.marginTop='10px';start.addEventListener('click',()=>startOwn(byId('search').value.trim()));empty.append(start);grid.append(empty);
+  const actions=makeEl('div',null,'miss-actions');
+  const label=makeEl('label','Draft language','form-label'),lang=makeEl('select');
+  lang.id='miss-language';lang.append(option('en','English'),option('ar','العربية'));
+  lang.value=suggestedLanguage(byId('search').value);
+  lang.onchange=()=>{missLanguageChoice=lang.value};
+  label.append(lang);
+  const start=makeEl('button','Start with my own topic','primary');start.id='miss-start';
+  start.addEventListener('click',()=>startOwn(byId('search').value.trim(),{language:lang.value,pack:p,model:m}));
+  actions.append(label,start);empty.append(actions);grid.append(empty);
  }
  const more=byId('more');more.hidden=results.length<=pageSize;more.textContent='Show '+Math.min(24,Math.max(0,results.length-pageSize))+' more';
 }
@@ -508,17 +782,23 @@ function saveCustom(event){
  for(const [el,key] of [['title','title'],['pack','pack'],['topic','topic'],['model','model'],['subject','subject'],['body','body'],['subject-ar','subjectAr'],['body-ar','bodyAr']])t[key]=byId('edit-'+el).value.trim();
  if([t.title,t.pack,t.topic,t.model,t.subject,t.body].some(v=>!v))return formError('Complete each required field with text.');
  if(Boolean(t.subjectAr)!==Boolean(t.bodyAr))return formError('Add both Arabic fields or clear both.');
- const text=[t.subject,t.body,t.subjectAr,t.bodyAr].join(' ');const token=/\{\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}\}/g;
+ const text=[t.subject,t.body,t.subjectAr,t.bodyAr].join(' ');
+ if(text.includes(unresolvedField))return formError('Resolve each ⟦Choose field⟧ marker before saving the template.');
+ const token=/\{\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}\}/g;
  if(/\{\{|\}\}/.test(text.replace(token,'')))return formError('Use matched tokens such as {{project_name}}. Start with a letter and use letters, numbers or underscores.');
  const known=new Map(all().flatMap(i=>i.fields).map(f=>[f.key,f]));t.fields=[...new Set(Array.from(text.matchAll(token),m=>m[1]))].map(key=>known.get(key)||{key,label:(key[0].toUpperCase()+key.slice(1)).replace(/_/g,' ')});
- const next=[...customs.filter(c=>c.id!==t.id),t];try{localStorage.setItem(storeKey,JSON.stringify(next))}catch{return formError('This browser could not save the template. Check local storage permissions or free up space.')}
+ const next=[...customs.filter(c=>c.id!==t.id),t];try{localStorage.setItem(customKey(),JSON.stringify(next))}catch{return formError('This browser could not save the template. Check local storage permissions or free up space.')}
  customs=next;fillLibraryFilters();byId('editor').close();
- if(!freeMode&&template?.id===t.id){
-  const saved={subject:subject.value,body:body.value,values,manual,sampleKeys};
+ if(!freeMode&&template?.id===t.id&&activeProfile&&draftLanguage==='ar'&&!t.bodyAr){
+  restoreDraft(t.id,'en',stepNumber);
+  saveDraft();
+ }else if(!freeMode&&template?.id===t.id){
+  const saved={subject:subject.value,body:body.value,values,manual,verifiedExamples:new Map(verifiedExamples),sampleValues:new Map(savedExampleValues)};
   chosenTemplate(t);
   for(const inp of byId('details').querySelectorAll('input')){
    const key=inp.dataset.field;inp.value=saved.values[key]||'';values[key]=inp.value;
-   if(saved.sampleKeys.has(key))sampleKeys.add(key);
+   if(saved.verifiedExamples.has(key))verifiedExamples.set(key,saved.verifiedExamples.get(key));
+   if(saved.sampleValues.has(key))savedExampleValues.set(key,saved.sampleValues.get(key));
   }
   if(saved.manual){subject.value=saved.subject;body.value=saved.body;manual=true;stale=true;updateState()}else generate();
  }else if(!template&&!freeMode){byId('nav-compose').disabled=false;chosenTemplate(t)}
@@ -530,24 +810,61 @@ for(const button of document.querySelectorAll('[data-step], [data-goto]'))button
 byId('use-selected').onclick=()=>useScenario(all().find(t=>t.id===scenario.value));
 byId('nav-library').onclick=showLibrary;byId('browse').onclick=showLibrary;
 for(const el of [pack,model,scenario])el.onchange=()=>settingsChanged(el);
-for(const el of [language,tone])el.onchange=briefChanged;
-for(const el of [recipient,signature,reference])el.oninput=briefChanged;
+language.onchange=()=>{
+ languageChosen=true;const next=language.value;
+ if(activeProfile){saveDraft();restoreDraft(currentScenario(),next,stepNumber);saveDraft()}
+ else{
+  draftLanguage=next;verifiedExamples.clear();
+  for(const [i,inp] of Array.from(byId('details').querySelectorAll('input')).entries()){
+   const f=template.fields[i];inp.placeholder=exampleValue(f)||'Enter '+f.label.toLowerCase();
+  }
+  briefChanged();
+ }
+};
+tone.onchange=briefChanged;
+for(const el of [recipient,reference])el.oninput=briefChanged;
+signature.oninput=()=>{signatureEdited=true;briefChanged()};
+terms.oninput=()=>{termsEdited=true;briefChanged()};
 for(const el of [subject,body])el.oninput=()=>{manual=true;updateState()};
-byId('sample').onclick=()=>{if((manual||Object.values(values).some(v=>v.trim()))&&!window.confirm('Replace these scenario details with examples and rebuild the draft?'))return;for(const [i,inp] of Array.from(byId('details').querySelectorAll('input')).entries()){const f=template.fields[i];inp.value=f.example||'';values[f.key]=inp.value;if(inp.value)sampleKeys.add(f.key)}generate()};
+byId('sample').onclick=()=>{if((manual||Object.values(values).some(v=>v.trim()))&&!window.confirm('Replace these scenario details with examples and rebuild the draft?'))return;resetExamples();for(const [i,inp] of Array.from(byId('details').querySelectorAll('input')).entries()){const f=template.fields[i];inp.value=exampleValue(f);values[f.key]=inp.value}generate()};
+byId('confirm-examples').onclick=()=>{
+ for(const [key,matches] of exampleMatches)verifiedExamples.set(key,[...new Set([...(verifiedExamples.get(key)||[]),...matches])]);
+ updateState();byId('copy').focus();
+};
 byId('rebuild').onclick=()=>{if(window.confirm('Replace the edited draft with the current brief?'))generate()};
 byId('copy').onclick=copy;byId('download').onclick=download;
 for(const el of elems(['lib-pack','lib-model','lib-topic','search']))el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>{pageSize=24;library()});
 byId('free-model').replaceChildren(...Object.entries(freeModels).map(([key,v])=>option(key,v.title)));
-byId('free-model').onchange=briefChanged;for(const k of freeIds)byId('free-'+k).oninput=briefChanged;
+byId('free-pack').onchange=saveDraft;byId('free-model').onchange=briefChanged;for(const k of freeIds)byId('free-'+k).oninput=briefChanged;
+byId('search').onkeydown=event=>{
+ if(event.key!=='Enter'||event.isComposing)return;
+ const match=byId('cards').querySelector('#miss-language, [data-use-template]');
+ if(match){event.preventDefault();match.focus()}
+};
 byId('start-own').onclick=()=>startOwn();byId('switch-library').onclick=showLibrary;byId('save-own').onclick=templateFromOwn;
 byId('reset-filter').onclick=clearFilters;byId('more').onclick=()=>{pageSize+=24;library()};
 byId('new-template').onclick=()=>openEditor();byId('close-editor').onclick=()=>byId('editor').close();byId('template-form').onsubmit=saveCustom;
-byId('delete-template').onclick=()=>{if(!editingId||!window.confirm('Delete this saved template from this browser?'))return;const next=customs.filter(t=>t.id!==editingId);try{localStorage.setItem(storeKey,JSON.stringify(next))}catch{return formError('Could not update local storage.')}customs=next;fillLibraryFilters();if(!freeMode&&template?.id===editingId&&all().length)chosenTemplate(all()[0]);byId('editor').close();clearFilters();announce('Template deleted')};
-fillLibraryFilters();
-const initial=all().find(t=>/nasaq/i.test(t.pack))||all()[0];if(initial)chosenTemplate(initial);else startOwn();
+byId('delete-template').onclick=()=>{
+ if(!editingId||!window.confirm('Delete this saved template from this browser?'))return;
+ const next=customs.filter(t=>t.id!==editingId);
+ try{localStorage.setItem(customKey(),JSON.stringify(next))}catch{return formError('Could not update local storage.')}
+ customs=next;fillLibraryFilters();
+ if(!freeMode&&template?.id===editingId&&all().length){
+  if(activeProfile){restoreDraft(all()[0].id,draftLanguage,1);saveDraft()}
+  else chosenTemplate(all()[0]);
+ }
+ byId('editor').close();clearFilters();announce('Template deleted');
+};
+profileManager=window.ET_PROFILES?.mount(byId('business-profiles'),{
+ getTemplates:all,getScenarioId:()=>freeMode?'':template?.id||'',onChange:changeProfile
+});
+activeProfile=profileManager?.active()||null;
+loadCustoms();fillLibraryFilters();
+const initial=all().find(t=>/nasaq/i.test(t.pack))||all()[0];
+const cursor=activeProfile?readDraftValue(cursorKey()):null;
+restoreDraft(cursor?.scenarioId||initial?.id||'@free',cursor?.language,cursor?.step);
 fillQuickChoices();
 displayPage(pageFromHash());
-if(window.ET_AI?.mount){window.ET_AI.mount(byId('et-ai'),{getDraft:()=>({subject:subject.value,body:body.value,language:body.lang||language.value}),setDraft:revision=>{subject.value=revision.subject;body.value=revision.body;manual=true;updateState();announce('Revision applied to your draft')}})}else{byId('ai-wrap').hidden=true}
 })();
 </script>
 </body>
