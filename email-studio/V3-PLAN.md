@@ -8,6 +8,36 @@ The composer opens at `/ET` or `/ET/`. Use **Find a scenario** to enter English,
 
 Try `ss-drawing`, a quotation follow-up, or an Arabic search for a supplier payment. Try an unrelated subject and carry the query into a custom draft. Test changes with an edited draft open. Offer the writer a way to retain their edit before switching. Build with `node scripts/build-email-studio.mjs`. The generated portable file is `public/ET/index.html`.
 
+## Stage 2 benchmark edition 3.1
+
+Open the Stage 2 route planner in Build runs. No saved run is required to browse. The planning register contains 44 routes and 12 writing methods. Search a route ID or a phrase in English or Arabic. Each card identifies its nearest released family, a decision owner, the supporting facts and what happens next. Open **Compare published template** in the card to read the actual approved English and Arabic subjects and bodies with their field placeholders.
+
+| Lane | Routes | Prospective new | Extend | Reuse |
+| --- | ---: | ---: | ---: | ---: |
+| Sales and customer success | 12 | 6 | 3 | 3 |
+| Marketing and retention | 12 | 8 | 2 | 2 |
+| Operations and service | 12 | 6 | 3 | 3 |
+| Cross-functional approvals | 8 | 5 | 1 | 2 |
+| Total | 44 | 25 | 9 | 10 |
+
+The 25 proposed families form a reviewable batch. If all pass a duplicate, evidence, language and release check, the total would reach 206. The ten reuses improve findability and the nine extensions change an existing decision path. Neither adds to the family count. The 1,200 goal leaves 1,019 additional distinct families at the current published baseline. Contributions to that goal are counted only at release.
+
+Use the assistant commands `ET BENCHMARK`, `ET MAP`, `ET WRITE VARIANTS` and `ET RANK` in the embedded master prompt. To find the complete plan register see [planning-routes.json](planning-routes.json). New scenarios stay in planning until reviewed. The branch’s approved composer still has 181 families.
+
+### Which practices informed the expansion
+
+| Benchmark | Practice adapted for Email Studio |
+| --- | --- |
+| [HubSpot](https://knowledge.hubspot.com/sequences/unenroll-from-sequence) and [Gainsight](https://support.gainsight.com/docs/success-plan-faqs) | End a follow-up when the reader replies or a meeting is booked. Track the owner and agreed customer outcome after the sale. |
+| [Klaviyo](https://help.klaviyo.com/hc/en-us/articles/115003872251) and [Mailchimp](https://mailchimp.com/help/create-ab-tests/) | Tie a restock notice to the requested variant. For a campaign comparison, vary a single copy element. |
+| [Zendesk](https://support.zendesk.com/hc/en-us/articles/4408832783642-Building-macro-action-statements) and [Statuspage](https://support.atlassian.com/statuspage/docs/create-an-incident/) | Separate internal assignment, customer-facing status, partial recovery and resolution. |
+| [Asana](https://help.asana.com/s/article/giving-feedback-and-approvals?language=en_US) and [Jira Service Management](https://support.atlassian.com/jira-service-management-cloud/docs/what-are-approvals/) | Route revisions to their owners and require a recorded approval to advance the workflow. |
+| [Really Good Emails](https://reallygoodemails.com/templates) and [Litmus](https://www.litmus.com/blog/litmus-101-a-how-to-on-previews-pre-send-checks) | Offer multiple discovery categories and inspect a campaign proof with Arabic, links and mobile rendering. |
+
+### Retrieval pilot and decision
+
+The 24 supported original EN/AR sentence requests focused on payment versus release, stock reassignment versus collection, and service intake versus repair authorization. Six other queries deliberately fell outside the catalog. The v3.0 metadata finder returned no results on any of the thirty. BM25 with bilingual bodies and a 50% term gate retrieved 5 of 24 in the top three. Removing the gate, tested as a follow-up diagnostic, found 20 of 24 in the top three and returned incorrect suggestions on all six controls. Keep automated selection disabled for the diagnostic. Compare a clarification step with an independently calibrated confidence threshold on new queries before changing the approved finder.
+
 ## Proposed next increments
 
 | Pilot window | Owner | Product change | Acceptance evidence |

@@ -69,6 +69,7 @@
     <label class="rw-import">Import backup<input id="run-import" aria-label="Import backup" type="file" accept=".json,application/json"></label>
       <button id="run-prompt" type="button">Download master prompt</button></div>
     <p class="rw-help" id="run-release"></p>
+    <details id="run-route-planner"></details>
     <details id="run-start-panel"><summary>Start a new run</summary><form id="run-start-form" class="rw-toolbar">
       <label class="rw-field">Run name<input id="run-name" maxlength="150" required placeholder="Distributor and service emails"></label>
       <label class="rw-field">Starting stage<select id="run-start-stage"></select></label>
@@ -96,6 +97,7 @@
         </section>
       </div>
     </div>`;
+  window.ET_ROUTE_PLANNER.mount(byId('route-planner'), window.ET_CATALOG, window.ET_PLANNING_DATA);
   root.querySelectorAll('#run-current > *').forEach(e => { e.style.marginBottom = '12px'; });
   byId('start-stage').replaceChildren(...stages.map(([name], i) => option((i + 1) + '. ' + name, i + 1)));
 

@@ -1,5 +1,5 @@
 NASAQ EMAIL STUDIO | MASTER PROMPT
-Edition 3.0 | Product route https://nasaqfb.com/ET
+Edition 3.1 | Product route https://nasaqfb.com/ET
 
 Use this prompt with a coding or writing agent in ChatGPT, Claude or another workspace. Its job is to build and maintain an English–Arabic email studio that helps someone turn a real business situation into an accurate email with a clear next action. Carry out the work, test it, and save a recoverable record.
 
@@ -86,6 +86,134 @@ Fictional contrast for QA. A customer wants to arrange pickup of order P-410. Th
 Proposed creative controls. Before offering creative variants, identify the audience, relationship, campaign eligibility, one desired action and the facts supporting the offer. Give the writer two genuinely different approaches when appropriate. In a fictional event invitation, the subject can highlight the demonstration or ask what the visitor would like to test. Keep the same stand, slots and call to action. Equivalent actions include “Which time suits you for a demonstration at stand B12?” and “أيّ الموعدين يناسبكم لحضور عرض توضيحي في الجناح B12؟” when two slots are confirmed. For a release notice or overdue invoice, concentrate on status, evidence and ownership. Preview wording changes and let the writer choose.
 
 Proposed AI evaluation. Use the local finder as the baseline. Compare any semantic reranker on identical held-out tasks from English, Arabic and mixed-language users. Include exact IDs, similar families with different evidence, missing facts, ambiguous intent, multi-recipient messages and an unfamiliar sector. Score correct first choice, acceptable top three, clarification or custom selection, factual preservation and bilingual parity. Record denominators, response time, model cost and failures by language. A proposal that introduces an unsupported price, authorization or date fails its critical case. Evaluate optional model use against the baseline before enabling it. Any automatic eligibility rules, creative comparison controls and hosted routing require a separate implementation and verification record.
+
+STAGE 2 WORKING BRIEF | V3.1 DISCOVERY, ROUTING AND CREATIVE WRITING
+
+A scenario begins with a reader who can take a specific action. Capture what happened, what the writer knows, who can decide, what that person should do and what happens after the reply. A release number, isolated keyword or writing tone cannot establish the decision. Use the following commands as instructions to the assistant reading this prompt. Tell the user which work you actually completed. The composer’s supported controls, external services and publication status come from the verified build.
+
+Start with RUN ET STAGE 2. It can execute the four passes below in order, or the user can choose one pass by name.
+
+ET BENCHMARK <lane or workflow>
+Open the current official product documentation for the closest real workflow and inspect at least one relevant business case or clearly labeled fictional test. Record the URL, access date, observed mechanism, audience, key state change, an original adaptation and one limitation. Example: an inbound reply ends the prospecting reminder for its owner. An automatic absence message is a different event. Use this to plan the branching logic. Describe a vendor capability as a benchmark; record NASAQ implementation separately. Count a frequency as observed only when the evidence includes a denominator and collection period. If evidence is missing, label the idea provisional. Output a benchmark ledger and a list of unanswered discovery questions.
+
+ET MAP <planning ID, scenario, or lane>
+Compare the proposed route to current English and Arabic catalog records and any authorized private queue. Cite the nearest stable family ID and compare its body, reader, required facts and requested action. Return one route card per decision. Include planning ID, path, actual trigger, excluded trigger, reader, evidence and its source, action, successor on reply, path on delay or failure, stop event, visibility, two search phrasings (one per language), disposition and reason. If the same transaction calls for a finance decision and a customer update, form two linked cards with their own readers. A fact required only for a later step should stay at that step. If two routes imply different authority or action, ask the one question that separates them. Keep the custom-topic path available when the catalog cannot express the request.
+
+ET WRITE VARIANTS <planning ID> <fictional or authorized facts>
+Choose a primary method from the list below. A secondary method is optional when it helps the same reader complete the same action. Create two original treatments of the same fact sheet. For each, provide an English subject and body, Arabic subject and body, one primary request, and what should follow a reply or a hold. Name the changed writing element and why it matters to this reader. Keep audience, authority, numerical values, dates, identifiers, evidentiary state, permission scope and requested action consistent across languages. For a requested restock alert, a question-led and an availability-led opening can both direct the buyer to the same confirmed item. For a payment or incident, compare evidence-first and decision-first ordering while preserving the verified state. Write the Arabic directly for its audience; check every material fact against the English. If the necessary authority or evidence is absent, produce the clarification, internal review request or planning card that can proceed. Keep the missing information visible.
+
+ET RANK <lane or batch>
+Use the existing four priority dimensions: frequency, impact of error, delay from an unclear response and gap versus the nearest released family. Score each 0–3 with a short evidence note. Total 0–12. Label inferred demand and leave an unsubstantiated score unknown until it can be assessed. Order ties by demonstrated user demand and record any further editorial judgment. Show high-priority reuse and extension work in the results. A writer can improve search for an existing route immediately without adding another family. For each complete treatment, use the Stage 7 five-part rubric (intent, completeness, factual fidelity, action clarity, natural language; 0–2 each). Require full factual fidelity in both languages and at least 8/10 per language before recommending a treatment. Record both scores, critical defects, a preference with a reason, or an unresolved tie. A desk review establishes editorial preference. A campaign winner additionally needs its approved comparison design, defined metric, recorded denominator and decision rule. Output the ranked backlog, shortlist, editorial comparison, held items and the exact next authoring task.
+
+INITIAL ROUTE ATLAS
+
+Read each line as planning ID | reader decision | proposed disposition | nearest verified catalog family for comparison. “Reuse” calls for navigation or vocabulary work. “Extend” adds a condition or recovery path to the existing family. “New candidate” identifies a distinct proposed decision to verify in Stage 3. The comparator also makes it possible to reject a proposed new family that proves redundant.
+
+Sales and customer success
+S01 | Stop a prospecting reminder after a real reply | extend | gb-nudge
+S02 | Hand a qualified opportunity to its account owner | new candidate | sa-recap
+S03 | Confirm how the buyer will evaluate the options | new candidate | gb-choices
+S04 | Reopen a specific objection with evidence | new candidate | sa-recap
+S05 | Book the decision meeting after discovery | reuse | gb-schedule
+S06 | Learn why an evaluated bid was lost | reuse | sa-lost
+S07 | Agree the first customer outcome after sale | extend | sw-pilot
+S08 | Replace a departed customer sponsor | new candidate | etx-leave-handover-external
+S09 | Review outcome evidence at the quarterly meeting | extend | etx-progress-digest
+S10 | Recover a missed adoption milestone | new candidate | op-delay
+S11 | Prepare an internal renewal risk decision | new candidate | sa-renew
+S12 | Confirm scope for an authorized renewal proposal | reuse | sa-renew
+
+Marketing and retention
+M01 | Choose newsletter topics and frequency | new candidate | gb-choices
+M02 | Resolve an opt-out before an event campaign | new candidate | op-handover
+M03 | Book a requested trade-show demonstration | reuse | etx-trade-show-demo
+M04 | Deliver a resource promised during an exhibition | extend | etx-trade-show-follow-through
+M05 | Reopen a dormant repeat-buyer conversation | reuse | sa-b04-account-reactivation
+M06 | Invite a timely reorder of a consumable | new candidate | ar-next-spares-minmax
+M07 | Send a requested restock alert | new candidate | ec-backorder
+M08 | Invite a product buyer to leave an honest review | new candidate | ed-review
+M09 | Recommend one compatible accessory | new candidate | ec-v2-discontinued
+M10 | Offer a first-use setup session | extend | ar-training
+M11 | Approve a bilingual campaign proof after rendering checks | new candidate | ar-v2-panel-proof
+M12 | Decide whether a subject-line experiment has a winner | new candidate | sw-b04-pilot-gate
+
+Operations and service
+O01 | Resolve an export-document discrepancy after broker rejection | new candidate | pl-export
+O02 | Replace a nominated collection agent before goods leave | extend | pl-v2-authorized-pickup
+O03 | Match signed proof of delivery to the receiving branch | reuse | pl-next-proof-delivery
+O04 | Recall superseded fabrication drawings from the shop floor | new candidate | ss-revision
+O05 | Resolve an ambiguous utility location across drawings | reuse | nq-next-interface-rfi
+O06 | Request a repeat factory test after the first result is inconclusive | extend | br-v2-factory-evidence
+O07 | Correct the billed legal entity after an invoice has been issued | new candidate | fi-billing
+O08 | Acknowledge a fully posted single-invoice payment | new candidate | etx-installment-posted
+O09 | Deliver the final commercial invoice for the shipment | reuse | fi-v2-proforma-final
+O10 | Monitor a repair under operating load before deciding closure | extend | op-close
+O11 | Reopen a closed service ticket when the same symptom returns | new candidate | etx-issue-closed
+O12 | Update customers when only some affected locations have recovered | new candidate | etx-investigation-checkpoint
+
+Cross-functional approvals and administration
+X01 | Review a delegate’s temporary spending limit | new candidate | pe-coverage
+X02 | Decide an interview accommodation request | new candidate | pe-interview
+X03 | Decide whether a tender deadline can move | new candidate | nq-v2-tender-baseline
+X04 | Choose a policy effective date and transition rule | new candidate | sa-b04-pricelist-cutover
+X05 | Return consolidated proof comments to the drawing owner | extend | nq-submittal
+X06 | Route a new user-access request to its approver | reuse | sw-access
+X07 | Set a document’s controlled distribution list | new candidate | sw-b04-customer-data-handoff
+X08 | Choose an alternative assessment session | reuse | ed-b04-assessment-makeup
+
+WRITING METHODS
+
+Select the method from the available evidence, reader and decision. Start with eligibility, authorization or factual status when those conditions would change what can be written.
+
+MTH01 | Decision first. An approver can take a defined action. Open with the decision, identify the reference and request a written choice.
+MTH02 | Evidence first. A discrepancy or claim depends on a verified record. Present the observed value, its source and the action needed to reconcile it.
+MTH03 | Discovery questions. A buyer’s requirements determine fit. Ask the one or two questions that change the next step.
+MTH04 | Choice with conditions. The reader can select among permitted options. Offer the approved paths with their conditions and one clear reply.
+MTH05 | Reply-aware follow-up. A writer is planning contact after a previous ask. Define the initial request, delayed follow-up, stop events and human owner.
+MTH06 | Triggered lifecycle message. A permissioned or transactional event starts a workflow. Check audience eligibility and state at the time of drafting. Define a fallback.
+MTH07 | Warm handoff. Ownership moves between people or teams. Name the new owner, scope, open issue and acknowledgment needed.
+MTH08 | Incident update. An incident has a known impact and an open investigation. Identify affected scope, confirmed state, owner and next update if agreed.
+MTH09 | Revision and sign-off. Reviewers need to approve, request changes or decline. Pin the exact revision. Send changes to the owner and resume only on a recorded event.
+MTH10 | Executive decision note. A busy sponsor needs to resolve a consequential choice. Summarize business impact, options and a single decision with its owner.
+MTH11 | Permission and preference. A contact’s authorization or communication choice affects the next action. Ask only for the required scope. Record changes and suppression boundaries.
+MTH12 | Creative A/B hypothesis. An eligible campaign has an approved offer and a measurable response. Create two distinct subjects or openings. Change one element; fix recipient, facts and CTA.
+
+WORKED EXAMPLES
+
+Six authored sample records illustrate these decisions. Each pair has one planning route and an independent prototype ID. Both identify examples for evaluation.
+
+M07 | P31-M1 | Send a requested restock alert
+M08 | P31-M2 | Invite a product buyer to leave an honest review
+S02 | P31-S1 | Hand a qualified opportunity to its account owner
+S08 | P31-S2 | Replace a departed customer sponsor
+O04 | P31-O1 | Recall superseded fabrication drawings from the shop floor
+O11 | P31-O2 | Reopen a closed service ticket when the same symptom returns
+
+COUNTING AND COMPLETION
+
+The verified starting catalog for this atlas has 181 published bilingual families across 14 packs. The 44 proposals contain 25 new candidates, nine extensions and ten reuse decisions. The six worked examples belong to the 25 candidates. Stage 2 adds zero released families. Count each accepted, distinct family ID once after verified publication. English and Arabic copies, A/B treatments, search terms, extensions and secondary paths add zero. With the same baseline and all 25 candidates independently accepted and published, the illustrative resulting count is 206, with 994 families remaining toward the 1,200-family planning target. Recalculate from the actual release each time and keep backlog, prototypes, privately reviewed and published totals separate.
+
+Complete this stage after every proposed route has an owner or an explicitly unknown owner, a confirmed comparator or documented failed search, a disposition, reader/action, required evidence, path after the decision, a stop or exception and an English/Arabic discovery test. For a sales reply, terminate the reminder. For an opted-out marketing audience, suppress the marketing path. For an open service investigation, wait for verified recovery before writing closure. For conflicting approval states, ask the authorized owner. Keep any individual card with a missing decision gate in the private research queue and continue independent cards. Report passed, held, untested and newly discovered cases with their denominators; preserve a restartable checkpoint with the next ID. New evidence may add more routes in subsequent batches. Publication follows the existing authorization and Stage 8 verification process.
+
+SELECTED BENCHMARKS FOR RECHECK
+
+Study reply and meeting exits in HubSpot sequences. https://knowledge.hubspot.com/sequences/unenroll-from-sequence
+Study conditional branches in Mailchimp. https://mailchimp.com/help/use-if-else-rules/
+Study how Zendesk separates status, assignee and comment visibility. https://support.zendesk.com/hc/en-us/articles/4408832783642-Building-macro-action-statements
+Study incident states and affected components in Atlassian Statuspage. https://support.atlassian.com/statuspage/docs/create-an-incident/
+Study invoice and receipt purposes in Postmark. https://www.postmarkapp.com/guides/receipt-and-invoice-email-best-practices
+Study approval steps and approver decisions in Jira Service Management. https://support.atlassian.com/jira-service-management-cloud/docs/what-are-approvals/
+
+HOW TO USE THE PLANNING WORKSPACE
+
+Open Build runs, then the Stage 2 route planner. Filter the original planning routes or search using a planning ID, an English phrase or an Arabic phrase. Read the trigger, decision owner, required evidence and successor before comparing its published family ID. Keep a no-email outcome when a reply, suppression or missing approval closes a path. Use S02, S08, M07, M08, O04 or O11 to exercise two original writing treatments from the planning examples. The accompanying private examples guide contains their full bilingual copy.
+
+RETRIEVAL EXPERIMENT
+
+The December 2026 diagnostic benchmark compared the same 24 supported sentence-length English and Arabic requests and six deliberately unsupported controls against 181 catalog families. The branch 3.0 metadata search returned no suggestions for any of the 30. Searching both bilingual bodies with BM25 and only one shared term found the intended result within the first three for 20 of 24. It also returned unrelated suggestions for all six controls. This diagnostic arm was added after inspecting the first results. Use it to design a new experiment. Keep the public selector as the control. Collect independent cases by business thread, set thresholds before testing, score each language, and report accepted matches as well as incorrect suggestions. A weak match can lead to a clarifying question or a custom topic. Use scikit-learn for ranking metrics; Promptfoo and COMET are options for later studies and have no score in this run.
+
+Reference material: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html
+
 
 THE EIGHT BUILD STAGES
 
