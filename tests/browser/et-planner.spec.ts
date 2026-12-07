@@ -5,7 +5,7 @@ test('bilingual planning search displays evidence and keeps candidates outside d
   const panel = page.locator('#run-route-planner');
   await panel.locator(':scope > summary').focus();
   await page.keyboard.press('Enter');
-  await expect(panel.getByRole('status')).toContainText('of 44');
+  await expect(panel.getByRole('status')).toContainText('of 64');
   const search = panel.getByRole('searchbox');
   await search.fill('فرصة المصنع المؤهلة');
   const result = panel.locator('.rp-item');
@@ -66,7 +66,7 @@ test('planning filters recover from no results and paginate using the keyboard',
   const panel = page.locator('#run-route-planner');
   await panel.locator(':scope > summary').click();
   const area = panel.getByLabel('Business area');
-  await expect(area.locator('option')).toHaveCount(5);
+  await expect(area.locator('option')).toHaveCount(9);
   await area.selectOption({index: 1});
   await panel.getByLabel('Plan for this route').selectOption('extend');
   await expect(panel.locator('.rp-item').first()).toContainText('Extend existing family');
@@ -79,4 +79,33 @@ test('planning filters recover from no results and paginate using the keyboard',
   await page.keyboard.press('Enter');
   await expect(panel.locator('.rp-item')).toHaveCount(16);
   await expect(panel.locator('.rp-item').nth(8).locator('summary')).toBeFocused();
+});
+
+test('new discovery cards resolve from bilingual phrases and show their reviewed neighbors', async ({page}) => {
+  await page.goto('/ET#runs');
+  const panel = page.locator('#run-route-planner');
+  await panel.locator(':scope > summary').click();
+  const search = panel.getByRole('searchbox');
+  const cases = [
+    {phrase: 'two consultants answered', id: 'E01', nearest: 'nq-next-interface-rfi'},
+    {phrase: 'ظهر قيد السداد نفسه مرتين', id: 'T01', nearest: 'etx-double-transfer'},
+  ];
+  for (const example of cases) {
+    await search.fill(example.phrase);
+    const card = panel.locator('.rp-item');
+    await expect(card).toHaveCount(1);
+    await card.locator(':scope > summary').click();
+    await expect(card).toContainText(example.id);
+    await expect(card).toContainText(example.nearest);
+    await card.getByText('Compare published template', {exact: true}).click();
+    const preview = card.locator('.rp-preview');
+    const expected = await page.evaluate(id => {
+      const studio = window as typeof window & {
+        ET_CATALOG: {id: string; body: string; bodyAr: string}[];
+      };
+      return studio.ET_CATALOG.find(family => family.id === id)!;
+    }, example.nearest);
+    await expect(preview.locator('dd[lang="en"]').last()).toHaveText(expected.body);
+    await expect(preview.locator('dd[lang="ar"]').last()).toHaveText(expected.bodyAr);
+  }
 });

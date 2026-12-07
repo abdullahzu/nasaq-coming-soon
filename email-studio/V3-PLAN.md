@@ -10,7 +10,7 @@ Try `ss-drawing`, a quotation follow-up, or an Arabic search for a supplier paym
 
 ## Stage 2 benchmark edition 3.1
 
-Open the Stage 2 route planner in Build runs. No saved run is required to browse. The planning register contains 44 routes and 12 writing methods. Search a route ID or a phrase in English or Arabic. Each card identifies its nearest released family, a decision owner, the supporting facts and what happens next. Open **Compare published template** in the card to read the actual approved English and Arabic subjects and bodies with their field placeholders.
+Open the Stage 2 route planner in Build runs. No saved run is required to browse. The initial benchmark register contained 44 routes and 12 writing methods. The current branch register below expands coverage to 64 routes. Search a route ID or a phrase in English or Arabic. Each card identifies its nearest released family, a decision owner, the supporting facts and what happens next. Open **Compare published template** in the card to read the actual approved English and Arabic subjects and bodies with their field placeholders.
 
 | Lane | Routes | Prospective new | Extend | Reuse |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,11 +18,26 @@ Open the Stage 2 route planner in Build runs. No saved run is required to browse
 | Marketing and retention | 12 | 8 | 2 | 2 |
 | Operations and service | 12 | 6 | 3 | 3 |
 | Cross-functional approvals | 8 | 5 | 1 | 2 |
-| Total | 44 | 25 | 9 | 10 |
+| Initial benchmark total | 44 | 25 | 9 | 10 |
 
-The 25 proposed families form a reviewable batch. If all pass a duplicate, evidence, language and release check, the total would reach 206. The ten reuses improve findability and the nine extensions change an existing decision path. Neither adds to the family count. The 1,200 goal leaves 1,019 additional distinct families at the current published baseline. Contributions to that goal are counted only at release.
+The initial benchmark identified 25 prospective families. Publishing all 25 after duplicate, evidence and language checks would bring that cohort’s 181-family baseline to 206. The ten reuses improve findability and the nine extensions change an existing decision path. Neither adds to the family count. The 1,200 goal leaves 1,019 additional distinct families at the current published baseline. Contributions to that goal are counted only at release.
 
 Use the assistant commands `ET BENCHMARK`, `ET MAP`, `ET WRITE VARIANTS` and `ET RANK` in the embedded master prompt. To find the complete plan register see [planning-routes.json](planning-routes.json). New scenarios stay in planning until reviewed. The branch’s approved composer still has 181 families.
+
+### Current branch planning register
+
+The branch planner contains 64 decisions across eight lanes. The 20 discovery cards below add eight candidates, ten extensions and two reuses to the initial 44. All eight lanes use the same 12 writing methods. The approved composer contains 181 bilingual families. The pinned 3.1 master prompt preserves the 44-route register that accompanied that edition.
+
+| Newly added lane | Planning IDs | Cards | Candidate | Extend | Reuse |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Bilingual authoring | A01–A05 | 5 | 2 | 2 | 1 |
+| Engineering and procurement | E01–E05 | 5 | 4 | 1 | 0 |
+| Shared inbox and scheduling | I01–I05 | 5 | 0 | 5 | 0 |
+| Transactional events | T01–T05 | 5 | 2 | 2 | 1 |
+| Discovery increment | Four new lanes | 20 | 8 | 10 | 2 |
+| Current branch total | All eight lanes | 64 | 33 | 19 | 12 |
+
+Search in English or Arabic, open the planning card, and compare its nearest approved template. For example, E01 asks the RFI manager to designate a governing response when consultants disagree. I02 checks whether a second shared-inbox reply is necessary, and T01 checks whether a repeated event represents the same payment posting. Each card identifies the reader, required evidence, next action, decision when evidence is missing, and source. A verified planning classification grants no authority to issue a document or release goods. Publishing all 33 distinct candidates after editorial review would bring the current 181-family baseline to 214. Extensions and reuses add zero to this count.
 
 ### Which practices informed the expansion
 
